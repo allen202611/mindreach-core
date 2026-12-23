@@ -21,7 +21,7 @@ import sys
 import threading
 import time
 import tkinter as tk
-from tkinter import ttk
+from tkinter import ttk, messagebox
 
 from .util import VERSION, ROOT, load_config, PACKAGED, EDITION_LABEL
 from .i18n import available as available_languages, current as i18n_current, set_language, localize_tree, t as i18n_t
@@ -114,6 +114,9 @@ class SettingsApp:
         else:
             # 赞助提示：第一次成功任务后延迟 3 秒弹一次（非模态、可 Esc、不抢焦点）
             self.root.after(3000, self._maybe_sponsor_prompt)
+            # 免费版首次使用：告知使用范围（只提示一次，不检测、不联网）
+            self.root.after(1500, self._org_notice_once)
+        self.root.after(900, self._auto_license_import)
 
     # ------------------------------------------------------------ 骨架
     def _build(self) -> None:
@@ -1094,10 +1097,103 @@ class SettingsApp:
             st = {}
         self._row(c, i18n_t("当前版本"), f"{VERSION}")
         self._row(c, i18n_t("发行版"), i18n_t(EDITION_LABEL))
-        self._row(c, i18n_t("授权状态"), str((st or {}).get("edition") or i18n_t("本机免费使用")))
+        self._lic_state_lbl = self._row(c, i18n_t("授权状态"),
+                                        str((st or {}).get("edition") or i18n_t("本机免费使用")))
+        self._row(c, i18n_t("本机指纹"), str((st or {}).get("device") or "-"))
         tk.Label(c, text=i18n_t("巧手不联网校验授权；换机、迁移都在「账号与迁移」里，自带搬迁包。"),
                  bg=BG_CARD, fg=TEXT_SECONDARY, font=self.th.font("body"),
                  wraplength=560, justify="left").pack(anchor="w", pady=(6, 0))
+
+        # 激活入口：把签发方给的整段激活码粘进来，点激活即可（离线验签，不联网）
+        row = tk.Frame(c, bg=BG_CARD)
+        row.pack(fill="x", pady=(10, 0))
+        self._lic_entry = tk.Entry(row, font=self.th.font("body"), relief="flat",
+                                   bg="#FFFFFF", fg=TEXT_PRIMARY, insertbackground=TEXT_PRIMARY,
+                                   highlightthickness=1, highlightbackground="#D9D9D9",
+                                   highlightcolor=theme.ACCENT)
+        self._lic_entry.pack(side="left", fill="x", expand=True, ipady=6, padx=(0, 8))
+        self._lic_btn = tk.Button(row, text=i18n_t("激活"), command=self._do_activate,
+                                  bg=theme.ACCENT, fg="#FFFFFF", activebackground=theme.ACCENT_HOVER,
+                                  activeforeground="#FFFFFF", relief="flat", bd=0, padx=18, pady=6,
+                                  cursor="hand2", font=self.th.font("body"))
+        self._lic_btn.pack(side="left")
+        self._lic_msg = tk.Label(c, text=i18n_t("授权文件放进「巧手目录\\data\\license_inbox」或下载目录会自动识别；也可整段粘进来点激活。"),
+                                 bg=BG_CARD, fg=TEXT_SECONDARY, font=self.th.font("body"),
+                                 wraplength=560, justify="left")
+        self._lic_msg.pack(anchor="w", pady=(6, 0))
+
+    def _auto_license_import(self) -> None:
+        """零输入激活：收件目录/下载目录/剪贴板里发现有效授权就自动导入，不弹窗打断。"""
+        try:
+            from . import license as lic
+            if lic.edition() != "free":
+                return
+            r = lic.auto_import()
+            if not r.get("ok"):
+                return
+            st = lic.status()
+            lbl = getattr(self, "_lic_state_lbl", None)
+            if lbl is not None:
+                lbl.config(text=str(st.get("edition") or "free"))
+            msg = getattr(self, "_lic_msg", None)
+            if msg is not None:
+                msg.config(text=i18n_t("已自动导入授权，无需输入激活码。"))
+        except Exception:
+            return
+
+    def _org_notice_once(self) -> None:
+        """免费版首次打开设置：告知使用范围（只提示一次，不检测、不联网、不改变功能）。"""
+        try:
+            from . import license as lic
+            from .util import DATA
+            if lic.edition() != "free":
+                return
+            marker = DATA / "org_notice_shown.json"
+            if marker.exists():
+                return
+            messagebox.showinfo(
+                i18n_t("关于使用范围"),
+                i18n_t("巧手个人使用免费：个人自用、无障碍辅助、学习研究都可以；不联网、不上传。\n\n"
+                       "公司、学校、康复机构等单位部署，请按台购买授权——"
+                       "设置页「设备与同步 → 许可」可以输入激活码。\n\n"
+                       "本条只提示一次，不影响任何功能。"),
+                parent=self.root)
+            marker.parent.mkdir(parents=True, exist_ok=True)
+            marker.write_text(
+                json.dumps({"evt": "org_notice", "ts": time.strftime("%Y-%m-%dT%H:%M:%S")},
+                           ensure_ascii=False),
+                encoding="utf-8")
+        except Exception:
+            return
+
+    def _do_activate(self) -> None:
+        code = (self._lic_entry.get() or "").strip()
+        if not code:
+            self._lic_msg.config(text=i18n_t("先把授权码整段粘进来。"))
+            return
+        try:
+            from . import license as lic
+            res = lic.activate(code)
+        except Exception as e:  # noqa: BLE001
+            self._lic_msg.config(text=f"{i18n_t('激活失败')}：{e}")
+            return
+        if not res.get("ok"):
+            self._lic_msg.config(text=f"{i18n_t('激活失败')}：{res.get('msg') or res.get('code')}")
+            return
+        st = lic.status()
+        self._lic_state_lbl.config(text=str(st.get("edition") or "free"))
+        b = res.get("bound") or {}
+        if b.get("code"):
+            self._lic_msg.config(text=f"{i18n_t('已激活')}（{res.get('edition')}）；{b.get('msg') or b.get('code')}")
+        else:
+            self._lic_msg.config(
+                text=f"{i18n_t('已激活')}（{res.get('edition')}）；"
+                     f"{i18n_t('本机已绑定')} {b.get('bound')}/{b.get('max_devices')} 台")
+        self._lic_entry.delete(0, "end")
+        try:
+            self._lic_state_lbl.update_idletasks()
+        except Exception:
+            pass
 
     # ------------------------------------------------------------ 无障碍档位
     def _build_profiles(self, f: tk.Frame) -> None:
