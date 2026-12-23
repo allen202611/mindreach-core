@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-checks:
+    name: offline checks (no network, no real desktop)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Byte-compile the core
+        run: python -m compileall -q dp
+
+      - name: Validate every rule / routine JSON
+        run: |
+          python - <<'PY'
+          import glob, json, sys
+          files = glob.glob("rules/**/*.json", recursive=True) + glob.glob("examples/**/*.json", recursive=True)
+          bad = []
+          for f in files:
+              try:
+                  json.load(open(f, encoding="utf-8"))
+              except Exception as e:
+                  bad.append((f, str(e)))
+          print(f"json files checked: {len(files)}")
+          for f, e in bad:
+              print(f"BAD {f}: {e}")
+          sys.exit(1 if bad else 0)
+          PY
+
+      - name: Pre-commit credential scan
+        run: python tools/secret_scan.py --all
+
+      # Windows-only suites (selftest_l0.py, UIA bridge, live desktop) cannot run on
+      # ubuntu runners; run them locally on a real Windows box before opening a PR.
