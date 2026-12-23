@@ -1,0 +1,11 @@
+# DeskPilot 运行依赖（仅 Windows）
+# 除下列第三方包外，代码不引入额外外部依赖；Python 标准库已覆盖其余功能。
+# 下限为开发机实测可工作版本，换机器后可由 setup.cmd 在 .venv 内重建。
+numpy>=2.0
+pillow>=10.0
+pywin32>=306
+comtypes>=1.2
+# 可选：把 iLink 登录二维码渲染成终端文本码 + PNG（纯 Python，无传递依赖）。
+# 缺失时 `dp im login` 仍可用，只是只打印 liteapp 链接、不出图。
+segno>=1.6
+

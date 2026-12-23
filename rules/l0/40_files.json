@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "kb_version": "0.11.0",
+  "updated_at": "2026-12-19",
+  "entries": [
+    {
+      "id": "files.item.properties",
+      "title": "查看选中项属性（ALT+ENTER）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:查看|打开)(?:文件|文件夹|选中项)?属性$",
+        "title_regex": "文件资源管理器|File Explorer",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus 文件资源管理器",
+        "key ALT+ENTER"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "属性|Properties",
+          "timeout_s": 4
+        }
+      ],
+      "conclusion": "已打开选中项属性窗口（ALT+ENTER）",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://support.microsoft.com/zh-cn/accessibility/windows/keyboard-shortcuts-in-windows",
+      "tags": [
+        "os:explorer",
+        "kind:file"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "查看文件属性",
+          "打开文件夹属性"
+        ],
+        "miss": [
+          "修改文件的只读属性",
+          "查看磁盘属性"
+        ]
+      }
+    },
+    {
+      "id": "files.item.copy_path",
+      "title": "复制选中项路径（CTRL+SHIFT+C）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:复制|拷贝)(?:选中项|文件|文件夹)?(?:的)?路径$",
+        "title_regex": "文件资源管理器|File Explorer",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus 文件资源管理器",
+        "key CTRL+SHIFT+C"
+      ],
+      "checks": [
+        {
+          "kind": "clipboard",
+          "regex": "^[\"\\']?[A-Za-z]:[\\\\/]",
+          "timeout_s": 4
+        }
+      ],
+      "conclusion": "已把选中项的完整路径复制到剪贴板（CTRL+SHIFT+C）",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "本机实测 2026-12-19（Windows 11 26300 资源管理器选中项后 CTRL+SHIFT+C 复制路径到剪贴板）；旁证 https://nutsandboltsspeedtraining.com/tutorials/ctrl-shift-c-ai-shortcut",
+      "tags": [
+        "os:explorer",
+        "kind:file"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "复制文件路径",
+          "拷贝文件夹的路径"
+        ],
+        "miss": [
+          "复制文件本身",
+          "把路径粘贴到地址栏"
+        ]
+      }
+    },
+    {
+      "id": "files.items.select_all",
+      "title": "全选当前文件夹里的所有项目（CTRL+A，用复制路径回读）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:全选|选中)(?:当前|这个)?(?:文件夹|目录)(?:(?:里|中)?(?:的)?(?:所有|全部)?(?:项目|文件|内容))?$",
+        "title_regex": "文件资源管理器|File Explorer",
+        "exe_regex": "explorer",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus 文件资源管理器",
+        "key CTRL+A",
+        "key CTRL+SHIFT+C"
+      ],
+      "checks": [
+        {
+          "kind": "clipboard",
+          "regex": "(?m)^[\"']?[A-Za-z]:[\\\\/]",
+          "timeout_s": 4
+        }
+      ],
+      "conclusion": "已在当前文件夹全选（并用复制路径确认确实选中了项目）",
+      "risk": "low",
+      "priority": 55,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "本机实测：CTRL+A + CTRL+SHIFT+C 后剪贴板为选中项的完整路径",
+      "tags": [
+        "os:explorer",
+        "kind:key"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "全选当前文件夹",
+          "全选这个目录的所有文件",
+          "选中目录里的全部项目"
+        ],
+        "miss": [
+          "全选文档内容",
+          "选中当前文件夹里的第一个文件"
+        ]
+      }
+    }
+  ]
+}

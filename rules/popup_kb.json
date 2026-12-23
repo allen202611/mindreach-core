@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "kb_version": "2026.12.18-1",
+  "updated_at": "2026-12-18T11:00:49+0800",
+  "source": "builtin",
+  "defaults": {
+    "strikes_to_kill": 3,
+    "strike_window_s": 600.0,
+    "max_actions_per_hour": 6,
+    "unknown_policy": "leave",
+    "legacy_title_keywords": [
+      "广告",
+      "推广",
+      "活动",
+      "福利",
+      "红包",
+      "优惠",
+      "秒杀",
+      "领券",
+      "下载客户端",
+      "游戏中心",
+      "热点",
+      "抽奖",
+      "免费领",
+      "邀请有礼",
+      "推荐下载",
+      "精品应用",
+      "热门游戏",
+      "开屏广告",
+      "弹窗推荐",
+      "福利专区",
+      "请下载",
+      "立即下载",
+      "安装包",
+      "中奖",
+      "限时福利",
+      "立即抢购",
+      "免费领取"
+    ],
+    "legacy_whitelist_title": [
+      "设置",
+      "控制面板",
+      "保存",
+      "打开",
+      "另存为",
+      "打印"
+    ],
+    "min_area": 30000,
+    "max_area": 1400000
+  },
+  "trusted_publishers": [
+    {
+      "subject_contains": "Microsoft Corporation",
+      "note": "内置：系统组件"
+    },
+    {
+      "subject_contains": "Microsoft Windows",
+      "note": "内置：Windows 组件"
+    }
+  ],
+  "entries": [
+    {
+      "id": "deny.legacy.douyin_guard",
+      "kind": "deny",
+      "namespace": "window",
+      "match": {
+        "exe_glob": "*douyin_guard.exe"
+      },
+      "action": "hide",
+      "strikes": 0,
+      "confidence": "medium",
+      "expires_at": null,
+      "rationale": "由 rules/adshield.json 的 process_blacklist 迁入（保持原 hide 动作）",
+      "evidence_ref": "rules/adshield.json#process_blacklist"
+    },
+    {
+      "id": "deny.legacy.douyin_tray",
+      "kind": "deny",
+      "namespace": "window",
+      "match": {        "exe_glob": "*douyin_tray.exe"
+      },
+      "action": "hide",
+      "strikes": 0,
+      "confidence": "medium",
+      "expires_at": null,
+      "rationale": "由 rules/adshield.json 的 process_blacklist 迁入（保持原 hide 动作）",
+      "evidence_ref": "rules/adshield.json#process_blacklist"
+    }
+  ]
+}

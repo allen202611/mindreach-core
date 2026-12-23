@@ -1,0 +1,42 @@
+{
+  "id": "notepad-demo-live",
+  "title": "真机回放：命名文件 输入 → 保存（竖屏内闭环）",
+  "desc": "为真机校准过的等价剧本：抬升产物 notepad-demo 的等待条件取自结构化夹具，真机上不成立（见 docs/record/真机回放-实机结果.md）。本剧本只做真实可验证的事：点文档、输入、保存、等目标标签自己变成「未修改」，全程落在竖屏，不弹另存为（另存为对话框会出现在主屏，已实测）。判定串里带完整文件名，避免被同一窗口里别的脏标签干扰。",
+  "window": {
+    "title_contains": "mindreach 演示 2",
+    "exe_contains": "Notepad",
+    "title_not_contains": [
+      "无标题",
+      "untitled"
+    ]
+  },
+  "steps": [
+    {
+      "op": "click",
+      "name": "文本编辑器",
+      "contains": true,
+      "settle": 0.4
+    },
+    {
+      "op": "type",
+      "name": "文本编辑器",
+      "contains": true,
+      "text": "demoline",
+      "expect_state": {
+        "names_any": [
+          "mindreach 演示 2.txt. 已修改"
+        ]
+      }
+    },
+    {
+      "op": "key",
+      "keys": "CTRL+S"
+    },
+    {
+      "op": "wait_elem",
+      "name": "mindreach 演示 2.txt. 未修改",
+      "contains": true,
+      "timeout": 8
+    }
+  ]
+}

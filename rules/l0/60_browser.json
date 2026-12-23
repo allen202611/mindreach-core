@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "kb_version": "0.11.0",
+  "updated_at": "2026-12-19",
+  "entries": [
+    {
+      "id": "browser.tab.new",
+      "title": "新建浏览器标签页（CTRL+T）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:新建|打开)(?:一个)?标签(?:页|项)$",
+        "title_regex": "Google Chrome|Microsoft Edge|Mozilla Firefox",
+        "exe_regex": "chrome|msedge|firefox",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus msedge",
+        "key CTRL+T"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "新建标签页|新标签页|New Tab",
+          "timeout_s": 4,
+          "via": "same_screen"
+        }
+      ],
+      "conclusion": "已在浏览器新建标签页（CTRL+T）",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://support.microsoft.com/zh-cn/edge/keyboard-shortcuts-in-microsoft-edge",
+      "tags": [
+        "app:browser",
+        "kind:key"
+      ],
+      "version": 2,
+      "tests": {
+        "hit": [
+          "新建标签页",
+          "打开一个标签项"
+        ],
+        "miss": [
+          "新建浏览器窗口",
+          "关闭当前标签页"
+        ]
+      }
+    },
+    {
+      "id": "browser.window.new",
+      "title": "新建浏览器窗口（CTRL+N）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:新建|打开)(?:一个)?浏览器窗口$",
+        "title_regex": "Google Chrome|Microsoft Edge|Mozilla Firefox",
+        "exe_regex": "chrome|msedge|firefox",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus msedge",
+        "key CTRL+N"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "新建标签页|新标签页|New Tab",
+          "timeout_s": 4,
+          "via": "same_screen"
+        }
+      ],
+      "conclusion": "已新建浏览器窗口（CTRL+N）",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://support.google.cn/chrome/answer/157179",
+      "tags": [
+        "app:browser",
+        "kind:key"
+      ],
+      "version": 2,
+      "tests": {
+        "hit": [
+          "新建浏览器窗口",
+          "打开一个浏览器窗口"
+        ],
+        "miss": [
+          "新建标签页",
+          "打开无痕窗口"
+        ]
+      }
+    },
+    {
+      "id": "browser.window.incognito",
+      "title": "无痕/InPrivate 新窗口（CTRL+SHIFT+N，Chrome/Edge）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:无痕|InPrivate|私密)\\s*(?:模式|窗口|新窗口)$",
+        "title_regex": "Google Chrome|Microsoft Edge|Mozilla Firefox",
+        "exe_regex": "chrome|msedge|firefox",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus msedge",
+        "key CTRL+SHIFT+N"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "无痕|InPrivate|私密",
+          "timeout_s": 4,
+          "via": "same_screen"
+        }
+      ],
+      "conclusion": "已打开无痕/InPrivate 新窗口（CTRL+SHIFT+N；Firefox 对应快捷键为 CTRL+SHIFT+P）",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://support.google.cn/chrome/answer/157179",
+      "tags": [
+        "app:browser",
+        "kind:key"
+      ],
+      "version": 2,
+      "tests": {
+        "hit": [
+          "无痕窗口",
+          "InPrivate 新窗口",
+          "私密模式"
+        ],
+        "miss": [
+          "新建普通浏览器窗口",
+          "清除浏览历史记录"
+        ]
+      }
+    }
+  ]
+}

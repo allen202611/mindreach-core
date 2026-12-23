@@ -1,0 +1,299 @@
+{
+  "schema": "l1",
+  "kb_version": "0.12.0",
+  "updated_at": "2026-12-19",
+  "entries": [
+    {
+      "id": "l1.files.folder.new",
+      "title": "在指定目录下新建指定名称的文件夹",
+      "match": {
+        "intent_regex": "^(?:在\\s*)?(?P<dir_path>[A-Za-z]:\\\\[^\\s*?\"<>|]+)\\s*(?:下|里|中)?\\s*(?:新建|创建|建)\\s*(?:一个|个|个新)?\\s*(?:文件夹|目录)\\s*(?:叫|名为|名称为|叫做)?\\s*(?P<name>[^\\\\/:*?\"<>|\\s]{1,64})$",
+        "negatives": [
+          "在 D:\\tmp 下新建一个文本文档",
+          "把 D:\\a.txt 复制到桌面"
+        ]
+      },
+      "slots": {
+        "dir_path": {
+          "regex": "^[A-Za-z]:\\\\[^\\r\\n*?\"<>|]{1,200}$",
+          "max": 200,
+          "required": true
+        },
+        "name": {
+          "regex": "^[^\\\\/:*?\"<>|\\s]{1,64}$",
+          "max": 64,
+          "required": true
+        }
+      },
+      "requires": {
+        "pre": [],
+        "window": ""
+      },
+      "entry_steps": [
+        "open {dir_path}",
+        "waitfor 文件资源管理器|File Explorer 6"
+      ],
+      "allowed_verbs": [
+        "key",
+        "type",
+        "wait",
+        "waitfor",
+        "focus",
+        "clipboard",
+        "shot",
+        "done"
+      ],
+      "need_see": false,
+      "milestones": [
+        {
+          "id": "m1",
+          "want": "资源管理器已打开 {dir_path}",
+          "hint": "地址栏路径与 {dir_path} 一致；打不开就如实报告"
+        },
+        {
+          "id": "m2",
+          "want": "已触发新建文件夹，名称处于可编辑态",
+          "hint": "CTRL+SHIFT+N 后列表里出现待命名的新文件夹"
+        },
+        {
+          "id": "m3",
+          "want": "已输入 {name} 并回车确认",
+          "hint": "若提示同名已存在，停止并如实报告，不要覆盖"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "file",
+          "path": "{dir_path}\\{name}",
+          "must": "exists",
+          "timeout_s": 10
+        }
+      ],
+      "stop_if": [
+        "出现 UAC 提权窗口",
+        "窗口标题含 错误|Error|无响应",
+        "弹出同名文件夹已存在的冲突提示"
+      ],
+      "fallback": {
+        "max_stalls": 2,
+        "on_fail": "escalate_l2",
+        "max_retries": 1
+      },
+      "budget": {
+        "max_steps": 12,
+        "max_seconds": 120,
+        "max_model_calls": 10
+      },
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "requires_uia": false,
+      "source": "资源管理器 CTRL+SHIFT+N 新建文件夹为 Windows 标准快捷键，见 https://support.microsoft.com/zh-cn/accessibility/windows/keyboard-shortcuts-in-windows；目录存在性由 file 验收回读",
+      "version": 1,
+      "tests": {
+        "hit": [
+          "在 D:\\tmp 下新建文件夹叫 报告",
+          "在 D:\\work 里创建一个目录名为 备份"
+        ],
+        "miss": [
+          "在 D:\\tmp 下新建一个文本文档",
+          "把 D:\\a.txt 复制到桌面"
+        ]
+      }
+    },
+    {
+      "id": "l1.files.item.rename",
+      "title": "把指定文件重命名为新的完整路径",
+      "match": {
+        "intent_regex": "^(?:把|将)\\s*(?P<old_path>[A-Za-z]:\\\\[^\\s*?\"<>|]+)\\s*(?:重命名为|重命名|改名为|改名|更名为|改成|改为|换成)\\s*(?P<new_path>[A-Za-z]:\\\\[^\\s*?\"<>|]+)$",
+        "negatives": [
+          "把 D:\\a.txt 复制到 D:\\b.txt",
+          "删除 D:\\a.txt"
+        ]
+      },
+      "slots": {
+        "old_path": {
+          "regex": "^[A-Za-z]:\\\\[^\\r\\n*?\"<>|]{1,200}$",
+          "max": 200,
+          "required": true
+        },
+        "new_path": {
+          "regex": "^[A-Za-z]:\\\\[^\\r\\n*?\"<>|]{1,200}$",
+          "max": 200,
+          "required": true
+        }
+      },
+      "requires": {
+        "pre": [],
+        "window": "文件资源管理器|File Explorer"
+      },
+      "entry_steps": [
+        "focus 文件资源管理器|File Explorer"
+      ],
+      "allowed_verbs": [
+        "key",
+        "type",
+        "wait",
+        "waitfor",
+        "focus",
+        "shot",
+        "done"
+      ],
+      "need_see": false,
+      "milestones": [
+        {
+          "id": "m1",
+          "want": "旧文件 {old_path} 在资源管理器中处于选中态",
+          "hint": "当前窗口不是资源管理器或没选中旧文件，就如实报告并停止"
+        },
+        {
+          "id": "m2",
+          "want": "F2 进入重命名编辑态，填入新文件名",
+          "hint": "取 {new_path} 的文件名部分填入编辑框；不要改目录"
+        },
+        {
+          "id": "m3",
+          "want": "回车确认，旧名已消失、新名生效",
+          "hint": "若提示同名已存在，停止并如实报告，不要覆盖"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "file",
+          "path": "{new_path}",
+          "must": "exists",
+          "timeout_s": 10
+        },
+        {
+          "kind": "file",
+          "path": "{old_path}",
+          "must": "not_exists",
+          "timeout_s": 10
+        }
+      ],
+      "stop_if": [
+        "出现 UAC 提权窗口",
+        "窗口标题含 错误|Error|无响应",
+        "弹出同名文件已存在的冲突提示"
+      ],
+      "fallback": {
+        "max_stalls": 2,
+        "on_fail": "escalate_l2",
+        "max_retries": 1
+      },
+      "budget": {
+        "max_steps": 10,
+        "max_seconds": 100,
+        "max_model_calls": 8
+      },
+      "risk": "medium",
+      "priority": 58,
+      "enabled": true,
+      "requires_uia": false,
+      "source": "资源管理器 F2 重命名为 Windows 标准快捷键，见 https://support.microsoft.com/zh-cn/accessibility/windows/keyboard-shortcuts-in-windows；新旧文件存在性由 file 验收双向回读",
+      "version": 1,
+      "tests": {
+        "hit": [
+          "把 D:\\tmp\\a.txt 重命名为 D:\\tmp\\b.txt",
+          "将 D:\\note.txt 改名为 D:\\backup.txt"
+        ],
+        "miss": [
+          "把 D:\\a.txt 复制到 D:\\b.txt",
+          "删除 D:\\a.txt"
+        ]
+      }
+    },
+    {
+      "id": "l1.files.file.open",
+      "title": "用默认程序打开指定文件",
+      "match": {
+        "intent_regex": "^(?:打开\\s*|(?:把|将)\\s*)(?P<path>[A-Za-z]:\\\\[^\\s*?\"<>|]+?)\\s*(?:这个)?\\s*(?:文件|文件)?\\s*(?:打开|打开看一下|打开查看)?$",
+        "negatives": [
+          "打开记事本",
+          "把 D:\\a.txt 改名为 b.txt"
+        ]
+      },
+      "slots": {
+        "path": {
+          "regex": "^[A-Za-z]:\\\\[^\\r\\n*?\"<>|]{1,200}$",
+          "max": 200,
+          "required": true
+        },
+        "name": {
+          "regex": "[^\\\\/:*?\"<>|\\s]+\\.[^\\\\/:*?\"<>|\\s]+",
+          "max": 120,
+          "required": true
+        }
+      },
+      "requires": {
+        "pre": [],
+        "window": ""
+      },
+      "entry_steps": [
+        "open {path}",
+        "waitfor (?i){name} 8"
+      ],
+      "allowed_verbs": [
+        "key",
+        "type",
+        "wait",
+        "waitfor",
+        "focus",
+        "shot",
+        "done"
+      ],
+      "need_see": false,
+      "milestones": [
+        {
+          "id": "m1",
+          "want": "已对 {path} 调用默认程序打开",
+          "hint": "startfile 调起关联程序；文件不存在就如实报告"
+        },
+        {
+          "id": "m2",
+          "want": "关联程序窗口在前台，标题含文件名 {name}",
+          "hint": "标题里出现文件名主体即达成；关联程序弹错误提示则停止"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "(?i){name}",
+          "timeout_s": 8
+        }
+      ],
+      "stop_if": [
+        "出现 UAC 提权窗口",
+        "窗口标题含 错误|Error|无响应|找不到",
+        "文件被占用或已损坏的提示"
+      ],
+      "fallback": {
+        "max_stalls": 2,
+        "on_fail": "escalate_l2",
+        "max_retries": 1
+      },
+      "budget": {
+        "max_steps": 10,
+        "max_seconds": 100,
+        "max_model_calls": 8
+      },
+      "risk": "low",
+      "priority": 58,
+      "enabled": true,
+      "requires_uia": false,
+      "entry_finish": true,
+      "source": "os.startfile 调用系统默认关联程序为 Windows 标准行为，见 https://learn.microsoft.com/windows/win32/shell/launching-apps；窗口标题含文件名由 window 验收回读",
+      "version": 1,
+      "tests": {
+        "hit": [
+          "把 D:\\桌面\\x.txt 打开",
+          "打开 D:\\note.txt"
+        ],
+        "miss": [
+          "打开记事本",
+          "把 D:\\a.txt 改名为 b.txt"
+        ]
+      }
+    }
+  ]
+}

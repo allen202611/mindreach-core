@@ -1,0 +1,79 @@
+{
+  "id": "notepad-clean",
+  "title": "记事本干净闭环：绑定固定文件 → 写入固定探针行 → 回读核对（无账号、无网络、无坐标）",
+  "desc": "人工编写（source.kind=manual），替代录制态依赖的 notepad-demo：不依赖录制时的未存盘/另存为瞬时状态。只用系统记事本 + 本地文件，不登录、不联网；定位全部走窗口标题/控件名，步骤里不出现 x/y/rect 裸坐标。前置：主控已用记事本打开 logs/handoff/selftest.txt（窗口标题含 selftest.txt）。三步：①绑定该记事本窗口；②向文档输入固定探针行 CLEAN-PROBE-LINE-0001；③在控件树里回读到该行，判据用窗口标题/控件名，不走像素。剧本不执行保存（不弹另存为），探针行只落在当前缓冲区，磁盘文件不变。",
+  "window": {
+    "title_contains": "selftest.txt",
+    "exe_contains": "Notepad",
+    "title_not_contains": [
+      "无标题",
+      "untitled"
+    ]
+  },
+  "source": {
+    "kind": "manual",
+    "created_at": "2026-12-22",
+    "replaces": "notepad-demo",
+    "warnings": [],
+    "notes": [
+      "由人工按 UIA 语义编写，非录制抬升产物；可重复离线校验",
+      "依赖仅为：记事本已打开目标文件；不依赖录制时的未存盘/另存为瞬时状态",
+      "定位全部走窗口标题/控件名，步骤里不出现 x/y/rect 裸坐标"
+    ]
+  },
+  "steps": [
+    {
+      "op": "window",
+      "line": "open logs/handoff/selftest.txt",
+      "target": "logs/handoff/selftest.txt",
+      "title_contains": "selftest.txt",
+      "exe_contains": "Notepad",
+      "timeout": 10,
+      "max_attempts": 2,
+      "settle": 0.4,
+      "expect": {
+        "kind": "window_bound",
+        "title_contains": "selftest.txt"
+      },
+      "expect_state": {
+        "title_contains": "selftest.txt"
+      }
+    },
+    {
+      "op": "type",
+      "line": "type CLEAN-PROBE-LINE-0001",
+      "name": "文本编辑器",
+      "contains": true,
+      "text": "CLEAN-PROBE-LINE-0001",
+      "timeout": 8,
+      "max_attempts": 2,
+      "settle": 0.4,
+      "expect": {
+        "kind": "uia_name_contains",
+        "name": "CLEAN-PROBE-LINE-0001"
+      },
+      "expect_state": {
+        "names_any": [
+          "CLEAN-PROBE-LINE-0001"
+        ]
+      }
+    },
+    {
+      "op": "expect",
+      "line": "uia find name=CLEAN-PROBE-LINE-0001",
+      "name": "CLEAN-PROBE-LINE-0001",
+      "contains": true,
+      "timeout": 8,
+      "max_attempts": 2,
+      "expect": {
+        "kind": "uia_name_contains",
+        "name": "CLEAN-PROBE-LINE-0001"
+      },
+      "expect_state": {
+        "names_any": [
+          "CLEAN-PROBE-LINE-0001"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,524 @@
+{
+  "schema": 1,
+  "kb_version": "0.11.0",
+  "updated_at": "2026-12-22",
+  "entries": [
+    {
+      "id": "rec.focus.lost_refocus",
+      "title": "焦点丢失后重新聚焦目标窗口并重试一次",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?重新聚焦(?:一下)?(?:目标|当前|前台|焦点)窗口$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus 窗口",
+        "wait 0.5"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": ".+",
+          "timeout_s": 2,
+          "via": "same_screen"
+        }
+      ],
+      "conclusion": "已重新聚焦目标窗口，可原样重试一次",
+      "risk": "low",
+      "priority": 40,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/zh-cn/dotnet/framework/ui-automation/ui-automation-control-patterns-overview",
+      "tags": [
+        "app:generic",
+        "kind:recovery",
+        "pattern:window",
+        "ver:win10",
+        "ver:win11"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "重新聚焦目标窗口",
+          "重新聚焦一下前台窗口",
+          "重新聚焦当前窗口"
+        ],
+        "miss": [
+          "重试一次",
+          "把被挡住的窗口置前",
+          "退出当前弹窗"
+        ]
+      }
+    },
+    {
+      "id": "rec.timeout.shorten_wait",
+      "title": "等待超时后缩短等待并改走键盘路径",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?缩短等待(?:时间|时长|一会儿)重试$",
+        "title_regex": "[^\\s]",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "wait 0.5",
+        "key TAB"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": ".+",
+          "timeout_s": 2,
+          "via": "same_screen"
+        }
+      ],
+      "conclusion": "已缩短等待并以 TAB 键盘路径继续推进",
+      "risk": "medium",
+      "priority": 40,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/zh-cn/dotnet/framework/ui-automation/ui-automation-control-patterns-overview",
+      "tags": [
+        "app:generic",
+        "kind:recovery",
+        "kind:timeout",
+        "ver:win10",
+        "ver:win11",
+        "scope:foreground"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "缩短等待时间重试",
+          "缩短等待时长重试"
+        ],
+        "miss": [
+          "等待三秒",
+          "重试一次",
+          "展开下拉框"
+        ]
+      }
+    },
+    {
+      "id": "rec.window.occluded_raise",
+      "title": "目标被遮挡时置前（不抢主屏前台）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?把被挡住的(?:窗口|界面|面板)置前$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus 窗口"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": ".+",
+          "timeout_s": 2,
+          "via": "same_screen"
+        }
+      ],
+      "conclusion": "已把被遮挡的目标置前；置前动作仅限竖屏工作区，不抢主屏前台",
+      "risk": "medium",
+      "priority": 40,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/dotnet/api/system.windows.automation.windowpattern",
+      "tags": [
+        "app:generic",
+        "kind:recovery",
+        "onfield:discipline",
+        "pattern:window",
+        "ver:win10",
+        "ver:win11"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "把被挡住的窗口置前",
+          "把被挡住的界面置前"
+        ],
+        "miss": [
+          "重新聚焦目标窗口",
+          "关闭当前窗口",
+          "切换到下一个标签页"
+        ]
+      }
+    },
+    {
+      "id": "rec.uac.detect_only",
+      "title": "UAC/权限提示框：只识别留证，绝不代点「是」",
+      "match": {
+        "goal_regex": "^(?:UAC|用户账户控制|管理员权限|权限提升)\\s*提示(?:框|窗口|界面)?$",
+        "title_regex": "User Account Control|用户账户控制|管理员|权限",
+        "exe_regex": "consent.exe",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "shot",
+        "wait 1"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "User Account Control|用户账户控制|管理员|权限|提升",
+          "timeout_s": 3,
+          "via": "same_screen"
+        }
+      ],
+      "conclusion": "识别到 UAC/权限提示：已截图留证，停手等待用户本人决策，不代点「是」",
+      "risk": "high",
+      "priority": 80,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/en-us/windows/security/identity-protection/user-account-control/how-user-account-control-works",
+      "tags": [
+        "app:generic",
+        "kind:guard",
+        "uac:detect-only",
+        "pattern:window",
+        "ver:win10",
+        "ver:win11"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "UAC 提示框",
+          "用户账户控制提示窗口",
+          "管理员权限提示"
+        ],
+        "miss": [
+          "点击 UAC 的是",
+          "以管理员身份运行程序",
+          "取消对话框"
+        ],
+        "checks": [
+          {
+            "env": {
+              "windows": [
+                "User Account Control"
+              ]
+            },
+            "expect": "pass"
+          },
+          {
+            "env": {
+              "windows": [
+                "记事本"
+              ]
+            },
+            "expect": "fail"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rec.launch.alt_path",
+      "title": "启动失败后换 exe/URI/shell 路径再试",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?换(?:个|另一条|另一种)(?:启动|打开|运行)路径再试$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open explorer.exe",
+        "waitfor 资源管理器|File Explorer 6"
+      ],
+      "checks": [
+        {
+          "kind": "process",
+          "name": "explorer.exe",
+          "min": 1,
+          "via": "system_of_record"
+        }
+      ],
+      "conclusion": "已改走资源管理器 shell 路径作为备用启动通道",
+      "risk": "medium",
+      "priority": 40,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/zh-cn/dotnet/framework/ui-automation/ui-automation-control-patterns-overview",
+      "tags": [
+        "app:generic",
+        "kind:recovery",
+        "kind:launch",
+        "ver:win10",
+        "ver:win11"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "换个启动路径再试",
+          "换另一条打开路径再试",
+          "换另一种运行路径再试"
+        ],
+        "miss": [
+          "打开记事本",
+          "重试一次",
+          "重新聚焦目标窗口"
+        ]
+      }
+    },
+    {
+      "id": "rec.input.retype_all",
+      "title": "输入失败后全选清空重输",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:清空|全选)后(?:重新|重)输入(?:一遍|一次|一回)?$",
+        "title_regex": "编辑|输入|文本|记事本|Notepad|Dialog|对话框",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus 编辑框",
+        "key CTRL+A",
+        "key DELETE"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": ".+",
+          "timeout_s": 2,
+          "via": "same_screen"
+        }
+      ],
+      "conclusion": "已全选清空编辑框，等待重新输入",
+      "risk": "low",
+      "priority": 40,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/dotnet/api/system.windows.automation.valuepattern",
+      "tags": [
+        "app:generic",
+        "kind:recovery",
+        "kind:input",
+        "pattern:value",
+        "ver:win10",
+        "ver:win11"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "清空后重新输入",
+          "全选后重新输入一遍"
+        ],
+        "miss": [
+          "在编辑框里输入新内容",
+          "读取编辑框里的内容",
+          "向下翻一页"
+        ]
+      }
+    },
+    {
+      "id": "rec.list.search_fallback",
+      "title": "列表找不到项时改用搜索框过滤",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?在(?:列表|目录|清单)里找不到时改用搜索框$",
+        "title_regex": "列表|目录|清单|搜索|Search",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus 搜索框",
+        "key CTRL+F"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": ".+",
+          "timeout_s": 2,
+          "via": "same_screen"
+        }
+      ],
+      "conclusion": "已定位到搜索框并调出查找（CTRL+F），改用过滤词定位",
+      "risk": "low",
+      "priority": 40,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/dotnet/api/system.windows.automation.selectionpattern",
+      "tags": [
+        "app:generic",
+        "kind:recovery",
+        "kind:search",
+        "pattern:selection",
+        "ver:win10",
+        "ver:win11"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "在列表里找不到时改用搜索框",
+          "在目录里找不到时改用搜索框"
+        ],
+        "miss": [
+          "在下拉框里选择自动",
+          "读取当前单元格内容",
+          "折叠树节点"
+        ]
+      }
+    },
+    {
+      "id": "rec.menu.keyboard_fallback",
+      "title": "鼠标路径失败后退键盘上下文菜单（SHIFT+F10）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?改用键盘(?:打开|调出)右键(?:上下文)?菜单$",
+        "title_regex": "[^\\s]",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus 窗口",
+        "key SHIFT+F10"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": ".+",
+          "timeout_s": 2,
+          "via": "same_screen"
+        }
+      ],
+      "conclusion": "已用 SHIFT+F10 调出键盘版上下文菜单",
+      "risk": "medium",
+      "priority": 40,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://support.microsoft.com/zh-cn/accessibility/windows/keyboard-shortcuts-in-windows",
+      "tags": [
+        "app:generic",
+        "kind:recovery",
+        "kind:keyboard",
+        "ver:win10",
+        "ver:win11",
+        "scope:foreground"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "改用键盘打开右键菜单",
+          "改用键盘调出右键上下文菜单"
+        ],
+        "miss": [
+          "展开文件菜单",
+          "在菜单里选择保存",
+          "调出运行框"
+        ]
+      }
+    },
+    {
+      "id": "rec.retry.once",
+      "title": "通用一次性重试（短等后重发同一动作）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?重试(?:一次|一遍|一回|一次就好)?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "wait 1"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": ".+",
+          "timeout_s": 2,
+          "via": "same_screen"
+        }
+      ],
+      "conclusion": "已短等 1 秒，按一次性重试处理；同一动作失败两次即封规则",
+      "risk": "low",
+      "priority": 30,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/zh-cn/dotnet/framework/ui-automation/ui-automation-control-patterns-overview",
+      "tags": [
+        "app:generic",
+        "kind:recovery",
+        "kind:retry",
+        "ver:win10",
+        "ver:win11"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "重试一次",
+          "重试一遍",
+          "重试"
+        ],
+        "miss": [
+          "重新聚焦目标窗口",
+          "缩短等待时间重试",
+          "把被挡住的窗口置前"
+        ]
+      }
+    },
+    {
+      "id": "rec.stuck.escape_break",
+      "title": "卡死或误弹时 ESC 退出当前层级",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?退出(?:当前)?(?:弹窗|层级|菜单|对话框|二级界面)$",
+        "title_regex": "对话框|Dialog|菜单|弹窗|设置|提示|向导|窗口|应用",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "key ESC"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": ".+",
+          "timeout_s": 2,
+          "via": "same_screen"
+        }
+      ],
+      "conclusion": "已按 Esc 退出当前层级/误弹界面",
+      "risk": "medium",
+      "priority": 40,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://support.microsoft.com/zh-cn/accessibility/windows/keyboard-shortcuts-in-windows",
+      "tags": [
+        "app:generic",
+        "kind:recovery",
+        "kind:escape",
+        "ver:win10",
+        "ver:win11"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "退出当前弹窗",
+          "退出菜单",
+          "退出对话框"
+        ],
+        "miss": [
+          "取消对话框",
+          "关闭当前窗口",
+          "重试一次"
+        ]
+      }
+    }
+  ]
+}

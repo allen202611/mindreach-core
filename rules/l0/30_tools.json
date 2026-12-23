@@ -1,0 +1,504 @@
+{
+  "schema": 1,
+  "kb_version": "0.11.0",
+  "updated_at": "2026-12-19",
+  "entries": [
+    {
+      "id": "tools.notepad.open",
+      "title": "打开记事本",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|启动|运行)\\s*(?:记事本|notepad)$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open notepad.exe",
+        "waitfor 记事本|Notepad 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "记事本|Notepad",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开记事本",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "本机实测 2026-12-19: where.exe notepad.exe；窗口标题实测“记事本”（Windows 11 26H2）",
+      "tags": [
+        "os:tool"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开记事本",
+          "启动 notepad"
+        ],
+        "miss": [
+          "打开写字板",
+          "新建文本文档"
+        ]
+      }
+    },
+    {
+      "id": "tools.calc.open",
+      "title": "打开计算器",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|启动|运行)\\s*(?:计算器|calc)$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open calc.exe",
+        "waitfor 计算器|Calculator 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "计算器|Calculator",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开计算器",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "本机实测 2026-12-19: where.exe calc.exe；窗口标题实测“计算器”（Windows 11 26H2）",
+      "tags": [
+        "os:tool"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开计算器",
+          "启动 calc"
+        ],
+        "miss": [
+          "打开换算工具",
+          "算一下总和"
+        ]
+      }
+    },
+    {
+      "id": "tools.mspaint.open",
+      "title": "打开画图",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|启动|运行)\\s*(?:画图|mspaint)$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open mspaint.exe",
+        "waitfor 画图|Paint 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "画图|Paint",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开画图",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "本机实测 2026-12-19: where.exe mspaint.exe；窗口标题实测“画图”（Windows 11 26H2）",
+      "tags": [
+        "os:tool"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开画图",
+          "启动 mspaint"
+        ],
+        "miss": [
+          "打开截图工具",
+          "编辑一张图片"
+        ]
+      }
+    },
+    {
+      "id": "tools.charmap.open",
+      "title": "打开字符映射表",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|启动|运行)\\s*(?:字符映射表|charmap)$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open charmap.exe",
+        "waitfor 字符映射表|Character Map 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "字符映射表|Character Map",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开字符映射表",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "本机实测 2026-12-19: where.exe charmap.exe；窗口标题实测“字符映射表”（Windows 11 26H2）",
+      "tags": [
+        "os:tool"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开字符映射表",
+          "启动 charmap"
+        ],
+        "miss": [
+          "打开键盘",
+          "插入特殊符号"
+        ]
+      }
+    },
+    {
+      "id": "tools.osk.open",
+      "title": "打开屏幕键盘",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|启动|运行)\\s*(?:屏幕键盘|osk)$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open osk.exe",
+        "waitfor 屏幕键盘|On-Screen Keyboard 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "屏幕键盘|On-Screen Keyboard",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开屏幕键盘",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "本机实测 2026-12-19: where.exe osk.exe；窗口标题实测“屏幕键盘”（Windows 11 26H2）",
+      "tags": [
+        "os:tool"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开屏幕键盘",
+          "启动 osk"
+        ],
+        "miss": [
+          "打开触摸键盘",
+          "输入文字"
+        ]
+      }
+    },
+    {
+      "id": "tools.magnify.open",
+      "title": "打开放大镜",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|启动|运行)\\s*(?:放大镜|magnify)$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open magnify.exe",
+        "waitfor 放大镜|Magnifier 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "放大镜|Magnifier",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开放大镜",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "本机实测 2026-12-19: where.exe magnify.exe；窗口标题实测“放大镜”（Windows 11 26H2）",
+      "tags": [
+        "os:tool"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开放大镜",
+          "启动 magnify"
+        ],
+        "miss": [
+          "打开辅助功能",
+          "放大屏幕"
+        ]
+      }
+    },
+    {
+      "id": "tools.snippingtool.open",
+      "title": "打开截图工具",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|启动|运行)\\s*(?:截图工具|snippingtool|Snipping\\s*Tool|截图)$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open snippingtool.exe",
+        "waitfor 截图工具|Snipping Tool 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "截图工具|Snipping Tool",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开截图工具",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "本机实测 2026-12-19: where.exe snippingtool.exe；窗口标题实测“截图工具”（Windows 11 26H2）",
+      "tags": [
+        "os:tool"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开截图工具",
+          "启动 Snipping Tool"
+        ],
+        "miss": [
+          "打开拍照工具",
+          "截一张当前屏幕"
+        ]
+      }
+    },
+    {
+      "id": "tools.folder.desktop.open",
+      "title": "打开桌面文件夹",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|进到)\\s*桌面(?:文件夹)?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [
+        {
+          "kind": "file_exists",
+          "path": "C:\\Users\\13069\\Desktop"
+        }
+      ],
+      "steps": [
+        "open C:\\Users\\13069\\Desktop",
+        "waitfor 桌面|Desktop 5"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "桌面|Desktop",
+          "timeout_s": 5
+        }
+      ],
+      "conclusion": "已打开桌面文件夹",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "本机实测 2026-12-19: Start-Process explorer.exe -ArgumentList \"C:\\Users\\13069\\Desktop\"；窗口标题实测“桌面 - 文件资源管理器”（Windows 11 26H2）",
+      "tags": [
+        "os:tool",
+        "os:explorer"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开桌面",
+          "进到桌面文件夹"
+        ],
+        "miss": [
+          "打开下载文件夹",
+          "把文件放到桌面"
+        ]
+      }
+    },
+    {
+      "id": "tools.folder.downloads.open",
+      "title": "打开下载文件夹",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|进到)\\s*下载(?:文件夹)?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [
+        {
+          "kind": "file_exists",
+          "path": "C:\\Users\\13069\\Downloads"
+        }
+      ],
+      "steps": [
+        "open C:\\Users\\13069\\Downloads",
+        "waitfor 下载|Downloads 5"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "下载|Downloads",
+          "timeout_s": 5
+        }
+      ],
+      "conclusion": "已打开下载文件夹",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "本机实测 2026-12-19: Start-Process explorer.exe -ArgumentList \"C:\\Users\\13069\\Downloads\"；窗口标题实测“下载 - 文件资源管理器”（Windows 11 26H2）",
+      "tags": [
+        "os:tool",
+        "os:explorer"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开下载",
+          "进到下载文件夹"
+        ],
+        "miss": [
+          "打开桌面文件夹",
+          "把文件存到下载"
+        ]
+      }
+    },
+    {
+      "id": "tools.folder.documents.open",
+      "title": "打开文档文件夹",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|进到)\\s*文档(?:文件夹)?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [
+        {
+          "kind": "file_exists",
+          "path": "C:\\Users\\13069\\Documents"
+        }
+      ],
+      "steps": [
+        "open C:\\Users\\13069\\Documents",
+        "waitfor 文档|Documents 5"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "文档|Documents",
+          "timeout_s": 5
+        }
+      ],
+      "conclusion": "已打开文档文件夹",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "本机实测 2026-12-19: Start-Process explorer.exe -ArgumentList \"C:\\Users\\13069\\Documents\"；窗口标题实测“文档 - 文件资源管理器”（Windows 11 26H2）",
+      "tags": [
+        "os:tool",
+        "os:explorer"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开文档",
+          "进到文档文件夹"
+        ],
+        "miss": [
+          "打开图片文件夹",
+          "保存到文档"
+        ]
+      }
+    },
+    {
+      "id": "tools.folder.pictures.open",
+      "title": "打开图片文件夹",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|进到)\\s*图片(?:文件夹)?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [
+        {
+          "kind": "file_exists",
+          "path": "C:\\Users\\13069\\Pictures"
+        }
+      ],
+      "steps": [
+        "open C:\\Users\\13069\\Pictures",
+        "waitfor 图片|Pictures 5"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "图片|Pictures",
+          "timeout_s": 5
+        }
+      ],
+      "conclusion": "已打开图片文件夹",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "本机实测 2026-12-19: Start-Process explorer.exe -ArgumentList \"C:\\Users\\13069\\Pictures\"；窗口标题实测“图片 - 文件资源管理器”（Windows 11 26H2）",
+      "tags": [
+        "os:tool",
+        "os:explorer"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开图片",
+          "进到图片文件夹"
+        ],
+        "miss": [
+          "打开文档文件夹",
+          "查看图片"
+        ]
+      }
+    }
+  ]
+}

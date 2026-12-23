@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "kb_version": "0.11.0",
+  "updated_at": "2026-12-19",
+  "entries": [
+    {
+      "id": "edit.save_as",
+      "title": "另存为（当前窗口）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?另存为(?:当前文件|当前文档|文档)?$",
+        "title_regex": "记事本|Notepad|Word|Excel|PowerPoint|WPS|文档|编辑器|浏览器|网页|资源管理器",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "key F12"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "另存为|Save As",
+          "timeout_s": 4
+        }
+      ],
+      "conclusion": "已打开另存为对话框（F12，作用在当前焦点窗口）",
+      "risk": "medium",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://support.microsoft.com/zh-cn/accessibility/windows/keyboard-shortcuts-in-windows",
+      "tags": [
+        "app:edit",
+        "kind:key"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "另存为",
+          "另存为当前文档"
+        ],
+        "miss": [
+          "保存当前文件",
+          "把文件另存为 PDF"
+        ]
+      }
+    },
+    {
+      "id": "edit.notepad.input_text",
+      "title": "在记事本里输入指定文字（槽位回读）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?在记事本里输入(?P<text>(?:(?!然后|再|顺便|接着|并且|并|之后|以后|同时|随后|最后)[^\\r\\n])+)$",
+        "title_regex": "记事本|Notepad",
+        "exe_regex": "notepad.exe",
+        "not_title_regex": ""
+      },
+      "slots": {
+        "text": {
+          "regex": "在记事本里输入((?:(?!然后|再|顺便|接着|并且|并|之后|以后|同时|随后|最后)[^\\r\\n])+)",
+          "max": 200,
+          "required": true,
+          "deny": [
+            "然后",
+            "再",
+            "顺便",
+            "接着",
+            "并",
+            "之后",
+            "以后",
+            "同时",
+            "最后",
+            "吗",
+            "怎么样"
+          ]
+        }
+      },
+      "preconditions": [],
+      "steps": [
+        "open notepad.exe",
+        "waitfor 记事本|Notepad 6",
+        "focus 记事本",
+        "type {text}",
+        "key CTRL+A",
+        "key CTRL+C"
+      ],
+      "checks": [
+        {
+          "kind": "clipboard",
+          "regex": "^{text}$",
+          "timeout_s": 4
+        }
+      ],
+      "conclusion": "已在记事本输入：{text}，并回读一致",
+      "risk": "low",
+      "priority": 70,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://support.microsoft.com/zh-cn/windows/apps/help-in-notepad",
+      "tags": [
+        "app:notepad",
+        "kind:input"
+      ],
+      "version": 3,
+      "tests": {
+        "hit": [
+          "在记事本里输入你好世界",
+          "在记事本里输入desk pilot 规则草稿",
+          "帮我在记事本里输入第一行稿子"
+        ],
+        "miss": [
+          "打开记事本",
+          "把这段文字输入到记事本",
+          "在记事本里输入你好世界然后关掉记事本",
+          "在记事本里输入你好世界，顺便看下原因",
+          "在记事本里输入你好世界吗",
+          "在记事本里输入你好世界怎么样",
+          "帮我在记事本里输入你好世界一下再截图",
+          "在记事本里输入会议纪要并另存为a.txt",
+          "在记事本里输入素材之后做成视频"
+        ]
+      }
+    }
+  ]
+}

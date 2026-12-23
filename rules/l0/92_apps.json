@@ -1,0 +1,890 @@
+{
+  "schema": 1,
+  "kb_version": "0.11.0",
+  "updated_at": "2026-12-22",
+  "entries": [
+    {
+      "id": "app.word.open",
+      "title": "启动 Microsoft Word",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|启动|运行)\\s*(?:Microsoft\\s*)?Word$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [
+        {
+          "kind": "exe_present",
+          "name": "C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE"
+        }
+      ],
+      "steps": [
+        "open C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE",
+        "wait 3"
+      ],
+      "checks": [
+        {
+          "kind": "process",
+          "name": "WINWORD.EXE",
+          "min": 1
+        }
+      ],
+      "conclusion": "已启动 Microsoft Word",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://support.microsoft.com/zh-cn/accessibility/word/keyboard-shortcuts-in-word",
+      "tags": [
+        "app:word",
+        "ver:365",
+        "kind:launch"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开 Word",
+          "启动 Microsoft Word"
+        ],
+        "miss": [
+          "打开 Excel",
+          "打开微信"
+        ]
+      }
+    },
+    {
+      "id": "app.excel.open",
+      "title": "启动 Microsoft Excel",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|启动|运行)\\s*(?:Microsoft\\s*)?Excel$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [
+        {
+          "kind": "exe_present",
+          "name": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE"
+        }
+      ],
+      "steps": [
+        "open C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE",
+        "wait 3"
+      ],
+      "checks": [
+        {
+          "kind": "process",
+          "name": "EXCEL.EXE",
+          "min": 1
+        }
+      ],
+      "conclusion": "已启动 Microsoft Excel",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://support.microsoft.com/zh-cn/accessibility/excel/keyboard-shortcuts-in-excel",
+      "tags": [
+        "app:excel",
+        "ver:365",
+        "kind:launch"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开 Excel",
+          "启动 Excel"
+        ],
+        "miss": [
+          "打开 Word",
+          "打开微信"
+        ]
+      }
+    },
+    {
+      "id": "app.ppt.open",
+      "title": "启动 Microsoft PowerPoint",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|启动|运行)\\s*(?:Microsoft\\s*)?(?:PowerPoint|PPT)$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [
+        {
+          "kind": "exe_present",
+          "name": "C:\\Program Files\\Microsoft Office\\root\\Office16\\POWERPNT.EXE"
+        }
+      ],
+      "steps": [
+        "open C:\\Program Files\\Microsoft Office\\root\\Office16\\POWERPNT.EXE",
+        "wait 3"
+      ],
+      "checks": [
+        {
+          "kind": "process",
+          "name": "POWERPNT.EXE",
+          "min": 1
+        }
+      ],
+      "conclusion": "已启动 Microsoft PowerPoint",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://support.microsoft.com/zh-cn/accessibility/powerpoint/use-keyboard-shortcuts-to-create-powerpoint-presentations",
+      "tags": [
+        "app:powerpoint",
+        "ver:365",
+        "kind:launch"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开 PowerPoint",
+          "启动 PPT"
+        ],
+        "miss": [
+          "打开 Word",
+          "打开浏览器"
+        ]
+      }
+    },
+    {
+      "id": "app.doc.save",
+      "title": "保存当前文档（CTRL+S）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:保存|保存一下)(?:当前文档|这个文档|当前文件|这个文件|文档|文件)?$",
+        "title_regex": "Word|Excel|PowerPoint",
+        "exe_regex": "winword|excel|powerpnt",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus Word|Excel|PowerPoint",
+        "key CTRL+S"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "Word|Excel|PowerPoint",
+          "timeout_s": 4
+        }
+      ],
+      "conclusion": "已保存当前文档（CTRL+S）",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://support.microsoft.com/zh-cn/accessibility/word/keyboard-shortcuts-in-word",
+      "tags": [
+        "app:office",
+        "kind:key"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "保存当前文档",
+          "保存这个文件"
+        ],
+        "miss": [
+          "另存为",
+          "关闭 Word"
+        ]
+      }
+    },
+    {
+      "id": "app.doc.close_doc",
+      "title": "关闭当前文档（CTRL+W）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:关闭|关掉)(?:当前|这个)?(?:文档|文件)$",
+        "title_regex": "Word|Excel|PowerPoint",
+        "exe_regex": "winword|excel|powerpnt",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus Word|Excel|PowerPoint",
+        "key CTRL+W"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "Word|Excel|PowerPoint",
+          "timeout_s": 4
+        }
+      ],
+      "conclusion": "已关闭当前文档（CTRL+W；未保存时会先弹保存确认）",
+      "risk": "medium",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://support.microsoft.com/zh-cn/accessibility/word/keyboard-shortcuts-in-word",
+      "tags": [
+        "app:office",
+        "kind:key"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "关闭当前文档",
+          "关掉这个文件"
+        ],
+        "miss": [
+          "退出 Word",
+          "另存为"
+        ]
+      }
+    },
+    {
+      "id": "app.app.exit",
+      "title": "退出当前 Office 应用（ALT+F4）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:退出|关闭|关掉)\\s*(?:Word|Excel|PowerPoint|当前 Office 应用)$",
+        "title_regex": "Word|Excel|PowerPoint",
+        "exe_regex": "winword|excel|powerpnt",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus Word|Excel|PowerPoint",
+        "key ALT+F4"
+      ],
+      "checks": [
+        {
+          "kind": "window_gone",
+          "regex": "Word|Excel|PowerPoint",
+          "timeout_s": 4
+        }
+      ],
+      "conclusion": "已退出当前 Office 应用（ALT+F4；未保存文档会先弹保存确认）",
+      "risk": "medium",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://support.microsoft.com/zh-cn/accessibility/windows/keyboard-shortcuts-in-windows",
+      "tags": [
+        "app:office",
+        "kind:key",
+        "gate:confirm"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "退出 Word",
+          "关闭当前 Office 应用"
+        ],
+        "miss": [
+          "保存当前文档",
+          "关闭当前文档"
+        ]
+      }
+    },
+    {
+      "id": "app.doc.undo",
+      "title": "撤销上一步操作（CTRL+Z）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?撤销(?:上一步|刚才的操作|一步|一步操作)?$",
+        "title_regex": "Word|Excel|PowerPoint",
+        "exe_regex": "winword|excel|powerpnt",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus Word|Excel|PowerPoint",
+        "key CTRL+Z"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "Word|Excel|PowerPoint",
+          "timeout_s": 4
+        }
+      ],
+      "conclusion": "已撤销上一步操作（CTRL+Z）",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://support.microsoft.com/zh-cn/accessibility/excel/keyboard-shortcuts-in-excel",
+      "tags": [
+        "app:office",
+        "kind:key"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "撤销上一步",
+          "撤销刚才的操作"
+        ],
+        "miss": [
+          "保存文档",
+          "关闭 Word"
+        ]
+      }
+    },
+    {
+      "id": "app.browser.address",
+      "title": "浏览器地址栏输入网址（ALT+D）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:在地址栏输入|打开网址|访问网址)\\s*(.+)$",
+        "title_regex": "Google Chrome|Microsoft Edge|Mozilla Firefox",
+        "exe_regex": "chrome|msedge|firefox",
+        "not_title_regex": ""
+      },
+      "slots": {
+        "url": {
+          "regex": "(?:在地址栏输入|打开网址|访问网址)\\s*(.+)",
+          "max": 200,
+          "required": true
+        }
+      },
+      "preconditions": [],
+      "steps": [
+        "key ALT+D",
+        "type {url}"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "新建标签页|新标签页|New Tab|Chrome|Edge|Firefox",
+          "timeout_s": 4
+        }
+      ],
+      "conclusion": "已在地址栏输入：{url}",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://support.microsoft.com/zh-cn/edge/keyboard-shortcuts-in-microsoft-edge",
+      "tags": [
+        "app:browser",
+        "kind:input"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "在地址栏输入 example.com",
+          "打开网址 bing.com"
+        ],
+        "miss": [
+          "新建标签页",
+          "后退"
+        ]
+      }
+    },
+    {
+      "id": "app.browser.back",
+      "title": "浏览器后退（ALT+←）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:后退|返回|回到上一页|返回上一页|上一页)$",
+        "title_regex": "Google Chrome|Microsoft Edge|Mozilla Firefox",
+        "exe_regex": "chrome|msedge|firefox",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus Google Chrome|Microsoft Edge|Mozilla Firefox",
+        "key ALT+LEFT"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "Google Chrome|Microsoft Edge|Mozilla Firefox",
+          "timeout_s": 4
+        }
+      ],
+      "conclusion": "已后退到上一页（ALT+←）",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://support.microsoft.com/zh-cn/edge/keyboard-shortcuts-in-microsoft-edge",
+      "tags": [
+        "app:browser",
+        "kind:key"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "后退",
+          "返回上一页"
+        ],
+        "miss": [
+          "前进",
+          "新建标签页"
+        ]
+      }
+    },
+    {
+      "id": "app.browser.forward",
+      "title": "浏览器前进（ALT+→）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:前进|向前|下一页)$",
+        "title_regex": "Google Chrome|Microsoft Edge|Mozilla Firefox",
+        "exe_regex": "chrome|msedge|firefox",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus Google Chrome|Microsoft Edge|Mozilla Firefox",
+        "key ALT+RIGHT"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "Google Chrome|Microsoft Edge|Mozilla Firefox",
+          "timeout_s": 4
+        }
+      ],
+      "conclusion": "已前进到下一页（ALT+→）",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://support.microsoft.com/zh-cn/edge/keyboard-shortcuts-in-microsoft-edge",
+      "tags": [
+        "app:browser",
+        "kind:key"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "前进",
+          "下一页"
+        ],
+        "miss": [
+          "后退",
+          "刷新页面"
+        ]
+      }
+    },
+    {
+      "id": "app.browser.reload",
+      "title": "刷新当前页面（F5）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:刷新|重新加载|重载)(?:页面|当前页面|当前网页|网页)?$",
+        "title_regex": "Google Chrome|Microsoft Edge|Mozilla Firefox",
+        "exe_regex": "chrome|msedge|firefox",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus Google Chrome|Microsoft Edge|Mozilla Firefox",
+        "key F5"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "Google Chrome|Microsoft Edge|Mozilla Firefox",
+          "timeout_s": 4
+        }
+      ],
+      "conclusion": "已刷新当前页面（F5）",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://support.microsoft.com/zh-cn/edge/keyboard-shortcuts-in-microsoft-edge",
+      "tags": [
+        "app:browser",
+        "kind:key"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "刷新页面",
+          "重新加载当前网页"
+        ],
+        "miss": [
+          "后退",
+          "关闭标签页"
+        ]
+      }
+    },
+    {
+      "id": "app.browser.tab.close",
+      "title": "关闭当前标签页（CTRL+W）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:关闭|关掉)(?:当前|这个)?标签(?:页|项)?$",
+        "title_regex": "Google Chrome|Microsoft Edge|Mozilla Firefox",
+        "exe_regex": "chrome|msedge|firefox",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus Google Chrome|Microsoft Edge|Mozilla Firefox",
+        "key CTRL+W"
+      ],
+      "checks": [
+        {
+          "kind": "window_gone",
+          "regex": "Google Chrome|Microsoft Edge|Mozilla Firefox",
+          "timeout_s": 4
+        }
+      ],
+      "conclusion": "已关闭当前标签页（CTRL+W）",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://support.google.cn/chrome/answer/157179",
+      "tags": [
+        "app:browser",
+        "kind:key"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "关闭当前标签页",
+          "关掉这个标签项"
+        ],
+        "miss": [
+          "新建标签页",
+          "后退"
+        ]
+      }
+    },
+    {
+      "id": "app.browser.home",
+      "title": "回到浏览器主页（ALT+HOME）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|回到)(?:浏览器)?主页$",
+        "title_regex": "Google Chrome|Microsoft Edge|Mozilla Firefox",
+        "exe_regex": "chrome|msedge|firefox",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus Google Chrome|Microsoft Edge|Mozilla Firefox",
+        "key ALT+HOME"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "Google Chrome|Microsoft Edge|Mozilla Firefox",
+          "timeout_s": 4
+        }
+      ],
+      "conclusion": "已回到浏览器主页（ALT+HOME）",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://support.microsoft.com/zh-cn/edge/keyboard-shortcuts-in-microsoft-edge",
+      "tags": [
+        "app:browser",
+        "kind:key"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开浏览器主页",
+          "回到主页"
+        ],
+        "miss": [
+          "后退",
+          "新建标签页"
+        ]
+      }
+    },
+    {
+      "id": "app.browser.find",
+      "title": "页面内查找（CTRL+F）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:页面内)?查找(?:当前页|当前网页|网页|页面|内容|当前网页内容)?$",
+        "title_regex": "Google Chrome|Microsoft Edge|Mozilla Firefox",
+        "exe_regex": "chrome|msedge|firefox",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus Google Chrome|Microsoft Edge|Mozilla Firefox",
+        "key CTRL+F"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "查找|Find|页面内查找",
+          "timeout_s": 4
+        }
+      ],
+      "conclusion": "已打开页面内查找（CTRL+F）",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://support.microsoft.com/zh-cn/edge/keyboard-shortcuts-in-microsoft-edge",
+      "tags": [
+        "app:browser",
+        "kind:key"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "页面内查找",
+          "查找当前网页内容"
+        ],
+        "miss": [
+          "新建标签页",
+          "后退"
+        ]
+      }
+    },
+    {
+      "id": "app.doc.print",
+      "title": "打印当前文档（CTRL+P）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打印|打印一下)(?:当前文档|这个文档|当前文件|这个文件|文档|文件)?$",
+        "title_regex": "Word|Excel|PowerPoint",
+        "exe_regex": "winword|excel|powerpnt",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus Word|Excel|PowerPoint",
+        "key CTRL+P"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "Word|Excel|PowerPoint",
+          "timeout_s": 4
+        }
+      ],
+      "conclusion": "已调出打印界面（CTRL+P）",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://support.microsoft.com/zh-cn/accessibility/word/keyboard-shortcuts-in-word",
+      "tags": [
+        "app:office",
+        "kind:key"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打印当前文档",
+          "打印这个文件"
+        ],
+        "miss": [
+          "保存文档",
+          "关闭 Word"
+        ]
+      }
+    },
+    {
+      "id": "app.weixin.send",
+      "title": "给微信会话发送消息（高风险，二次确认闸）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?给(?:微信)?(?:好友|联系人|会话)?发消息[:：](.+)$",
+        "title_regex": "微信|WeChat",
+        "exe_regex": "weixin|wechat",
+        "not_title_regex": ""
+      },
+      "slots": {
+        "text": {
+          "regex": "发消息[:：](.+)",
+          "max": 200,
+          "required": true,
+          "deny": [
+            "然后",
+            "再",
+            "顺便",
+            "接着",
+            "并",
+            "之后",
+            "以后",
+            "同时",
+            "最后",
+            "吗",
+            "怎么样"
+          ]
+        }
+      },
+      "preconditions": [],
+      "steps": [
+        "focus 微信|WeChat",
+        "type {text}",
+        "key ENTER"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "微信|WeChat",
+          "timeout_s": 4
+        }
+      ],
+      "conclusion": "已向当前会话发送消息（高风险动作，已过确认闸）：{text}",
+      "risk": "high",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://pc.weixin.qq.com/",
+      "tags": [
+        "app:weixin",
+        "gate:high",
+        "kind:im",
+        "safety:confirm"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "给微信好友发消息：晚上好",
+          "帮我给微信联系人发消息：下班前碰面"
+        ],
+        "miss": [
+          "打开微信",
+          "关闭微信"
+        ]
+      }
+    },
+    {
+      "id": "app.weixin.close",
+      "title": "关闭微信窗口（ALT+F4）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:关闭|退出|关掉)微信$",
+        "title_regex": "微信|WeChat",
+        "exe_regex": "weixin|wechat",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus 微信|WeChat",
+        "key ALT+F4"
+      ],
+      "checks": [
+        {
+          "kind": "window_gone",
+          "regex": "微信|WeChat",
+          "timeout_s": 4
+        }
+      ],
+      "conclusion": "已关闭微信窗口（ALT+F4）",
+      "risk": "medium",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://support.microsoft.com/zh-cn/accessibility/windows/keyboard-shortcuts-in-windows",
+      "tags": [
+        "app:weixin",
+        "kind:key"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "关闭微信",
+          "退出微信"
+        ],
+        "miss": [
+          "打开微信",
+          "给好友发消息"
+        ]
+      }
+    },
+    {
+      "id": "app.notepad.save",
+      "title": "保存记事本内容（CTRL+S）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:保存|保存一下)记事本(?:里的内容|文件|稿子)?$",
+        "title_regex": "记事本|Notepad",
+        "exe_regex": "notepad",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus 记事本|Notepad",
+        "key CTRL+S"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "记事本|Notepad",
+          "timeout_s": 4
+        }
+      ],
+      "conclusion": "已保存记事本内容（CTRL+S）",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://support.microsoft.com/zh-cn/windows/apps/help-in-notepad",
+      "tags": [
+        "app:notepad",
+        "kind:key"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "保存记事本",
+          "保存记事本里的内容"
+        ],
+        "miss": [
+          "打开记事本",
+          "另存为"
+        ]
+      }
+    },
+    {
+      "id": "app.notepad.save_as",
+      "title": "记事本另存为（F12）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?记事本(?:里的稿子|内容)?另存为$",
+        "title_regex": "记事本|Notepad",
+        "exe_regex": "notepad",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus 记事本|Notepad",
+        "key F12"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "另存为|Save As",
+          "timeout_s": 4
+        }
+      ],
+      "conclusion": "已打开记事本另存为对话框（F12）",
+      "risk": "medium",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://support.microsoft.com/zh-cn/windows/apps/help-in-notepad",
+      "tags": [
+        "app:notepad",
+        "kind:key"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "记事本另存为",
+          "记事本内容另存为"
+        ],
+        "miss": [
+          "打开记事本",
+          "保存记事本"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+data/
+logs/
+_cache/
+_drafts/
+_probe/
+backups/
+dist/
+publish/
+keys.local*
+config.json
+*.msix
+*.pfx
+*.key
+license.json

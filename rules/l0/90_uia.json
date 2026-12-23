@@ -1,0 +1,1486 @@
+{
+  "schema": 1,
+  "kb_version": "0.11.0",
+  "updated_at": "2026-12-22",
+  "entries": [
+    {
+      "id": "uia.button.invoke_default",
+      "title": "调用对话框默认按钮（Invoke 模式，Enter）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:触发|点击|调用|按下)\\s*(?:对话框里的|弹窗里的)?(?:确定|确认|OK|是)\\s*(?:按钮|键)$",
+        "title_regex": "对话框|Dialog|属性|设置|另存为|保存|提示|向导",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus 对话框",
+        "key ENTER"
+      ],
+      "checks": [
+        {
+          "kind": "window_gone",
+          "regex": "对话框|Dialog|属性|另存为|向导|提示",
+          "timeout_s": 3,
+          "via": "same_screen"
+        }
+      ],
+      "conclusion": "已按 Invoke 模式触发对话框默认按钮（Enter）",
+      "risk": "medium",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/dotnet/api/system.windows.automation.invokepattern",
+      "tags": [
+        "app:dialog",
+        "kind:invoke",
+        "pattern:invoke",
+        "ver:win10",
+        "ver:win11"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "触发对话框里的确定按钮",
+          "调用确认按钮",
+          "点击 OK 按钮"
+        ],
+        "miss": [
+          "取消对话框",
+          "关掉当前窗口",
+          "把按钮设为禁用"
+        ],
+        "checks": [
+          {
+            "env": {
+              "windows": []
+            },
+            "expect": "pass"
+          },
+          {
+            "env": {
+              "windows": [
+                "属性 系统"
+              ]
+            },
+            "expect": "fail"
+          }
+        ]
+      }
+    },
+    {
+      "id": "uia.button.invoke_cancel",
+      "title": "调用对话框取消按钮（Invoke 模式，Esc）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:触发|点击|调用|按下)\\s*(?:对话框里的|弹窗里的)?(?:取消|Cancel|否)\\s*(?:按钮|键)$",
+        "title_regex": "对话框|Dialog|属性|另存为|保存|提示|向导",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus 对话框",
+        "key ESC"
+      ],
+      "checks": [
+        {
+          "kind": "window_gone",
+          "regex": "对话框|Dialog|属性|另存为|向导|提示",
+          "timeout_s": 3,
+          "via": "same_screen"
+        }
+      ],
+      "conclusion": "已按 Invoke 路径取消对话框（Esc），不提交改动",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/dotnet/api/system.windows.automation.invokepattern",
+      "tags": [
+        "app:dialog",
+        "kind:invoke",
+        "pattern:invoke",
+        "ver:win10",
+        "ver:win11"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "触发对话框里的取消按钮",
+          "调用 Cancel 按钮",
+          "点击否按钮"
+        ],
+        "miss": [
+          "确定对话框",
+          "关闭当前窗口",
+          "展开下拉列表"
+        ]
+      }
+    },
+    {
+      "id": "uia.button.invoke_focused",
+      "title": "触发当前焦点按钮（Invoke 模式，空格）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:调用|激活|触发)(?:当前焦点的|当前选中的)?按钮$",
+        "title_regex": "对话框|Dialog|属性|设置|另存为|保存|提示|向导|窗口",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus 窗口",
+        "key SPACE"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": ".+",
+          "timeout_s": 2,
+          "via": "same_screen"
+        }
+      ],
+      "conclusion": "已对焦点按钮发送空格激活（Invoke 等价路径）",
+      "risk": "medium",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/dotnet/api/system.windows.automation.invokepattern",
+      "tags": [
+        "app:generic",
+        "kind:invoke",
+        "pattern:invoke",
+        "ver:win10",
+        "ver:win11"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "调用当前焦点的按钮",
+          "激活当前选中的按钮",
+          "触发按钮"
+        ],
+        "miss": [
+          "展开下拉列表",
+          "在编辑框里输入文字",
+          "向上翻一页"
+        ]
+      }
+    },
+    {
+      "id": "uia.button.disabled_detect",
+      "title": "识别禁用按钮（IsEnabled=false，只读不动作）",
+      "match": {
+        "goal_regex": "^(?:检查|识别|看看|判断)(?:当前界面的|当前对话框的)?按钮(?:是否)?(?:禁用|不可用|灰掉|变灰)$",
+        "title_regex": "对话框|Dialog|属性|设置|提示",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus 对话框",
+        "wait 0.5"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": ".+",
+          "timeout_s": 2,
+          "via": "same_screen"
+        }
+      ],
+      "conclusion": "已识别按钮禁用态；IsEnabled=false 时不发送触发动作（待 UIA 桥回读属性）",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/dotnet/api/system.windows.automation.automationelement.isenabledproperty",
+      "tags": [
+        "app:dialog",
+        "kind:inspect",
+        "pattern:isenabled",
+        "ver:win10",
+        "ver:win11"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "检查按钮是否禁用",
+          "识别当前对话框的按钮不可用",
+          "看看按钮是否禁用"
+        ],
+        "miss": [
+          "触发确定按钮",
+          "取消对话框",
+          "展开文件菜单"
+        ]
+      }
+    },
+    {
+      "id": "uia.edit.write_value",
+      "title": "编辑框写入 Value 并回读（Value/Text 模式）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?在(?:当前|焦点|这个)?编辑框里输入(?P<text>(?:(?!然后|再|顺便|接着|并且|并|之后|以后|同时|随后|最后|吗|怎么样)[^\\r\\n])+)$",
+        "title_regex": "编辑|输入|文本|记事本|Notepad|查找|Dialog|对话框",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {
+        "text": {
+          "regex": "在(?:当前|焦点|这个)?编辑框里输入((?:(?!然后|再|顺便|接着|并且|并|之后|以后|同时|随后|最后|吗|怎么样)[^\\r\\n])+)",
+          "max": 200,
+          "required": true,
+          "deny": [
+            "然后",
+            "再",
+            "顺便",
+            "接着",
+            "并",
+            "之后",
+            "以后",
+            "同时",
+            "最后",
+            "吗",
+            "怎么样"
+          ]
+        }
+      },
+      "preconditions": [],
+      "steps": [
+        "focus 编辑框",
+        "type {text}",
+        "key CTRL+A",
+        "key CTRL+C"
+      ],
+      "checks": [
+        {
+          "kind": "clipboard",
+          "regex": "^{text}$",
+          "timeout_s": 4,
+          "via": "same_screen"
+        }
+      ],
+      "conclusion": "已在编辑框写入：{text}，剪贴板回读一致",
+      "risk": "low",
+      "priority": 70,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/dotnet/api/system.windows.automation.valuepattern",
+      "tags": [
+        "app:edit",
+        "kind:input",
+        "pattern:value",
+        "ver:win10",
+        "ver:win11"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "在编辑框里输入你好世界",
+          "在当前编辑框里输入desk pilot 规则草稿",
+          "在这个编辑框里输入第一行稿子"
+        ],
+        "miss": [
+          "打开记事本",
+          "在记事本里输入你好世界然后关掉",
+          "在编辑框里输入你好世界吗",
+          "在编辑框里输入素材之后做成视频"
+        ],
+        "checks": [
+          {
+            "env": {
+              "clipboard": "你好世界"
+            },
+            "expect": "pass"
+          },
+          {
+            "env": {
+              "clipboard": "别的内容"
+            },
+            "expect": "fail"
+          }
+        ]
+      }
+    },
+    {
+      "id": "uia.edit.append_text",
+      "title": "编辑框末尾追加文本（不覆盖已有内容）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?在编辑框末尾追加(?P<text>(?:(?!然后|再|顺便|并|之后|吗|怎么样)[^\\r\\n])+)$",
+        "title_regex": "编辑|输入|文本|记事本|Notepad|Dialog|对话框",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {
+        "text": {
+          "regex": "在编辑框末尾追加((?:(?!然后|再|顺便|并|之后|吗|怎么样)[^\\r\\n])+)",
+          "max": 200,
+          "required": true,
+          "deny": [
+            "然后",
+            "再",
+            "顺便",
+            "并",
+            "之后",
+            "吗",
+            "怎么样"
+          ]
+        }
+      },
+      "preconditions": [],
+      "steps": [
+        "focus 编辑框",
+        "key END",
+        "type {text}"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": ".+",
+          "timeout_s": 2,
+          "via": "same_screen"
+        }
+      ],
+      "conclusion": "已在编辑框末尾追加：{text}",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/dotnet/api/system.windows.automation.textpattern",
+      "tags": [
+        "app:edit",
+        "kind:input",
+        "pattern:text",
+        "ver:win10",
+        "ver:win11"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "在编辑框末尾追加补充说明",
+          "在编辑框末尾追加备注一行"
+        ],
+        "miss": [
+          "全选清空重输",
+          "在编辑框里输入然后保存",
+          "读取编辑框里的内容"
+        ]
+      }
+    },
+    {
+      "id": "uia.edit.readback",
+      "title": "读取编辑框当前文本（Value 回读）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:读出|读取|复制|抄下)编辑框里的(?:文字|内容|文本|值)$",
+        "title_regex": "编辑|输入|文本|记事本|Notepad|Dialog|对话框",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus 编辑框",
+        "key CTRL+A",
+        "key CTRL+C"
+      ],
+      "checks": [
+        {
+          "kind": "clipboard",
+          "regex": ".+",
+          "timeout_s": 4,
+          "via": "same_screen"
+        }
+      ],
+      "conclusion": "已复制编辑框当前文本到剪贴板供回读",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/dotnet/api/system.windows.automation.valuepattern",
+      "tags": [
+        "app:edit",
+        "kind:inspect",
+        "pattern:value",
+        "ver:win10",
+        "ver:win11"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "读出编辑框里的文字",
+          "读取编辑框里的内容",
+          "复制编辑框里的值"
+        ],
+        "miss": [
+          "在编辑框里输入新内容",
+          "清空重输一遍",
+          "展开下拉列表"
+        ]
+      }
+    },
+    {
+      "id": "uia.combo.open_list",
+      "title": "展开组合框下拉列表（F4）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:展开|打开|拉下)下拉(?:框|列表|组合框)$",
+        "title_regex": "下拉|组合|Combo|Dialog|对话框|属性",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus 下拉框",
+        "key F4"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": ".+",
+          "timeout_s": 2,
+          "via": "same_screen"
+        }
+      ],
+      "conclusion": "已按 F4 展开组合框下拉列表",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/zh-cn/windows/win32/controls/combo-box-features",
+      "tags": [
+        "app:combo",
+        "kind:expand",
+        "pattern:expandcollapse",
+        "ver:win10",
+        "ver:win11"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "展开下拉框",
+          "打开下拉列表",
+          "拉下下拉组合框"
+        ],
+        "miss": [
+          "选择下拉框里的某一项",
+          "向上翻一页",
+          "在菜单里选择文件"
+        ]
+      }
+    },
+    {
+      "id": "uia.combo.select_option",
+      "title": "组合框选择指定选项（方向键 + Enter 回读）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?在(?:下拉框|组合框)里选择(?P<option>(?:(?!然后|再|并|吗|怎么样)[^\\r\\n])+)$",
+        "title_regex": "下拉|组合|Combo|Dialog|对话框|属性",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {
+        "option": {
+          "regex": "在(?:下拉框|组合框)里选择((?:(?!然后|再|并|吗|怎么样)[^\\r\\n])+)",
+          "max": 60,
+          "required": true,
+          "deny": [
+            "然后",
+            "再",
+            "并",
+            "吗",
+            "怎么样"
+          ]
+        }
+      },
+      "preconditions": [],
+      "steps": [
+        "focus 下拉框",
+        "key F4",
+        "type {option}",
+        "key ENTER"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": ".+",
+          "timeout_s": 3,
+          "via": "same_screen"
+        }
+      ],
+      "conclusion": "已在组合框选择：{option}（选中项待 UIA 桥回读）",
+      "risk": "medium",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/dotnet/api/system.windows.automation.selectionitempattern",
+      "tags": [
+        "app:combo",
+        "kind:select",
+        "pattern:selectionitem",
+        "ver:win10",
+        "ver:win11"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "在下拉框里选择简体中文",
+          "在组合框里选择自动"
+        ],
+        "miss": [
+          "展开下拉框",
+          "在下拉框里选择简体中文然后确定",
+          "打开下拉列表"
+        ]
+      }
+    },
+    {
+      "id": "uia.combo.type_filter",
+      "title": "可编辑组合框键入过滤词",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?在下拉框里输入(?P<text>(?:(?!然后|再|并|吗)[^\\r\\n])+)进行筛选$",
+        "title_regex": "下拉|组合|Combo|Dialog|对话框",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {
+        "text": {
+          "regex": "在下拉框里输入((?:(?!然后|再|并|吗)[^\\r\\n])+)进行筛选",
+          "max": 60,
+          "required": true,
+          "deny": [
+            "然后",
+            "再",
+            "并",
+            "吗"
+          ]
+        }
+      },
+      "preconditions": [],
+      "steps": [
+        "focus 下拉框",
+        "type {text}"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": ".+",
+          "timeout_s": 2,
+          "via": "same_screen"
+        }
+      ],
+      "conclusion": "已在可编辑组合框键入过滤词：{text}",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/zh-cn/windows/win32/controls/combo-box-features",
+      "tags": [
+        "app:combo",
+        "kind:input",
+        "pattern:value",
+        "ver:win10",
+        "ver:win11"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "在下拉框里输入简体进行筛选",
+          "在下拉框里输入英文进行筛选"
+        ],
+        "miss": [
+          "在下拉框里选择简体中文",
+          "展开下拉列表",
+          "在下拉框里输入然后确定"
+        ]
+      }
+    },
+    {
+      "id": "uia.tab.next",
+      "title": "切换到下一个标签页（CTRL+TAB）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?切换到下一个标签(?:页|项|标签)$",
+        "title_regex": "浏览器|Edge|Chrome|网页|资源管理器|Explorer|文件夹|设置|记事本|文档|应用",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus 窗口",
+        "key CTRL+TAB"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": ".+",
+          "timeout_s": 2,
+          "via": "same_screen"
+        }
+      ],
+      "conclusion": "已切换到下一个标签页（CTRL+TAB）",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://support.microsoft.com/zh-cn/accessibility/windows/keyboard-shortcuts-in-windows",
+      "tags": [
+        "app:tab",
+        "kind:navigate",
+        "pattern:selectionitem",
+        "ver:win10",
+        "ver:win11"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "切换到下一个标签页",
+          "切换到下一个标签项"
+        ],
+        "miss": [
+          "切换到上一个标签页",
+          "新建标签页",
+          "关闭当前标签页"
+        ]
+      }
+    },
+    {
+      "id": "uia.tab.prev",
+      "title": "切换到上一个标签页（CTRL+SHIFT+TAB）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?切换到上一个标签(?:页|项|标签)$",
+        "title_regex": "浏览器|Edge|Chrome|网页|资源管理器|Explorer|文件夹|设置|记事本|文档|应用",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus 窗口",
+        "key CTRL+SHIFT+TAB"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": ".+",
+          "timeout_s": 2,
+          "via": "same_screen"
+        }
+      ],
+      "conclusion": "已切换到上一个标签页（CTRL+SHIFT+TAB）",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://support.microsoft.com/zh-cn/accessibility/windows/keyboard-shortcuts-in-windows",
+      "tags": [
+        "app:tab",
+        "kind:navigate",
+        "pattern:selectionitem",
+        "ver:win10",
+        "ver:win11"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "切换到上一个标签页",
+          "切换到上一个标签项"
+        ],
+        "miss": [
+          "切换到下一个标签页",
+          "新建标签页",
+          "关闭当前窗口"
+        ]
+      }
+    },
+    {
+      "id": "uia.menu.open_top",
+      "title": "展开顶层菜单（Alt + 方向键）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?展开(?:文件|编辑|视图|工具|帮助)菜单$",
+        "title_regex": "记事本|Notepad|Word|Excel|PowerPoint|WPS|浏览器|Edge|Chrome|资源管理器|编辑器|应用|窗口",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus 窗口",
+        "key ALT",
+        "key RIGHT"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": ".+",
+          "timeout_s": 2,
+          "via": "same_screen"
+        }
+      ],
+      "conclusion": "已展开顶层菜单栏（访问键定位待 UIA 桥补全）",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/dotnet/api/system.windows.automation.expandcollapsepattern",
+      "tags": [
+        "app:menu",
+        "kind:expand",
+        "pattern:expandcollapse",
+        "ver:win10",
+        "ver:win11"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "展开文件菜单",
+          "展开工具菜单"
+        ],
+        "miss": [
+          "在菜单里选择保存",
+          "折叠树节点",
+          "展开下拉框"
+        ]
+      }
+    },
+    {
+      "id": "uia.menu.navigate_path",
+      "title": "多级菜单路径导航（方向键 + Enter）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?沿菜单路径(?:(?!然后|再|并|吗)[^\\r\\n])+$",
+        "title_regex": "记事本|Notepad|Word|Excel|PowerPoint|WPS|浏览器|Edge|Chrome|资源管理器|编辑器|应用|窗口",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus 窗口",
+        "key RIGHT",
+        "key ENTER"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": ".+",
+          "timeout_s": 2,
+          "via": "same_screen"
+        }
+      ],
+      "conclusion": "已沿菜单路径走（层级定位待 UIA 桥补全）",
+      "risk": "medium",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/dotnet/api/system.windows.automation.selectionitempattern",
+      "tags": [
+        "app:menu",
+        "kind:navigate",
+        "pattern:selectionitem",
+        "ver:win10",
+        "ver:win11"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "沿菜单路径文件→打开",
+          "沿菜单路径工具→选项"
+        ],
+        "miss": [
+          "展开文件菜单",
+          "选择下拉框里的选项",
+          "向右滚动一行"
+        ]
+      }
+    },
+    {
+      "id": "uia.menu.select_item",
+      "title": "选中菜单项（Enter）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?在菜单里选择(?:(?!然后|再|并|吗)[^\\r\\n])+$",
+        "title_regex": "记事本|Notepad|Word|Excel|PowerPoint|WPS|浏览器|Edge|Chrome|资源管理器|编辑器|应用|窗口",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus 窗口",
+        "key ENTER"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": ".+",
+          "timeout_s": 2,
+          "via": "same_screen"
+        }
+      ],
+      "conclusion": "已选中菜单项（项名回读待 UIA 桥补全）",
+      "risk": "medium",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/dotnet/api/system.windows.automation.selectionitempattern",
+      "tags": [
+        "app:menu",
+        "kind:select",
+        "pattern:selectionitem",
+        "ver:win10",
+        "ver:win11"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "在菜单里选择保存",
+          "在菜单里选择退出"
+        ],
+        "miss": [
+          "展开文件菜单",
+          "沿菜单路径文件→打开",
+          "在下拉框里选择自动"
+        ]
+      }
+    },
+    {
+      "id": "uia.tree.expand_node",
+      "title": "展开树节点（右方向键）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?展开树(?:形目录|节点|视图|列表)里的(?:(?!然后|再|并|吗)[^\\r\\n])+$",
+        "title_regex": "树|Tree|目录|导航|Nav",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus 树节点",
+        "key RIGHT"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": ".+",
+          "timeout_s": 2,
+          "via": "same_screen"
+        }
+      ],
+      "conclusion": "已展开焦点树节点",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/dotnet/api/system.windows.automation.expandcollapsepattern",
+      "tags": [
+        "app:tree",
+        "kind:expand",
+        "pattern:expandcollapse",
+        "ver:win10",
+        "ver:win11"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "展开树形目录里的此电脑",
+          "展开树节点里的下载"
+        ],
+        "miss": [
+          "折叠树节点里的下载",
+          "选中树节点里的文档",
+          "展开下拉框"
+        ]
+      }
+    },
+    {
+      "id": "uia.tree.collapse_node",
+      "title": "折叠树节点（左方向键）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?折叠树(?:形目录|节点|视图|列表)里的.{1,40}$",
+        "title_regex": "树|Tree|目录|导航|Nav",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus 树节点",
+        "key LEFT"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": ".+",
+          "timeout_s": 2,
+          "via": "same_screen"
+        }
+      ],
+      "conclusion": "已折叠焦点树节点",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/dotnet/api/system.windows.automation.expandcollapsepattern",
+      "tags": [
+        "app:tree",
+        "kind:collapse",
+        "pattern:expandcollapse",
+        "ver:win10",
+        "ver:win11"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "折叠树形目录里的此电脑",
+          "折叠树节点里的下载"
+        ],
+        "miss": [
+          "展开树节点里的下载",
+          "选中树节点里的文档",
+          "向上翻一页"
+        ]
+      }
+    },
+    {
+      "id": "uia.tree.select_node",
+      "title": "选中树节点（空格确认）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?选中树(?:形目录|节点|视图|列表)里的.{1,40}$",
+        "title_regex": "树|Tree|目录|导航|Nav",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus 树节点",
+        "key SPACE"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": ".+",
+          "timeout_s": 2,
+          "via": "same_screen"
+        }
+      ],
+      "conclusion": "已选中焦点树节点",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/dotnet/api/system.windows.automation.selectionitempattern",
+      "tags": [
+        "app:tree",
+        "kind:select",
+        "pattern:selectionitem",
+        "ver:win10",
+        "ver:win11"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "选中树形目录里的文档",
+          "选中树节点里的桌面"
+        ],
+        "miss": [
+          "展开树节点里的文档",
+          "折叠树节点里的桌面",
+          "在表格里移动到下一个单元格"
+        ]
+      }
+    },
+    {
+      "id": "uia.grid.move_cell",
+      "title": "表格移动到下一个单元格（GridPattern 行列定位）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?在表格里移动到下一个单元格$",
+        "title_regex": "表格|Grid|表|列表视图|详情",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus 表格",
+        "key TAB"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": ".+",
+          "timeout_s": 2,
+          "via": "same_screen"
+        }
+      ],
+      "conclusion": "已在表格中移动到下一个单元格（行列定位待 UIA 桥补全）",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/dotnet/api/system.windows.automation.gridpattern",
+      "tags": [
+        "app:grid",
+        "kind:navigate",
+        "pattern:grid",
+        "ver:win10",
+        "ver:win11"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "在表格里移动到下一个单元格",
+          "在表格里移动到下一个单元格"
+        ],
+        "miss": [
+          "按姓名列排序",
+          "读取当前表格单元格的内容",
+          "向下翻一页"
+        ]
+      }
+    },
+    {
+      "id": "uia.grid.sort_header",
+      "title": "按列头排序（表头回车切换）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?按.{1,30}列(?:头|表头)排序$",
+        "title_regex": "表格|Grid|表|列表视图|详情",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus 表头",
+        "key ENTER"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": ".+",
+          "timeout_s": 2,
+          "via": "same_screen"
+        }
+      ],
+      "conclusion": "已按列头排序（列名回读待 UIA 桥补全）",
+      "risk": "medium",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/dotnet/api/system.windows.automation.tablepattern",
+      "tags": [
+        "app:grid",
+        "kind:select",
+        "pattern:table",
+        "ver:win10",
+        "ver:win11"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "按姓名列头排序",
+          "按日期列表头排序"
+        ],
+        "miss": [
+          "在表格里移动到下一个单元格",
+          "读取当前单元格内容",
+          "展开下拉框"
+        ]
+      }
+    },
+    {
+      "id": "uia.grid.read_cell",
+      "title": "读取当前表格单元格内容（复制回读）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?读取当前表格单元格的(?:内容|值|文字)$",
+        "title_regex": "表格|Grid|表|列表视图|详情",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus 表格",
+        "key CTRL+C"
+      ],
+      "checks": [
+        {
+          "kind": "clipboard",
+          "regex": ".+",
+          "timeout_s": 4,
+          "via": "same_screen"
+        }
+      ],
+      "conclusion": "已复制当前单元格内容到剪贴板供回读",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/dotnet/api/system.windows.automation.griditempattern",
+      "tags": [
+        "app:grid",
+        "kind:inspect",
+        "pattern:griditem",
+        "ver:win10",
+        "ver:win11"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "读取当前表格单元格的内容",
+          "读取当前表格单元格的值"
+        ],
+        "miss": [
+          "按姓名列头排序",
+          "在表格里移动到下一个单元格",
+          "读出编辑框里的文字"
+        ]
+      }
+    },
+    {
+      "id": "uia.scroll.page_down",
+      "title": "向下翻一页（ScrollPattern，PageDown）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?向下翻一页(?:列表|表格|页面|区域|窗口)?$",
+        "title_regex": "记事本|Notepad|Word|Excel|PowerPoint|WPS|浏览器|Edge|Chrome|资源管理器|文件夹|文档|编辑器|列表|窗口",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus 列表",
+        "key PAGEDOWN"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": ".+",
+          "timeout_s": 2,
+          "via": "same_screen"
+        }
+      ],
+      "conclusion": "已向下翻一页（PageDown）",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/dotnet/api/system.windows.automation.scrollpattern",
+      "tags": [
+        "app:generic",
+        "kind:scroll",
+        "pattern:scroll",
+        "ver:win10",
+        "ver:win11"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "向下翻一页",
+          "向下翻一页列表"
+        ],
+        "miss": [
+          "向上翻一页",
+          "向下滚动一行",
+          "下一首"
+        ]
+      }
+    },
+    {
+      "id": "uia.scroll.page_up",
+      "title": "向上翻一页（ScrollPattern，PageUp）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?向上翻一页(?:列表|表格|页面|区域|窗口)?$",
+        "title_regex": "记事本|Notepad|Word|Excel|PowerPoint|WPS|浏览器|Edge|Chrome|资源管理器|文件夹|文档|编辑器|列表|窗口",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus 列表",
+        "key PAGEUP"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": ".+",
+          "timeout_s": 2,
+          "via": "same_screen"
+        }
+      ],
+      "conclusion": "已向上翻一页（PageUp）",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/dotnet/api/system.windows.automation.scrollpattern",
+      "tags": [
+        "app:generic",
+        "kind:scroll",
+        "pattern:scroll",
+        "ver:win10",
+        "ver:win11"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "向上翻一页",
+          "向上翻一页表格"
+        ],
+        "miss": [
+          "向下翻一页",
+          "向上滚动一行",
+          "上一首"
+        ]
+      }
+    },
+    {
+      "id": "uia.scroll.line_down",
+      "title": "向下滚动一行（ScrollPattern，下方向键）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:向下滚动一行|往下滚一行)$",
+        "title_regex": "记事本|Notepad|Word|Excel|PowerPoint|WPS|浏览器|Edge|Chrome|资源管理器|文件夹|文档|编辑器|列表|窗口",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus 列表",
+        "key DOWN"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": ".+",
+          "timeout_s": 2,
+          "via": "same_screen"
+        }
+      ],
+      "conclusion": "已向下滚动一行（下方向键）",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/dotnet/api/system.windows.automation.scrollpattern",
+      "tags": [
+        "app:generic",
+        "kind:scroll",
+        "pattern:scroll",
+        "ver:win10",
+        "ver:win11"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "向下滚动一行",
+          "往下滚一行"
+        ],
+        "miss": [
+          "向上滚动一行",
+          "向下翻一页",
+          "调低滑块"
+        ]
+      }
+    },
+    {
+      "id": "uia.scroll.line_up",
+      "title": "向上滚动一行（ScrollPattern，上方向键）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:向上滚动一行|往上滚一行)$",
+        "title_regex": "记事本|Notepad|Word|Excel|PowerPoint|WPS|浏览器|Edge|Chrome|资源管理器|文件夹|文档|编辑器|列表|窗口",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus 列表",
+        "key UP"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": ".+",
+          "timeout_s": 2,
+          "via": "same_screen"
+        }
+      ],
+      "conclusion": "已向上滚动一行（上方向键）",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/dotnet/api/system.windows.automation.scrollpattern",
+      "tags": [
+        "app:generic",
+        "kind:scroll",
+        "pattern:scroll",
+        "ver:win10",
+        "ver:win11"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "向上滚动一行",
+          "往上滚一行"
+        ],
+        "miss": [
+          "向下滚动一行",
+          "向上翻一页",
+          "调高滑块"
+        ]
+      }
+    },
+    {
+      "id": "uia.slider.adjust_up",
+      "title": "滑块调大（RangeValue，右方向键）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:调大|调高|向右)滑块(?:一格|一步|一点)?$",
+        "title_regex": "滑块|Slider|滑条|音量|亮度|进度",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus 滑块",
+        "key RIGHT"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": ".+",
+          "timeout_s": 2,
+          "via": "same_screen"
+        }
+      ],
+      "conclusion": "已将滑块向右调一步（当前值待 UIA 桥回读）",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/dotnet/api/system.windows.automation.rangevaluepattern",
+      "tags": [
+        "app:slider",
+        "kind:range",
+        "pattern:rangevalue",
+        "ver:win10",
+        "ver:win11"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "调大滑块",
+          "向右滑块一格",
+          "调高滑块一步"
+        ],
+        "miss": [
+          "调小滑块",
+          "读出滑块当前值",
+          "向下滚动一行"
+        ]
+      }
+    },
+    {
+      "id": "uia.slider.adjust_down",
+      "title": "滑块调小（RangeValue，左方向键）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:调小|调低|向左)滑块(?:一格|一步|一点)?$",
+        "title_regex": "滑块|Slider|滑条|音量|亮度|进度",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus 滑块",
+        "key LEFT"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": ".+",
+          "timeout_s": 2,
+          "via": "same_screen"
+        }
+      ],
+      "conclusion": "已将滑块向左调一步（当前值待 UIA 桥回读）",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/dotnet/api/system.windows.automation.rangevaluepattern",
+      "tags": [
+        "app:slider",
+        "kind:range",
+        "pattern:rangevalue",
+        "ver:win10",
+        "ver:win11"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "调小滑块",
+          "向左滑块一格",
+          "调低滑块一步"
+        ],
+        "miss": [
+          "调大滑块",
+          "读出滑块当前值",
+          "向上滚动一行"
+        ]
+      }
+    },
+    {
+      "id": "uia.slider.read_value",
+      "title": "读取滑块当前值（RangeValue 回读）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?读出滑块当前(?:的值|数值|值)$",
+        "title_regex": "滑块|Slider|滑条|音量|亮度|进度",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "focus 滑块",
+        "wait 0.3"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": ".+",
+          "timeout_s": 2,
+          "via": "same_screen"
+        }
+      ],
+      "conclusion": "滑块当前值待 UIA 桥 RangeValue 回读（本规则只做定位）",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/dotnet/api/system.windows.automation.rangevaluepattern",
+      "tags": [
+        "app:slider",
+        "kind:inspect",
+        "pattern:rangevalue",
+        "ver:win10",
+        "ver:win11"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "读出滑块当前的值",
+          "读出滑块当前数值"
+        ],
+        "miss": [
+          "调大滑块",
+          "调小滑块",
+          "读取编辑框里的内容"
+        ]
+      }
+    }
+  ]
+}

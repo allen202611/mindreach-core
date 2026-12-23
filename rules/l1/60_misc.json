@@ -1,0 +1,304 @@
+{
+  "schema": "l1",
+  "kb_version": "0.12.0",
+  "updated_at": "2026-12-19",
+  "entries": [
+    {
+      "id": "l1.misc.calc.evaluate",
+      "title": "用计算器计算指定算式并回读结果",
+      "match": {
+        "intent_regex": "^(?:用计算器|计算器)(?:算一下|计算|算)\\s*(?P<expr>[0-9+\\-*/().\\s]{1,40})$",
+        "negatives": [
+          "打开计算器",
+          "用记事本算 1+1"
+        ]
+      },
+      "slots": {
+        "expr": {
+          "regex": "^[0-9+\\-*/().\\s]{1,40}$",
+          "max": 40,
+          "required": true
+        }
+      },
+      "requires": {
+        "pre": [
+          {
+            "kind": "exe_present",
+            "name": "C:\\Windows\\System32\\calc.exe"
+          }
+        ],
+        "window": ""
+      },
+      "entry_steps": [
+        "open C:\\Windows\\System32\\calc.exe",
+        "wait 1",
+        "waitfor 计算器"
+      ],
+      "allowed_verbs": [
+        "key",
+        "type",
+        "wait",
+        "waitfor",
+        "focus",
+        "clipboard",
+        "shot",
+        "done"
+      ],
+      "need_see": false,
+      "milestones": [
+        {
+          "id": "m1",
+          "want": "计算器窗口在前台",
+          "hint": "标题栏含 计算器"
+        },
+        {
+          "id": "m2",
+          "want": "算式 {expr} 已输入并得出结果",
+          "hint": "type 逐字符输入算式，按 ENTER(=) 出结果；标准模式不支持括号外的复杂语法，超范围就如实报告"
+        },
+        {
+          "id": "m3",
+          "want": "结果已复制到剪贴板回读",
+          "hint": "CTRL+C 复制显示结果，clipboard get 回读数字；读不回不算成功"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "clipboard",
+          "regex": "^[0-9.,%\\-\\s]{1,30}$",
+          "timeout_s": 6
+        },
+        {
+          "kind": "window",
+          "regex": "计算器",
+          "timeout_s": 8
+        }
+      ],
+      "stop_if": [
+        "出现 UAC 提权窗口",
+        "窗口标题含 错误|Error|无响应",
+        "计算器切换到程序员/科学模式导致算式无法输入"
+      ],
+      "fallback": {
+        "max_stalls": 2,
+        "on_fail": "escalate_l2",
+        "max_retries": 1
+      },
+      "budget": {
+        "max_steps": 10,
+        "max_seconds": 90,
+        "max_model_calls": 8
+      },
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "requires_uia": false,
+      "source": "本机只读核实 2026-12-19：calc.exe 存在于 C:\\Windows\\System32\\calc.exe；计算器键位与 CTRL+C 复制见 https://support.microsoft.com/zh-cn/windows/use-calculator",
+      "version": 1,
+      "tests": {
+        "hit": [
+          "用计算器算一下 (12+3)*4",
+          "计算器算 25*8+10"
+        ],
+        "miss": [
+          "打开计算器",
+          "用记事本算 1+1"
+        ]
+      }
+    },
+    {
+      "id": "l1.misc.magnifier.zoom_restore",
+      "title": "放大屏幕后再还原放大镜",
+      "match": {
+        "intent_regex": "^(?:把屏幕|屏幕)?放大(?:到\\s*200%)?(?:再|然后)?还原$",
+        "negatives": [
+          "打开放大镜",
+          "把屏幕缩小"
+        ]
+      },
+      "slots": {},
+      "requires": {
+        "pre": [
+          {
+            "kind": "exe_present",
+            "name": "C:\\Windows\\System32\\magnify.exe"
+          }
+        ],
+        "window": ""
+      },
+      "entry_steps": [
+        "open C:\\Windows\\System32\\magnify.exe",
+        "wait 1",
+        "waitfor 放大镜"
+      ],
+      "allowed_verbs": [
+        "key",
+        "type",
+        "wait",
+        "waitfor",
+        "focus",
+        "clipboard",
+        "shot",
+        "done"
+      ],
+      "need_see": false,
+      "milestones": [
+        {
+          "id": "m1",
+          "want": "放大镜已启动",
+          "hint": "标题栏/窗口含 放大镜"
+        },
+        {
+          "id": "m2",
+          "want": "屏幕已放大一档以上",
+          "hint": "WIN+PLUS 两次放大；具体档位不由本剧本保证，不写死 200%"
+        },
+        {
+          "id": "m3",
+          "want": "放大镜已关闭、屏幕还原",
+          "hint": "WIN+ESC 退出放大镜；验收为放大镜窗口不再存在"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "window_gone",
+          "regex": "放大镜|Magnifier",
+          "timeout_s": 6
+        }
+      ],
+      "stop_if": [
+        "出现 UAC 提权窗口",
+        "放大镜窗口标题含 错误|Error|无响应"
+      ],
+      "fallback": {
+        "max_stalls": 2,
+        "on_fail": "escalate_l2",
+        "max_retries": 1
+      },
+      "budget": {
+        "max_steps": 8,
+        "max_seconds": 60,
+        "max_model_calls": 6
+      },
+      "risk": "low",
+      "priority": 55,
+      "enabled": true,
+      "requires_uia": false,
+      "source": "本机只读核实 2026-12-19：magnify.exe 存在于 C:\\Windows\\System32\\magnify.exe；WIN+PLUS 放大、WIN+ESC 退出放大镜见 https://support.microsoft.com/zh-cn/windows/use-magnifier",
+      "version": 1,
+      "tests": {
+        "hit": [
+          "把屏幕放大到200%再还原",
+          "屏幕放大还原"
+        ],
+        "miss": [
+          "打开放大镜",
+          "把屏幕缩小"
+        ]
+      }
+    },
+    {
+      "id": "l1.misc.charmap.copy_symbol",
+      "title": "在字符映射表挑选一个符号并复制（待 UIA 桥恢复）",
+      "match": {
+        "intent_regex": "^(?:打开)?字符映射表(?:里)?(?:挑|选|复制)一个?符号$",
+        "negatives": [
+          "打开字符映射表",
+          "打开计算器"
+        ]
+      },
+      "slots": {},
+      "requires": {
+        "pre": [
+          {
+            "kind": "exe_present",
+            "name": "C:\\Windows\\System32\\charmap.exe"
+          }
+        ],
+        "window": ""
+      },
+      "entry_steps": [
+        "open C:\\Windows\\System32\\charmap.exe",
+        "wait 1",
+        "waitfor 字符映射表"
+      ],
+      "allowed_verbs": [
+        "key",
+        "type",
+        "wait",
+        "waitfor",
+        "focus",
+        "clipboard",
+        "shot",
+        "done",
+        "clickref",
+        "actref"
+      ],
+      "need_see": true,
+      "milestones": [
+        {
+          "id": "m1",
+          "want": "字符映射表窗口在前台",
+          "hint": "标题栏含 字符映射表"
+        },
+        {
+          "id": "m2",
+          "want": "目标符号已在网格中选中",
+          "hint": "通过 UIA 引用号点选符号格（clickref），再 actref 选择；禁止坐标点击"
+        },
+        {
+          "id": "m3",
+          "want": "符号已复制到剪贴板",
+          "hint": "actref 复制按钮，clipboard get 回读一个可见字符；读不回不算成功"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "clipboard",
+          "regex": ".{1,2}",
+          "timeout_s": 6
+        },
+        {
+          "kind": "window",
+          "regex": "字符映射表",
+          "timeout_s": 8
+        }
+      ],
+      "stop_if": [
+        "出现 UAC 提权窗口",
+        "窗口标题含 错误|Error|无响应"
+      ],
+      "fallback": {
+        "max_stalls": 2,
+        "on_fail": "escalate_l2",
+        "max_retries": 1
+      },
+      "budget": {
+        "max_steps": 12,
+        "max_seconds": 120,
+        "max_model_calls": 10
+      },
+      "risk": "low",
+      "priority": 55,
+      "enabled": false,
+      "requires_uia": true,
+      "source": "本机只读核实 2026-12-19：charmap.exe 存在于 C:\\Windows\\System32\\charmap.exe；网格与按钮控件路径待 UIA 桥（tools/aiuia）恢复后真机实测，当前无桥故 enabled=false；离线复核 2026-12-22：字符映射表未启动；符号网格与复制按钮控件路径未实测，待启动 charmap 后 UIA 树回读定位。",
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开字符映射表挑一个符号",
+          "字符映射表选一个符号"
+        ],
+        "miss": [
+          "打开字符映射表",
+          "打开计算器"
+        ]
+      },
+      "verified_by": "uia",
+      "verified_at": "2026-12-22",
+      "verification": "offline_tree_read",
+      "verdict": "blocked",
+      "review_gap": "字符映射表未启动；符号网格与复制按钮控件路径未实测，待启动 charmap 后 UIA 树回读定位。"
+    }
+  ]
+}

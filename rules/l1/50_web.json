@@ -1,0 +1,298 @@
+{
+  "schema": "l1",
+  "kb_version": "0.12.0",
+  "updated_at": "2026-12-19",
+  "entries": [
+    {
+      "id": "l1.web.open_url",
+      "title": "在浏览器打开指定网址",
+      "match": {
+        "intent_regex": "^(?:在浏览器|用浏览器)?(?:里|中)?打开\\s*(?P<url>https?://[^\\s<>\"'\\\\]+)$",
+        "negatives": [
+          "打开浏览器",
+          "新开标签页"
+        ]
+      },
+      "slots": {
+        "url": {
+          "regex": "^https?://[^\\s<>\"'\\\\]{1,200}$",
+          "max": 200,
+          "required": true
+        }
+      },
+      "requires": {
+        "pre": [
+          {
+            "kind": "exe_present",
+            "name": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"
+          }
+        ],
+        "window": ""
+      },
+      "entry_steps": [
+        "open C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+        "wait 2",
+        "waitfor Microsoft Edge"
+      ],
+      "allowed_verbs": [
+        "key",
+        "type",
+        "wait",
+        "waitfor",
+        "focus",
+        "clipboard",
+        "shot",
+        "done"
+      ],
+      "need_see": false,
+      "milestones": [
+        {
+          "id": "m1",
+          "want": "浏览器窗口在前台",
+          "hint": "标题栏含 Microsoft Edge"
+        },
+        {
+          "id": "m2",
+          "want": "地址栏填入 {url} 并访问",
+          "hint": "CTRL+L 聚焦地址栏，type 输入完整网址再 ENTER"
+        },
+        {
+          "id": "m3",
+          "want": "地址栏回读为目标网址",
+          "hint": "CTRL+L → CTRL+C 把地址栏 URL 复制到剪贴板，与 {url} 比对；读不回不算成功"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "clipboard",
+          "regex": "^https?://",
+          "timeout_s": 6
+        },
+        {
+          "kind": "window",
+          "regex": "Microsoft Edge",
+          "timeout_s": 8
+        }
+      ],
+      "stop_if": [
+        "出现 UAC 提权窗口",
+        "窗口标题含 错误|Error|无响应|无法访问",
+        "弹出登录/付费墙拦截页"
+      ],
+      "fallback": {
+        "max_stalls": 2,
+        "on_fail": "escalate_l2",
+        "max_retries": 1
+      },
+      "budget": {
+        "max_steps": 12,
+        "max_seconds": 120,
+        "max_model_calls": 10
+      },
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "requires_uia": false,
+      "source": "本机只读核实 2026-12-19：msedge.exe 存在于 C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe；CTRL+L 聚焦地址栏、CTRL+C 复制见 https://support.microsoft.com/zh-cn/microsoft-edge/keyboard-shortcuts-in-microsoft-edge",
+      "version": 1,
+      "tests": {
+        "hit": [
+          "在浏览器打开 https://example.com",
+          "打开 https://www.bing.com"
+        ],
+        "miss": [
+          "打开浏览器",
+          "新开标签页"
+        ]
+      }
+    },
+    {
+      "id": "l1.web.search_in_new_tab",
+      "title": "在新标签页搜索指定关键词",
+      "match": {
+        "intent_regex": "^(?:新开|打开)(?:一个)?标签(?:页|项)?(?:搜|搜索|查一下|查找)\\s*(?P<keyword>[^\\s].{0,39})$",
+        "negatives": [
+          "新建标签页",
+          "打开浏览器窗口"
+        ]
+      },
+      "slots": {
+        "keyword": {
+          "regex": "^[^\\s].{0,39}$",
+          "max": 40,
+          "required": true
+        }
+      },
+      "requires": {
+        "pre": [
+          {
+            "kind": "exe_present",
+            "name": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"
+          }
+        ],
+        "window": ""
+      },
+      "entry_steps": [
+        "open C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+        "wait 2",
+        "waitfor Microsoft Edge"
+      ],
+      "allowed_verbs": [
+        "key",
+        "type",
+        "wait",
+        "waitfor",
+        "focus",
+        "clipboard",
+        "shot",
+        "done"
+      ],
+      "need_see": false,
+      "milestones": [
+        {
+          "id": "m1",
+          "want": "浏览器窗口在前台",
+          "hint": "标题栏含 Microsoft Edge"
+        },
+        {
+          "id": "m2",
+          "want": "新建标签并在地址栏输入 {keyword}",
+          "hint": "CTRL+T 新标签，CTRL+L 聚焦地址栏，type 输入关键词再 ENTER"
+        },
+        {
+          "id": "m3",
+          "want": "结果页已载入并回读关键词",
+          "hint": "标题栏或地址栏回读出现 {keyword}；CTRL+L → CTRL+C 复制地址栏 URL 留作验收"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "Microsoft Edge",
+          "timeout_s": 8
+        },
+        {
+          "kind": "process",
+          "name": "msedge.exe",
+          "min": 1
+        }
+      ],
+      "stop_if": [
+        "出现 UAC 提权窗口",
+        "窗口标题含 错误|Error|无响应|无法访问",
+        "弹出验证码拦截页"
+      ],
+      "fallback": {
+        "max_stalls": 2,
+        "on_fail": "escalate_l2",
+        "max_retries": 1
+      },
+      "budget": {
+        "max_steps": 12,
+        "max_seconds": 120,
+        "max_model_calls": 10
+      },
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "requires_uia": false,
+      "source": "本机只读核实 2026-12-19：msedge.exe 路径存在；CTRL+T 新标签、CTRL+L 地址栏见 https://support.microsoft.com/zh-cn/microsoft-edge/keyboard-shortcuts-in-microsoft-edge",
+      "version": 1,
+      "tests": {
+        "hit": [
+          "新开一个标签页搜 重庆天气",
+          "打开标签页搜索 明日方舟"
+        ],
+        "miss": [
+          "新建标签页",
+          "打开浏览器窗口"
+        ]
+      }
+    },
+    {
+      "id": "l1.web.copy_current_url",
+      "title": "把当前网页网址复制到剪贴板",
+      "match": {
+        "intent_regex": "^(?:把|复制)?(?:当前|这个)?(?:网页|页面|标签)?(?:网址|链接|URL|url)(?:复制出来|复制|到剪贴板|一下)?$",
+        "negatives": [
+          "打开网页",
+          "复制网页标题"
+        ]
+      },
+      "slots": {},
+      "requires": {
+        "pre": [],
+        "window": "Microsoft Edge|Google Chrome|Mozilla Firefox"
+      },
+      "entry_steps": [
+        "focus Microsoft Edge"
+      ],
+      "allowed_verbs": [
+        "key",
+        "type",
+        "wait",
+        "waitfor",
+        "focus",
+        "clipboard",
+        "shot",
+        "done"
+      ],
+      "need_see": false,
+      "milestones": [
+        {
+          "id": "m1",
+          "want": "浏览器在前台",
+          "hint": "前置窗口必须是浏览器，否则本条不适用"
+        },
+        {
+          "id": "m2",
+          "want": "地址栏 URL 已复制到剪贴板",
+          "hint": "CTRL+L 聚焦地址栏 → CTRL+C；clipboard get 回读，必须以 http:// 或 https:// 开头"
+        },
+        {
+          "id": "m3",
+          "want": "剪贴板内容为可读回的网址",
+          "hint": "读不回网址就如实报告，不要把标题当网址"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "clipboard",
+          "regex": "^https?://",
+          "timeout_s": 6
+        }
+      ],
+      "stop_if": [
+        "出现 UAC 提权窗口",
+        "前台窗口不是浏览器",
+        "剪贴板读回为空或不含 http"
+      ],
+      "fallback": {
+        "max_stalls": 2,
+        "on_fail": "escalate_l2",
+        "max_retries": 1
+      },
+      "budget": {
+        "max_steps": 8,
+        "max_seconds": 60,
+        "max_model_calls": 6
+      },
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "requires_uia": false,
+      "source": "本机只读核实 2026-12-19：Edge 已装；CTRL+L → CTRL+C 读回地址栏 URL 的键位路径见 https://support.microsoft.com/zh-cn/microsoft-edge/keyboard-shortcuts-in-microsoft-edge",
+      "version": 1,
+      "tests": {
+        "hit": [
+          "把当前网页网址复制出来",
+          "复制当前页面链接"
+        ],
+        "miss": [
+          "打开网页",
+          "复制网页标题"
+        ]
+      }
+    }
+  ]
+}

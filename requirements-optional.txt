@@ -1,0 +1,11 @@
+# DeskPilot 可选增强依赖（核心层不含这些也能完整跑，只是慢或功能少）
+# 安装：.venv\Scripts\python.exe -m pip install -i https://mirrors.aliyun.com/pypi/simple -r requirements-optional.txt
+# 查看当前哪些装了：python -m dp.cli extras
+
+opencv-python-headless>=4.9      # 模板匹配加速（无 GUI 版，避免拖进 Qt 依赖）
+mcp>=1.2                          # 官方 MCP Python SDK
+dxcam>=0.0.5                      # DXGI Desktop Duplication 抓屏
+onnxruntime>=1.18                 # 本地小模型推理
+psutil>=5.9                       # 进程/句柄观测
+uiautomation>=2.0                 # UIA 遍历封装
+

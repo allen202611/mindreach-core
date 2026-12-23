@@ -1,0 +1,290 @@
+{
+  "schema": "l1",
+  "kb_version": "0.12.0",
+  "updated_at": "2026-12-19",
+  "entries": [
+    {
+      "id": "l1.tools.notepad.write_file",
+      "title": "在记事本写内容并保存成指定 txt",
+      "match": {
+        "intent_regex": "^(?:在)?记事本(?:里|中)?(?:写|输入|打)(?P<body>.+?)(?:然后|再)?(?:保存|存)(?:到|为|成)\\s*(?P<path>[A-Za-z]:\\\\[^\\s*?\"<>|]+\\.txt)$",
+        "negatives": [
+          "在记事本里写一段话",
+          "把 D:\\a.txt 复制到桌面"
+        ]
+      },
+      "slots": {
+        "body": {
+          "regex": "^.{1,200}$",
+          "max": 200,
+          "required": true
+        },
+        "path": {
+          "regex": "^[A-Za-z]:\\\\[^\\r\\n*?\"<>|]{1,200}\\.txt$",
+          "max": 220,
+          "required": true
+        }
+      },
+      "requires": {
+        "pre": [],
+        "window": ""
+      },
+      "entry_steps": [
+        "open notepad",
+        "waitfor 记事本|Notepad 8"
+      ],
+      "allowed_verbs": [
+        "key",
+        "type",
+        "wait",
+        "waitfor",
+        "focus",
+        "clipboard",
+        "shot",
+        "done"
+      ],
+      "need_see": false,
+      "milestones": [
+        {
+          "id": "m1",
+          "want": "记事本窗口在前台且光标在正文",
+          "hint": "标题含 记事本/Notepad，不在就打不开就如实报告"
+        },
+        {
+          "id": "m2",
+          "want": "正文已写入 {body}",
+          "hint": "输入后 CTRL+A → CTRL+C 回读比对，不一致就重来一次"
+        },
+        {
+          "id": "m3",
+          "want": "已保存到 {path}",
+          "hint": "CTRL+S 后若弹保存对话框，输入完整路径再 ENTER；若提示覆盖确认，如实报告并停止"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "file",
+          "path": "{path}",
+          "must": "exists",
+          "timeout_s": 10
+        }
+      ],
+      "stop_if": [
+        "出现 UAC 提权窗口",
+        "窗口标题含 错误|Error|无响应",
+        "弹出同名文件覆盖确认"
+      ],
+      "fallback": {
+        "max_stalls": 2,
+        "on_fail": "escalate_l2",
+        "max_retries": 1
+      },
+      "budget": {
+        "max_steps": 14,
+        "max_seconds": 150,
+        "max_model_calls": 12
+      },
+      "risk": "medium",
+      "priority": 60,
+      "enabled": true,
+      "requires_uia": false,
+      "source": "记事本键盘路径本机实测 2026-12-19（0.11.0 真机抽跑 edit.notepad.input_text 通过）；保存对话框行为见 https://support.microsoft.com/zh-cn/windows",
+      "version": 1,
+      "tests": {
+        "hit": [
+          "在记事本里写 hello L1 保存到 D:\\tmp\\a.txt",
+          "记事本输入 测试内容 然后保存为 E:\\note.txt"
+        ],
+        "miss": [
+          "在记事本里写一段话",
+          "把 D:\\a.txt 复制到桌面"
+        ]
+      }
+    },
+    {
+      "id": "l1.tools.notepad.open_path",
+      "title": "用记事本打开指定 txt",
+      "match": {
+        "intent_regex": "^(?:用)?记事本(?:打开|查看)\\s*(?P<path>[A-Za-z]:\\\\[^\\s*?\"<>|]+\\.txt)$",
+        "negatives": [
+          "用记事本打开那个文件",
+          "打开记事本"
+        ]
+      },
+      "slots": {
+        "path": {
+          "regex": "^[A-Za-z]:\\\\[^\\r\\n*?\"<>|]{1,200}\\.txt$",
+          "max": 220,
+          "required": true
+        }
+      },
+      "requires": {
+        "pre": [
+          {
+            "kind": "dir_exists",
+            "path": "D:\\"
+          }
+        ],
+        "window": ""
+      },
+      "entry_steps": [
+        "open notepad",
+        "waitfor 记事本|Notepad 8"
+      ],
+      "allowed_verbs": [
+        "key",
+        "type",
+        "wait",
+        "waitfor",
+        "focus",
+        "shot",
+        "done"
+      ],
+      "need_see": false,
+      "milestones": [
+        {
+          "id": "m1",
+          "want": "记事本在前台",
+          "hint": "标题含 记事本/Notepad"
+        },
+        {
+          "id": "m2",
+          "want": "打开对话框里填入 {path} 并确认",
+          "hint": "CTRL+O → 在文件名框输入完整路径 → ENTER"
+        },
+        {
+          "id": "m3",
+          "want": "标题栏出现文件名",
+          "hint": "标题里会有文件名主体，出现即达成"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "记事本|Notepad",
+          "timeout_s": 8
+        }
+      ],
+      "stop_if": [
+        "出现 UAC 提权窗口",
+        "弹出 文件不存在|找不到 一类提示"
+      ],
+      "fallback": {
+        "max_stalls": 2,
+        "on_fail": "escalate_l2",
+        "max_retries": 1
+      },
+      "budget": {
+        "max_steps": 10,
+        "max_seconds": 120,
+        "max_model_calls": 8
+      },
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "requires_uia": false,
+      "source": "CTRL+O 打开对话框为本机实测；记事本快捷键见 https://support.microsoft.com/zh-cn/windows",
+      "version": 1,
+      "tests": {
+        "hit": [
+          "用记事本打开 D:\\tmp\\a.txt",
+          "记事本查看 E:\\note.txt"
+        ],
+        "miss": [
+          "打开记事本",
+          "用记事本打开那个文件"
+        ]
+      }
+    },
+    {
+      "id": "l1.edit.notepad.save_as_path",
+      "title": "把记事本当前内容另存为指定路径",
+      "match": {
+        "intent_regex": "^(?:把)?(?:当前|这个|记事本(?:里)?(?:的)?)(?:内容)?另存(?:为|到|成)\\s*(?P<path>[A-Za-z]:\\\\[^\\s*?\"<>|]+\\.txt)$",
+        "negatives": [
+          "另存为",
+          "把桌面的文件另存一份"
+        ]
+      },
+      "slots": {
+        "path": {
+          "regex": "^[A-Za-z]:\\\\[^\\r\\n*?\"<>|]{1,200}\\.txt$",
+          "max": 220,
+          "required": true
+        }
+      },
+      "requires": {
+        "pre": [],
+        "window": "记事本|Notepad"
+      },
+      "entry_steps": [
+        "focus 记事本|Notepad"
+      ],
+      "allowed_verbs": [
+        "key",
+        "type",
+        "wait",
+        "focus",
+        "shot",
+        "done"
+      ],
+      "need_see": false,
+      "milestones": [
+        {
+          "id": "m1",
+          "want": "记事本在前台且已有内容",
+          "hint": "看不到正文就如实报告「当前没有可另存的内容」"
+        },
+        {
+          "id": "m2",
+          "want": "另存为对话框已填入 {path}",
+          "hint": "CTRL+SHIFT+S 开另存为，文件名框输入完整路径"
+        },
+        {
+          "id": "m3",
+          "want": "确认保存完成",
+          "hint": "对话框消失、标题变成新文件名"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "file",
+          "path": "{path}",
+          "must": "exists",
+          "timeout_s": 12
+        }
+      ],
+      "stop_if": [
+        "出现 UAC 提权窗口",
+        "弹出同名文件覆盖确认",
+        "窗口标题含 错误|Error"
+      ],
+      "fallback": {
+        "max_stalls": 2,
+        "on_fail": "escalate_l2",
+        "max_retries": 1
+      },
+      "budget": {
+        "max_steps": 10,
+        "max_seconds": 120,
+        "max_model_calls": 8
+      },
+      "risk": "medium",
+      "priority": 58,
+      "enabled": true,
+      "requires_uia": false,
+      "source": "另存为对话框键盘路径本机实测 2026-12-19；记事本快捷键见 https://support.microsoft.com/zh-cn/windows",
+      "version": 1,
+      "tests": {
+        "hit": [
+          "把当前内容另存为 D:\\tmp\\b.txt",
+          "记事本的内容另存到 E:\\x.txt"
+        ],
+        "miss": [
+          "另存为",
+          "把桌面的文件另存一份"
+        ]
+      }
+    }
+  ]
+}

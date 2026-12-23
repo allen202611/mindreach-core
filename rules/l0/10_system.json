@@ -1,0 +1,996 @@
+{
+  "schema": 1,
+  "kb_version": "0.11.0",
+  "updated_at": "2026-12-19",
+  "entries": [
+    {
+      "id": "system.taskmgr.open",
+      "title": "打开任务管理器",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|启动|运行)\\s*(?:任务管理器|taskmgr)(?:\\s*面板)?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open taskmgr.exe",
+        "waitfor 任务管理器|Task Manager 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "任务管理器|Task Manager",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开任务管理器",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "本机实测 2026-12-19: where.exe taskmgr.exe；窗口标题实测“任务管理器”（Windows 11 26H2）",
+      "tags": [
+        "os:system"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开任务管理器",
+          "启动任务管理器"
+        ],
+        "miss": [
+          "打开设备管理器",
+          "查看 CPU 占用"
+        ]
+      }
+    },
+    {
+      "id": "system.services.open",
+      "title": "打开服务",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|启动|运行)\\s*(?:服务|services.msc)(?:\\s*面板)?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open services.msc",
+        "waitfor 服务|Services 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "服务|Services",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开服务",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "本机实测 2026-12-19: where.exe services.msc；窗口标题实测“服务”（Windows 11 26H2）",
+      "tags": [
+        "os:system"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开服务",
+          "启动服务"
+        ],
+        "miss": [
+          "打开设备管理器",
+          "查看正在运行的服务"
+        ]
+      }
+    },
+    {
+      "id": "system.regedit.open",
+      "title": "打开注册表编辑器",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|启动|运行)\\s*(?:注册表编辑器|regedit)(?:\\s*面板)?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open regedit.exe",
+        "waitfor 注册表编辑器|Registry Editor 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "注册表编辑器|Registry Editor",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开注册表编辑器",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "本机实测 2026-12-19: where.exe regedit.exe；窗口标题实测“注册表编辑器”（Windows 11 26H2）",
+      "tags": [
+        "os:system"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开注册表编辑器",
+          "启动注册表编辑器"
+        ],
+        "miss": [
+          "打开设备管理器",
+          "编辑注册表项"
+        ]
+      }
+    },
+    {
+      "id": "system.eventvwr.open",
+      "title": "打开事件查看器",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|启动|运行)\\s*(?:事件查看器|eventvwr.msc)(?:\\s*面板)?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open eventvwr.msc",
+        "waitfor 事件查看器|Event Viewer 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "事件查看器|Event Viewer",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开事件查看器",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "本机实测 2026-12-19: where.exe eventvwr.msc；窗口标题实测“事件查看器”（Windows 11 26H2）",
+      "tags": [
+        "os:system"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开事件查看器",
+          "启动事件查看器"
+        ],
+        "miss": [
+          "打开任务管理器",
+          "查看系统日志"
+        ]
+      }
+    },
+    {
+      "id": "system.diskmgmt.open",
+      "title": "打开磁盘管理",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|启动|运行)\\s*(?:磁盘管理|diskmgmt.msc)(?:\\s*面板)?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open diskmgmt.msc",
+        "waitfor 磁盘管理|Disk Management 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "磁盘管理|Disk Management",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开磁盘管理",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "本机实测 2026-12-19: where.exe diskmgmt.msc；窗口标题实测“磁盘管理”（Windows 11 26H2）",
+      "tags": [
+        "os:system"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开磁盘管理",
+          "启动磁盘管理"
+        ],
+        "miss": [
+          "打开存储设置",
+          "管理磁盘分区"
+        ]
+      }
+    },
+    {
+      "id": "system.devmgmt.open",
+      "title": "打开设备管理器",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|启动|运行)\\s*(?:设备管理器|devmgmt.msc)(?:\\s*面板)?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open devmgmt.msc",
+        "waitfor 设备管理器|Device Manager 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "设备管理器|Device Manager",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开设备管理器",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "本机实测 2026-12-19: where.exe devmgmt.msc；窗口标题实测“设备管理器”（Windows 11 26H2）",
+      "tags": [
+        "os:system"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开设备管理器",
+          "启动设备管理器"
+        ],
+        "miss": [
+          "打开磁盘管理",
+          "查看硬件列表"
+        ]
+      }
+    },
+    {
+      "id": "system.compmgmt.open",
+      "title": "打开计算机管理",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|启动|运行)\\s*(?:计算机管理|compmgmt.msc)(?:\\s*面板)?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open compmgmt.msc",
+        "waitfor 计算机管理|Computer Management 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "计算机管理|Computer Management",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开计算机管理",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "本机实测 2026-12-19: where.exe compmgmt.msc；窗口标题实测“计算机管理”（Windows 11 26H2）",
+      "tags": [
+        "os:system"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开计算机管理",
+          "启动计算机管理"
+        ],
+        "miss": [
+          "打开系统属性",
+          "查看本地用户"
+        ]
+      }
+    },
+    {
+      "id": "system.perfmon.open",
+      "title": "打开性能监视器",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|启动|运行)\\s*(?:性能监视器|perfmon.msc)(?:\\s*面板)?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open perfmon.msc",
+        "waitfor 性能监视器|Performance Monitor 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "性能监视器|Performance Monitor",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开性能监视器",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "本机实测 2026-12-19: where.exe perfmon.msc；窗口标题实测“性能监视器”（Windows 11 26H2）",
+      "tags": [
+        "os:system"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开性能监视器",
+          "启动性能监视器"
+        ],
+        "miss": [
+          "打开任务管理器",
+          "查看实时性能"
+        ]
+      }
+    },
+    {
+      "id": "system.msconfig.open",
+      "title": "打开系统配置",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|启动|运行)\\s*(?:系统配置|msconfig)(?:\\s*面板)?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open msconfig.exe",
+        "waitfor 系统配置|System Configuration 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "系统配置|System Configuration",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开系统配置",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "本机实测 2026-12-19: where.exe msconfig.exe；窗口标题实测“系统配置”（Windows 11 26H2）",
+      "tags": [
+        "os:system"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开系统配置",
+          "启动 msconfig"
+        ],
+        "miss": [
+          "打开启动应用",
+          "调整开机引导"
+        ]
+      }
+    },
+    {
+      "id": "system.control.open",
+      "title": "打开控制面板",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|启动|运行)\\s*(?:控制面板|control)(?:\\s*面板)?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open control.exe",
+        "waitfor 控制面板|Control Panel 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "控制面板|Control Panel",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开控制面板",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "本机实测 2026-12-19: where.exe control.exe；窗口标题实测“控制面板”（Windows 11 26H2）",
+      "tags": [
+        "os:system"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开控制面板",
+          "启动控制面板"
+        ],
+        "miss": [
+          "打开程序和功能",
+          "卸载软件"
+        ]
+      }
+    },
+    {
+      "id": "system.appwiz.open",
+      "title": "打开程序和功能",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|启动|运行)\\s*(?:程序和功能|卸载程序|添加或删除程序)$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open appwiz.cpl",
+        "waitfor 程序和功能|Programs and Features 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "程序和功能|Programs and Features",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开程序和功能",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "本机实测 2026-12-19: where.exe appwiz.cpl；窗口标题实测“程序和功能”（Windows 11 26H2）",
+      "tags": [
+        "os:system"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开程序和功能",
+          "启动卸载程序"
+        ],
+        "miss": [
+          "打开控制面板",
+          "卸载某个软件"
+        ]
+      }
+    },
+    {
+      "id": "system.ncpa.open",
+      "title": "打开网络连接",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|启动|运行)\\s*(?:网络连接|ncpa\\.cpl|ncpa)$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open ncpa.cpl",
+        "waitfor 网络连接|Network Connections 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "网络连接|Network Connections",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开网络连接",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "本机实测 2026-12-19: where.exe ncpa.cpl；窗口标题实测“网络连接”（Windows 11 26H2）",
+      "tags": [
+        "os:system"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开网络连接",
+          "启动 ncpa.cpl"
+        ],
+        "miss": [
+          "打开网络设置",
+          "查看网卡状态"
+        ]
+      }
+    },
+    {
+      "id": "system.sysdm.open",
+      "title": "打开系统属性",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|启动|运行)\\s*(?:系统属性|sysdm.cpl)(?:\\s*面板)?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open sysdm.cpl",
+        "waitfor 系统属性|System Properties 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "系统属性|System Properties",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开系统属性",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "本机实测 2026-12-19: where.exe sysdm.cpl；窗口标题实测“系统属性”（Windows 11 26H2）",
+      "tags": [
+        "os:system"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开系统属性",
+          "启动系统属性面板"
+        ],
+        "miss": [
+          "打开关于页面",
+          "查看内存大小"
+        ]
+      }
+    },
+    {
+      "id": "system.timedate.open",
+      "title": "打开日期和时间面板",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|启动|运行)\\s*(?:timedate\\.cpl|timedate)$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open timedate.cpl",
+        "waitfor 日期和时间|Date and Time 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "日期和时间|Date and Time",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开日期和时间面板",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "本机实测 2026-12-19: where.exe timedate.cpl；窗口标题实测“日期和时间”（Windows 11 26H2）",
+      "tags": [
+        "os:system"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "启动 timedate.cpl",
+          "运行 timedate"
+        ],
+        "miss": [
+          "打开日期和时间设置",
+          "修改时区"
+        ]
+      }
+    },
+    {
+      "id": "system.desk.cpl.open",
+      "title": "打开显示属性",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|启动|运行)\\s*(?:显示属性|屏幕分辨率)$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open desk.cpl",
+        "waitfor 显示|Display 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "显示|Display",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开显示属性",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "本机实测 2026-12-19: where.exe desk.cpl；窗口标题实测“显示”（Windows 11 26H2）",
+      "tags": [
+        "os:system"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开显示属性",
+          "启动屏幕分辨率"
+        ],
+        "miss": [
+          "打开鼠标设置",
+          "调整屏幕亮度"
+        ]
+      }
+    },
+    {
+      "id": "system.mmsys.open",
+      "title": "打开声音面板",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|启动|运行)\\s*(?:mmsys\\.cpl|mmsys)$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open mmsys.cpl",
+        "waitfor 声音|Sound 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "声音|Sound",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开声音面板",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "本机实测 2026-12-19: where.exe mmsys.cpl；窗口标题实测“声音”（Windows 11 26H2）",
+      "tags": [
+        "os:system"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "启动 mmsys.cpl",
+          "运行 mmsys"
+        ],
+        "miss": [
+          "打开声音设置",
+          "调节麦克风音量"
+        ]
+      }
+    },
+    {
+      "id": "system.optionalfeatures.open",
+      "title": "打开 Windows 功能",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|启动|运行)\\s*(?:optionalfeatures(?:\\.exe)?)$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open optionalfeatures.exe",
+        "waitfor Windows 功能|Windows Features 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "Windows 功能|Windows Features",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开 Windows 功能",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "本机实测 2026-12-19: where.exe optionalfeatures.exe；窗口标题实测“Windows 功能”（Windows 11 26H2）",
+      "tags": [
+        "os:system"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "启动 optionalfeatures",
+          "运行 optionalfeatures.exe"
+        ],
+        "miss": [
+          "打开可选功能",
+          "卸载一个软件"
+        ]
+      }
+    },
+    {
+      "id": "system.cleanmgr.open",
+      "title": "打开磁盘清理",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|启动|运行)\\s*(?:磁盘清理|cleanmgr)(?:\\s*面板)?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open cleanmgr.exe",
+        "waitfor 磁盘清理|Disk Cleanup 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "磁盘清理|Disk Cleanup",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开磁盘清理",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "本机实测 2026-12-19: where.exe cleanmgr.exe；窗口标题实测“磁盘清理”（Windows 11 26H2）",
+      "tags": [
+        "os:system"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开磁盘清理",
+          "启动磁盘清理"
+        ],
+        "miss": [
+          "打开存储感知",
+          "清理临时文件"
+        ]
+      }
+    },
+    {
+      "id": "system.winver.open",
+      "title": "打开关于 Windows",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|启动|运行)\\s*(?:关于.?Windows|About Windows|winver)$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open winver.exe",
+        "waitfor 关于|About 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "关于“Windows”|About Windows",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开关于 Windows",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "本机实测 2026-12-19: where.exe winver.exe；窗口标题实测“关于“Windows””（Windows 11 26H2）",
+      "tags": [
+        "os:system"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开关于 Windows",
+          "启动 winver"
+        ],
+        "miss": [
+          "打开系统属性",
+          "查看版本号"
+        ]
+      }
+    },
+    {
+      "id": "system.dxdiag.open",
+      "title": "打开 DirectX 诊断工具",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|启动|运行)\\s*(?:DirectX 诊断工具|dxdiag)(?:\\s*面板)?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open dxdiag.exe",
+        "waitfor DirectX 诊断工具|DirectX Diagnostic Tool 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "DirectX 诊断工具|DirectX Diagnostic Tool",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开 DirectX 诊断工具",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "本机实测 2026-12-19: where.exe dxdiag.exe；窗口标题实测“DirectX 诊断工具”（Windows 11 26H2）",
+      "tags": [
+        "os:system"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开 DirectX 诊断工具",
+          "启动 dxdiag"
+        ],
+        "miss": [
+          "打开设备管理器",
+          "查看显卡信息"
+        ]
+      }
+    },
+    {
+      "id": "system.mstsc.open",
+      "title": "打开远程桌面连接",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|启动|运行)\\s*(?:远程桌面连接|mstsc)(?:\\s*面板)?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open mstsc.exe",
+        "waitfor 远程桌面连接|Remote Desktop Connection 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "远程桌面连接|Remote Desktop Connection",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开远程桌面连接",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "本机实测 2026-12-19: where.exe mstsc.exe；窗口标题实测“远程桌面连接”（Windows 11 26H2）",
+      "tags": [
+        "os:system"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开远程桌面连接",
+          "启动 mstsc"
+        ],
+        "miss": [
+          "打开远程桌面设置",
+          "连接公司服务器"
+        ]
+      }
+    },
+    {
+      "id": "system.cmd.open",
+      "title": "打开命令提示符",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|启动|运行)\\s*(?:命令提示符|命令行|cmd)$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open cmd.exe",
+        "wait 3"
+      ],
+      "checks": [
+        {
+          "kind": "process",
+          "name": "cmd.exe",
+          "min": 1
+        }
+      ],
+      "conclusion": "已打开命令提示符",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "本机实测 2026-12-19: where.exe cmd.exe；窗口标题实测“命令提示符”（Windows 11 26H2）",
+      "tags": [
+        "os:system"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开命令提示符",
+          "启动 cmd"
+        ],
+        "miss": [
+          "打开 PowerShell",
+          "执行一条命令"
+        ]
+      }
+    },
+    {
+      "id": "system.powershell.open",
+      "title": "打开 PowerShell",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|启动|运行)\\s*(?:PowerShell|powershell)$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open powershell.exe",
+        "wait 3"
+      ],
+      "checks": [
+        {
+          "kind": "process",
+          "name": "powershell.exe",
+          "min": 1
+        }
+      ],
+      "conclusion": "已打开 PowerShell",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "本机实测 2026-12-19: where.exe powershell.exe；窗口标题实测“Windows PowerShell”（Windows 11 26H2）",
+      "tags": [
+        "os:system"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开 PowerShell",
+          "启动 powershell"
+        ],
+        "miss": [
+          "打开命令提示符",
+          "运行脚本"
+        ]
+      }
+    }
+  ]
+}

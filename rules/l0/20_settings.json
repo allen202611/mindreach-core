@@ -1,0 +1,1211 @@
+{
+  "schema": 1,
+  "kb_version": "0.11.0",
+  "updated_at": "2026-12-19",
+  "entries": [
+    {
+      "id": "settings.display.open",
+      "title": "打开显示设置",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|进入|跳到)\\s*(?:系统)?\\s*(?:显示)(?:\\s*(?:设置|面板|选项))?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open ms-settings:display",
+        "waitfor 设置|Settings 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "设置|Settings",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开显示设置",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/windows/apps/develop/launch/launch-settings-app",
+      "tags": [
+        "os:settings"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开显示设置",
+          "帮我进入系统显示设置"
+        ],
+        "miss": [
+          "打开声音设置",
+          "把显示缩放改成 125%"
+        ]
+      }
+    },
+    {
+      "id": "settings.sound.open",
+      "title": "打开声音设置",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|进入|跳到)\\s*(?:系统)?\\s*(?:声音)(?:\\s*(?:设置|面板|选项))?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open ms-settings:sound",
+        "waitfor 设置|Settings 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "设置|Settings",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开声音设置",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/windows/apps/develop/launch/launch-settings-app",
+      "tags": [
+        "os:settings"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开声音设置",
+          "进入声音面板"
+        ],
+        "miss": [
+          "打开显示设置",
+          "把系统音量调到最大"
+        ]
+      }
+    },
+    {
+      "id": "settings.notifications.open",
+      "title": "打开通知设置",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|进入|跳到)\\s*(?:系统)?\\s*(?:通知|通知和操作)(?:\\s*(?:设置|面板|选项))?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open ms-settings:notifications",
+        "waitfor 设置|Settings 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "设置|Settings",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开通知设置",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/windows/apps/develop/launch/launch-settings-app",
+      "tags": [
+        "os:settings"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开通知设置",
+          "进入通知和操作设置"
+        ],
+        "miss": [
+          "打开专注助手设置",
+          "把通知提醒全部关掉"
+        ]
+      }
+    },
+    {
+      "id": "settings.powersleep.open",
+      "title": "打开电源和睡眠设置",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|进入|跳到)\\s*(?:系统)?\\s*(?:电源(?:和睡眠|与睡眠)?)(?:\\s*(?:设置|面板|选项))?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open ms-settings:powersleep",
+        "waitfor 设置|Settings 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "设置|Settings",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开电源和睡眠设置",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/windows/apps/develop/launch/launch-settings-app",
+      "tags": [
+        "os:settings"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开电源设置",
+          "进入电源和睡眠设置"
+        ],
+        "miss": [
+          "打开控制面板",
+          "把电源计划改成高性能"
+        ]
+      }
+    },
+    {
+      "id": "settings.bluetooth.open",
+      "title": "打开蓝牙设置",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|进入|跳到)\\s*(?:系统)?\\s*(?:蓝牙)(?:\\s*(?:设置|面板|选项))?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open ms-settings:bluetooth",
+        "waitfor 设置|Settings 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "设置|Settings",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开蓝牙设置",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/windows/apps/develop/launch/launch-settings-app",
+      "tags": [
+        "os:settings"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开蓝牙设置",
+          "进入蓝牙面板"
+        ],
+        "miss": [
+          "打开设备管理器",
+          "把蓝牙开关关掉"
+        ]
+      }
+    },
+    {
+      "id": "settings.printers.open",
+      "title": "打开打印机和扫描仪设置",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|进入|跳到)\\s*(?:系统)?\\s*(?:打印机(?:和扫描仪)?)(?:\\s*(?:设置|面板|选项))?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open ms-settings:printers",
+        "waitfor 设置|Settings 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "设置|Settings",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开打印机和扫描仪设置",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/windows/apps/develop/launch/launch-settings-app",
+      "tags": [
+        "os:settings"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开打印机设置",
+          "进入打印机和扫描仪设置"
+        ],
+        "miss": [
+          "打开声音设置",
+          "添加一台打印机"
+        ]
+      }
+    },
+    {
+      "id": "settings.windowsupdate.open",
+      "title": "打开 Windows 更新设置",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|进入|跳到)\\s*(?:系统)?\\s*(?:(?:Windows\\s*)?更新)(?:\\s*(?:设置|面板|选项))?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open ms-settings:windowsupdate",
+        "waitfor 设置|Settings 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "设置|Settings",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开 Windows 更新设置",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/windows/apps/develop/launch/launch-settings-app",
+      "tags": [
+        "os:settings"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开 Windows 更新设置",
+          "进入系统更新设置"
+        ],
+        "miss": [
+          "打开可选功能",
+          "检查有没有待安装的更新"
+        ]
+      }
+    },
+    {
+      "id": "settings.appsfeatures.open",
+      "title": "打开应用和功能",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|进入|跳到)\\s*(?:系统)?\\s*(?:应用(?:和功能|与功能|功能)?)(?:\\s*(?:设置|面板|选项))?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open ms-settings:appsfeatures",
+        "waitfor 设置|Settings 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "设置|Settings",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开应用和功能",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/windows/apps/develop/launch/launch-settings-app",
+      "tags": [
+        "os:settings"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开应用和功能",
+          "进入系统应用功能设置"
+        ],
+        "miss": [
+          "打开默认应用设置",
+          "卸载一个软件"
+        ]
+      }
+    },
+    {
+      "id": "settings.optionalfeatures.open",
+      "title": "打开可选功能",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|进入|跳到)\\s*(?:系统)?\\s*(?:可选功能|Windows 功能)(?:\\s*(?:设置|面板|选项))?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open ms-settings:optionalfeatures",
+        "waitfor 设置|Settings 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "设置|Settings",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开可选功能",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/windows/apps/develop/launch/launch-settings-app",
+      "tags": [
+        "os:settings"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开可选功能",
+          "进入 Windows 功能面板"
+        ],
+        "miss": [
+          "打开应用和功能",
+          "卸载一个软件"
+        ]
+      }
+    },
+    {
+      "id": "settings.defaultapps.open",
+      "title": "打开默认应用设置",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|进入|跳到)\\s*(?:系统)?\\s*(?:默认应用)(?:\\s*(?:设置|面板|选项))?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open ms-settings:defaultapps",
+        "waitfor 设置|Settings 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "设置|Settings",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开默认应用设置",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/windows/apps/develop/launch/launch-settings-app",
+      "tags": [
+        "os:settings"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开默认应用设置",
+          "进入默认应用面板"
+        ],
+        "miss": [
+          "打开应用和功能",
+          "把默认浏览器改成 Edge"
+        ]
+      }
+    },
+    {
+      "id": "settings.privacy.open",
+      "title": "打开隐私和安全性设置",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|进入|跳到)\\s*(?:系统)?\\s*(?:隐私(?:和安全性|与安全性)?)(?:\\s*(?:设置|面板|选项))?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open ms-settings:privacy",
+        "waitfor 设置|Settings 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "设置|Settings",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开隐私和安全性设置",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/windows/apps/develop/launch/launch-settings-app",
+      "tags": [
+        "os:settings"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开隐私设置",
+          "进入隐私和安全性面板"
+        ],
+        "miss": [
+          "打开位置隐私页面",
+          "查看隐私协议"
+        ]
+      }
+    },
+    {
+      "id": "settings.networkstatus.open",
+      "title": "打开网络和 Internet 设置",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|进入|跳到)\\s*(?:系统)?\\s*(?:网络(?:和 Internet|和互联网)?)(?:\\s*(?:设置|面板|选项))?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open ms-settings:network-status",
+        "waitfor 设置|Settings 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "设置|Settings",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开网络和 Internet 设置",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/windows/apps/develop/launch/launch-settings-app",
+      "tags": [
+        "os:settings"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开网络设置",
+          "进入网络和 Internet 设置"
+        ],
+        "miss": [
+          "打开网络连接",
+          "连接一个 Wi-Fi"
+        ]
+      }
+    },
+    {
+      "id": "settings.networkwifi.open",
+      "title": "打开 WLAN 设置",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|进入|跳到)\\s*(?:系统)?\\s*(?:WLAN|Wi-?Fi|无线网络)(?:\\s*(?:设置|面板|选项))?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open ms-settings:network-wifi",
+        "waitfor 设置|Settings 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "设置|Settings",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开 WLAN 设置",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/windows/apps/develop/launch/launch-settings-app",
+      "tags": [
+        "os:settings"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开 Wi-Fi 设置",
+          "进入 WLAN 面板"
+        ],
+        "miss": [
+          "打开网络设置",
+          "连接一个 Wi-Fi"
+        ]
+      }
+    },
+    {
+      "id": "settings.storage.open",
+      "title": "打开存储设置",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|进入|跳到)\\s*(?:系统)?\\s*(?:存储)(?:\\s*(?:设置|面板|选项))?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open ms-settings:storagesense",
+        "waitfor 设置|Settings 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "设置|Settings",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开存储设置",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/windows/apps/develop/launch/launch-settings-app",
+      "tags": [
+        "os:settings"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开存储设置",
+          "进入存储面板"
+        ],
+        "miss": [
+          "打开磁盘管理",
+          "清理 C 盘空间"
+        ]
+      }
+    },
+    {
+      "id": "settings.quiethours.open",
+      "title": "打开专注助手设置",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|进入|跳到)\\s*(?:系统)?\\s*(?:专注(?:助手)?)(?:\\s*(?:设置|面板|选项))?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open ms-settings:quiethours",
+        "waitfor 设置|Settings 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "设置|Settings",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开专注助手设置",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/windows/apps/develop/launch/launch-settings-app",
+      "tags": [
+        "os:settings"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开专注助手设置",
+          "进入专注设置"
+        ],
+        "miss": [
+          "打开通知设置",
+          "开启专注模式"
+        ]
+      }
+    },
+    {
+      "id": "settings.dateandtime.open",
+      "title": "打开日期和时间设置",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|进入|跳到)\\s*(?:系统)?\\s*(?:日期(?:和时间|与时间)?)(?:\\s*(?:设置|面板|选项))?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open ms-settings:dateandtime",
+        "waitfor 设置|Settings 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "设置|Settings",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开日期和时间设置",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/windows/apps/develop/launch/launch-settings-app",
+      "tags": [
+        "os:settings"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开日期和时间设置",
+          "进入日期和时间设置"
+        ],
+        "miss": [
+          "打开区域设置",
+          "把日期格式改成美式"
+        ]
+      }
+    },
+    {
+      "id": "settings.regionlanguage.open",
+      "title": "打开语言设置",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|进入|跳到)\\s*(?:系统)?\\s*(?:语言)(?:\\s*(?:设置|面板|选项))?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open ms-settings:regionlanguage",
+        "waitfor 设置|Settings 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "设置|Settings",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开语言设置",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/windows/apps/develop/launch/launch-settings-app",
+      "tags": [
+        "os:settings"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开语言设置",
+          "进入语言面板"
+        ],
+        "miss": [
+          "打开键盘设置",
+          "安装中文输入法"
+        ]
+      }
+    },
+    {
+      "id": "settings.keyboard.open",
+      "title": "打开键盘设置",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|进入|跳到)\\s*(?:系统)?\\s*(?:键盘)(?:\\s*(?:设置|面板|选项))?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open ms-settings:keyboard",
+        "waitfor 设置|Settings 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "设置|Settings",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开键盘设置",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/windows/apps/develop/launch/launch-settings-app",
+      "tags": [
+        "os:settings"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开键盘设置",
+          "进入键盘面板"
+        ],
+        "miss": [
+          "打开鼠标设置",
+          "关掉键盘按键声音"
+        ]
+      }
+    },
+    {
+      "id": "settings.mousetouchpad.open",
+      "title": "打开鼠标设置",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|进入|跳到)\\s*(?:系统)?\\s*(?:鼠标(?:和触摸板|与触摸板)?)(?:\\s*(?:设置|面板|选项))?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open ms-settings:mousetouchpad",
+        "waitfor 设置|Settings 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "设置|Settings",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开鼠标设置",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/windows/apps/develop/launch/launch-settings-app",
+      "tags": [
+        "os:settings"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开鼠标设置",
+          "进入鼠标和触摸板设置"
+        ],
+        "miss": [
+          "打开键盘设置",
+          "调整鼠标指针速度"
+        ]
+      }
+    },
+    {
+      "id": "settings.pen.open",
+      "title": "打开笔和 Windows 墨迹设置",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|进入|跳到)\\s*(?:系统)?\\s*(?:笔(?:和墨迹)?|Windows 墨迹)(?:\\s*(?:设置|面板|选项))?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open ms-settings:pen",
+        "waitfor 设置|Settings 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "设置|Settings",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开笔和 Windows 墨迹设置",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/windows/apps/develop/launch/launch-settings-app",
+      "tags": [
+        "os:settings"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开笔设置",
+          "进入 Windows 墨迹面板"
+        ],
+        "miss": [
+          "打开触摸板设置",
+          "调整手写笔压力"
+        ]
+      }
+    },
+    {
+      "id": "settings.easeofaccess.open",
+      "title": "打开辅助功能设置",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|进入|跳到)\\s*(?:系统)?\\s*(?:辅助功能|轻松使用)(?:\\s*(?:设置|面板|选项))?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open ms-settings:easeofaccess",
+        "waitfor 设置|Settings 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "设置|Settings",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开辅助功能设置",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/windows/apps/develop/launch/launch-settings-app",
+      "tags": [
+        "os:settings"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开辅助功能设置",
+          "进入轻松使用面板"
+        ],
+        "miss": [
+          "打开放大镜设置",
+          "开启屏幕键盘"
+        ]
+      }
+    },
+    {
+      "id": "settings.developers.open",
+      "title": "打开开发人员选项",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|进入|跳到)\\s*(?:系统)?\\s*(?:开发人员|开发者|面向开发人员)(?:\\s*(?:设置|面板|选项))?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open ms-settings:developers",
+        "waitfor 设置|Settings 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "设置|Settings",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开开发人员选项",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/windows/apps/develop/launch/launch-settings-app",
+      "tags": [
+        "os:settings"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开开发人员选项",
+          "进入开发者设置"
+        ],
+        "miss": [
+          "打开设备管理器",
+          "开启开发者模式"
+        ]
+      }
+    },
+    {
+      "id": "settings.gaming.open",
+      "title": "打开游戏模式设置",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|进入|跳到)\\s*(?:系统)?\\s*(?:游戏(?:模式|栏)?)(?:\\s*(?:设置|面板|选项))?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open ms-settings:gaming-gamemode",
+        "waitfor 设置|Settings 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "设置|Settings",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开游戏模式设置",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/windows/apps/develop/launch/launch-settings-app",
+      "tags": [
+        "os:settings"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开游戏模式设置",
+          "进入游戏面板"
+        ],
+        "miss": [
+          "打开 Xbox 应用",
+          "把游戏画面调低"
+        ]
+      }
+    },
+    {
+      "id": "settings.recovery.open",
+      "title": "打开恢复设置",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|进入|跳到)\\s*(?:系统)?\\s*(?:恢复)(?:\\s*(?:设置|面板|选项))?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open ms-settings:recovery",
+        "waitfor 设置|Settings 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "设置|Settings",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开恢复设置",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/windows/apps/develop/launch/launch-settings-app",
+      "tags": [
+        "os:settings"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开恢复设置",
+          "进入恢复面板"
+        ],
+        "miss": [
+          "打开备份设置",
+          "重置这台电脑"
+        ]
+      }
+    },
+    {
+      "id": "settings.about.open",
+      "title": "打开关于页面",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|进入|跳到)\\s*(?:系统)?\\s*(?:关于(?:这台电脑|电脑)?)(?:\\s*(?:设置|面板|选项|页面))?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open ms-settings:about",
+        "waitfor 设置|Settings 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "设置|Settings",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开关于页面",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/windows/apps/develop/launch/launch-settings-app",
+      "tags": [
+        "os:settings"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开关于页面",
+          "进入关于这台电脑设置"
+        ],
+        "miss": [
+          "打开系统属性",
+          "查看电脑配置"
+        ]
+      }
+    },
+    {
+      "id": "settings.regionformatting.open",
+      "title": "打开区域设置",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|进入|跳到)\\s*(?:系统)?\\s*(?:区域)(?:\\s*(?:设置|面板|选项))?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open ms-settings:regionformatting",
+        "waitfor 设置|Settings 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "设置|Settings",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开区域设置",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/windows/apps/develop/launch/launch-settings-app",
+      "tags": [
+        "os:settings"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开区域设置",
+          "进入区域面板"
+        ],
+        "miss": [
+          "打开语言设置",
+          "修改区域格式"
+        ]
+      }
+    },
+    {
+      "id": "settings.accounts.open",
+      "title": "打开账户设置",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|进入|跳到)\\s*(?:系统)?\\s*(?:(?:电子邮件和)?账(?:户|号)(?:和电子邮件)?)(?:\\s*(?:设置|面板|选项))?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open ms-settings:emailandaccounts",
+        "waitfor 设置|Settings 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "设置|Settings",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开账户设置",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/windows/apps/develop/launch/launch-settings-app",
+      "tags": [
+        "os:settings"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开账户设置",
+          "进入电子邮件和账户面板"
+        ],
+        "miss": [
+          "打开登录选项",
+          "添加一个账户"
+        ]
+      }
+    },
+    {
+      "id": "settings.mobiledevices.open",
+      "title": "打开手机连接",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|进入|跳到)\\s*(?:系统)?\\s*(?:手机连接|手机链接|移动设备)(?:\\s*(?:设置|面板|选项))?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open ms-settings:mobile-devices",
+        "waitfor 设置|Settings 8"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "设置|Settings",
+          "timeout_s": 8
+        }
+      ],
+      "conclusion": "已打开手机连接",
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://learn.microsoft.com/windows/apps/develop/launch/launch-settings-app",
+      "tags": [
+        "os:settings"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开手机连接",
+          "进入手机链接面板"
+        ],
+        "miss": [
+          "打开蓝牙设置",
+          "连接我的手机"
+        ]
+      }
+    }
+  ]
+}

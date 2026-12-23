@@ -1,0 +1,509 @@
+{
+  "schema": 1,
+  "kb_version": "0.11.0",
+  "updated_at": "2026-12-22",
+  "entries": [
+    {
+      "id": "dlg.filedialog.path",
+      "title": "文件对话框输入路径（F4 选地址栏）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:在(?:打开|另存为)对话框|文件对话框)(?:里)?(?:输入|填写)路径[:：](.+)$",
+        "title_regex": "打开|另存为|Save As|浏览|File Open",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {
+        "path": {
+          "regex": "路径[:：](.+)",
+          "max": 200,
+          "required": true
+        }
+      },
+      "preconditions": [],
+      "steps": [
+        "key F4",
+        "type {path}",
+        "key ENTER"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "打开|另存为|Save As|浏览",
+          "timeout_s": 4
+        }
+      ],
+      "conclusion": "已在文件对话框路径栏输入：{path}",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://support.microsoft.com/zh-cn/accessibility/windows/keyboard-shortcuts-in-windows",
+      "tags": [
+        "kind:dialog",
+        "app:filedialog",
+        "kind:input"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "在打开对话框里输入路径：D:\\Docs",
+          "文件对话框填写路径：C:\\Temp"
+        ],
+        "miss": [
+          "保存当前文档",
+          "关闭记事本"
+        ]
+      }
+    },
+    {
+      "id": "dlg.filedialog.filename",
+      "title": "文件对话框输入文件名",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:在(?:打开|另存为)对话框|文件对话框)(?:里)?(?:输入|填写)文件名[:：](.+)$",
+        "title_regex": "打开|另存为|Save As|浏览|File Open",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {
+        "name": {
+          "regex": "文件名[:：](.+)",
+          "max": 120,
+          "required": true
+        }
+      },
+      "preconditions": [],
+      "steps": [
+        "focus 文件名|File name",
+        "type {name}"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "打开|另存为|Save As|浏览",
+          "timeout_s": 4
+        }
+      ],
+      "conclusion": "已在文件名栏输入：{name}",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://support.microsoft.com/zh-cn/accessibility/windows/keyboard-shortcuts-in-windows",
+      "tags": [
+        "kind:dialog",
+        "app:filedialog",
+        "kind:input"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "在另存为对话框里输入文件名：报告.docx",
+          "文件对话框填写文件名：notes.txt"
+        ],
+        "miss": [
+          "保存文档",
+          "后退"
+        ]
+      }
+    },
+    {
+      "id": "dlg.filedialog.overwrite",
+      "title": "覆盖/替换确认弹窗识别（停手，不代点）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:检测|识别|留意)(?:到)?(?:文件)?(?:覆盖|替换)(?:确认)?(?:弹窗|框|提示)?$",
+        "title_regex": "替换|覆盖|已存在|Confirm|Replace",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "shot",
+        "wait 1"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "替换|覆盖|已存在|Confirm Replace|确认替换",
+          "timeout_s": 4
+        }
+      ],
+      "conclusion": "检测到覆盖/替换确认弹窗；未代点“是”，已留证，交人工确认",
+      "risk": "high",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://support.microsoft.com/zh-cn/accessibility/windows/keyboard-shortcuts-in-windows",
+      "tags": [
+        "kind:dialog",
+        "safety:stop",
+        "gate:high"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "检测到文件覆盖确认弹窗",
+          "留意替换确认框"
+        ],
+        "miss": [
+          "保存当前文档",
+          "关闭记事本"
+        ]
+      }
+    },
+    {
+      "id": "dlg.system.prompt",
+      "title": "系统错误/提示弹窗识别（停手留证）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:检测|识别|留意)\\s*(?:到)?\\s*(?:系统)?(?:错误|提示|消息)\\s*(?:弹窗|提示框|框|窗口)?$",
+        "title_regex": "错误|提示|Error|Message",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "shot",
+        "wait 1"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "错误|警告|提示|Error|Warning|Message",
+          "timeout_s": 4
+        }
+      ],
+      "conclusion": "检测到系统错误/提示弹窗；未代操作，已留证，交人工处理",
+      "risk": "medium",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://support.microsoft.com/zh-cn/accessibility/windows/keyboard-shortcuts-in-windows",
+      "tags": [
+        "kind:dialog",
+        "safety:stop"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "检测到系统错误弹窗",
+          "留意系统提示框"
+        ],
+        "miss": [
+          "保存文档",
+          "后退"
+        ]
+      }
+    },
+    {
+      "id": "dlg.confirm.danger",
+      "title": "危险操作确认框识别（交确认闸，不代点）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:检测|识别|留意)\\s*(?:到)?\\s*(?:危险|不可逆|删除|格式化|清空).{0,8}确认(?:弹窗|框|提示)?$",
+        "title_regex": "确认|删除|Confirm|Delete",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "shot",
+        "wait 1"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "确认|删除|Confirm|Delete",
+          "timeout_s": 4
+        }
+      ],
+      "conclusion": "检测到危险操作确认框；未代点确认，已留证，交确认闸与人工",
+      "risk": "high",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://support.microsoft.com/zh-cn/accessibility/windows/keyboard-shortcuts-in-windows",
+      "tags": [
+        "kind:dialog",
+        "safety:stop",
+        "gate:high"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "识别删除操作确认框",
+          "检测格式化危险确认弹窗"
+        ],
+        "miss": [
+          "保存文档",
+          "关闭标签页"
+        ]
+      }
+    },
+    {
+      "id": "dlg.warning",
+      "title": "警告框识别（停手留证）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:检测|识别|留意)(?:到)?警告(?:框|弹窗|提示|窗口)?$",
+        "title_regex": "警告|Warning",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "shot",
+        "wait 1"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "警告|Warning",
+          "timeout_s": 4
+        }
+      ],
+      "conclusion": "检测到警告框；未代操作，已留证，交人工",
+      "risk": "medium",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://support.microsoft.com/zh-cn/accessibility/windows/keyboard-shortcuts-in-windows",
+      "tags": [
+        "kind:dialog",
+        "safety:stop"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "识别警告框",
+          "检测到警告弹窗"
+        ],
+        "miss": [
+          "保存文档",
+          "后退"
+        ]
+      }
+    },
+    {
+      "id": "dlg.update.remind",
+      "title": "关闭更新提示（ESC）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:关闭|稍后|忽略|跳过)[\\s\\S]{0,8}(?:更新|升级|提示|提醒)$",
+        "title_regex": "更新|升级|Update|Upgrade|稍后提醒",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "key ESC"
+      ],
+      "checks": [
+        {
+          "kind": "window_gone",
+          "regex": "更新|升级|Update|Upgrade",
+          "timeout_s": 4
+        }
+      ],
+      "conclusion": "已关闭更新提示（ESC）",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://support.microsoft.com/zh-cn/accessibility/windows/keyboard-shortcuts-in-windows",
+      "tags": [
+        "kind:dialog",
+        "update:remind"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "关闭更新提示",
+          "稍后提醒我升级"
+        ],
+        "miss": [
+          "保存文档",
+          "后退"
+        ]
+      }
+    },
+    {
+      "id": "dlg.login",
+      "title": "登录框识别（不代填密码，停下交人）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:检测|识别|留意|看到)(?:到)?(?:登录|登陆|登入|账号登录|密码登录)(?:框|弹窗|窗口|对话框)?$",
+        "title_regex": "登录|登陆|Login|Sign in|密码",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "shot",
+        "wait 1"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "登录|登陆|Login|Sign in|密码",
+          "timeout_s": 4
+        }
+      ],
+      "conclusion": "检测到登录框；未代填密码，已留证，交人工登录",
+      "risk": "high",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://support.microsoft.com/zh-cn/accounts-billing/manage/how-to-sign-in-to-a-microsoft-account",
+      "tags": [
+        "kind:dialog",
+        "safety:stop",
+        "gate:high"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "识别登录框",
+          "检测到密码登录弹窗"
+        ],
+        "miss": [
+          "保存文档",
+          "后退"
+        ]
+      }
+    },
+    {
+      "id": "dlg.ad.close",
+      "title": "关闭广告/推广弹窗（ESC）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:关闭|关掉|忽略)(?:广告|推广|弹窗|广告弹窗|推广弹窗)$",
+        "title_regex": "广告|推广|Advert|Promo|Popup",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "key ESC"
+      ],
+      "checks": [
+        {
+          "kind": "window_gone",
+          "regex": "广告|推广|Advert|Promo|Popup",
+          "timeout_s": 4
+        }
+      ],
+      "conclusion": "已关闭广告/推广弹窗（ESC）",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://support.microsoft.com/zh-cn/edge/keyboard-shortcuts-in-microsoft-edge",
+      "tags": [
+        "kind:dialog",
+        "ad:close"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "关闭广告弹窗",
+          "忽略推广弹窗"
+        ],
+        "miss": [
+          "保存文档",
+          "后退"
+        ]
+      }
+    },
+    {
+      "id": "dlg.permission.privacy",
+      "title": "权限/隐私请求识别（停手，不代同意）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:检测|识别|留意)\\s*(?:到)?\\s*(?:权限|隐私|授权|隐私政策|隐私授权|权限请求)\\s*(?:请求|弹窗|提示|框)?$",
+        "title_regex": "权限|隐私|授权|Permission|Privacy|Allow",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "shot",
+        "wait 1"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "权限|隐私|授权|Permission|Privacy|Allow",
+          "timeout_s": 4
+        }
+      ],
+      "conclusion": "检测到权限/隐私请求；未代点“允许/同意”，已留证，交人工",
+      "risk": "high",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://support.microsoft.com/zh-cn/windows/apps/app-permissions",
+      "tags": [
+        "kind:dialog",
+        "safety:stop",
+        "gate:high"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "识别权限请求弹窗",
+          "检测到隐私授权提示"
+        ],
+        "miss": [
+          "保存文档",
+          "后退"
+        ]
+      }
+    },
+    {
+      "id": "dlg.notepad.exit_confirm",
+      "title": "记事本退出未保存确认识别（停手不代点）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:检测|识别|留意)(?:到)?(?:记事本|未保存)(?:退出|关闭)?(?:确认|提示|弹窗|框)?$",
+        "title_regex": "记事本|Notepad|保存|不保存",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "shot",
+        "wait 1"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "记事本|Notepad|保存|不保存",
+          "timeout_s": 4
+        }
+      ],
+      "conclusion": "检测到记事本退出未保存确认；未代点，已留证，交人工",
+      "risk": "medium",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://support.microsoft.com/zh-cn/windows/apps/help-in-notepad",
+      "tags": [
+        "kind:dialog",
+        "safety:stop",
+        "app:notepad"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "识别记事本退出确认",
+          "检测到未保存关闭提示"
+        ],
+        "miss": [
+          "打开记事本",
+          "保存文档"
+        ]
+      }
+    }
+  ]
+}

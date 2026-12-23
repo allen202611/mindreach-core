@@ -1,0 +1,236 @@
+{
+  "schema": 1,
+  "kb_version": "0.11.0",
+  "updated_at": "2026-12-19",
+  "entries": [
+    {
+      "id": "core.runbox.open",
+      "title": "打开运行框（WIN+R）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|调出|运行)?\\s*(?:运行|运行框|运行命令|Run)$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "key WIN+R",
+        "wait 1"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "运行|Run",
+          "timeout_s": 6
+        }
+      ],
+      "conclusion": "已打开运行框（WIN+R）",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://support.microsoft.com/zh-cn/accessibility/windows/keyboard-shortcuts-in-windows",
+      "tags": [
+        "os:windows",
+        "kind:window",
+        "ack:global-hotkey"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开运行框",
+          "调出运行命令",
+          "运行"
+        ],
+        "miss": [
+          "打开运行框然后输入 cmd",
+          "打开任务管理器"
+        ]
+      }
+    },
+    {
+      "id": "core.settings.open",
+      "title": "打开设置（WIN+I）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|进入|调出)?\\s*(?:系统)?\\s*设置(?:窗口|应用|界面)?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open ms-settings:",
+        "wait 1"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "设置|Settings",
+          "timeout_s": 6
+        }
+      ],
+      "conclusion": "已通过 URI 打开系统设置（open ms-settings:）",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://support.microsoft.com/zh-cn/accessibility/windows/keyboard-shortcuts-in-windows",
+      "tags": [
+        "os:windows",
+        "kind:window",
+        "ack:global-hotkey"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开设置",
+          "进入系统设置",
+          "设置"
+        ],
+        "miss": [
+          "打开设置然后改显示缩放",
+          "打开声音设置"
+        ]
+      }
+    },
+    {
+      "id": "core.explorer.open",
+      "title": "打开文件资源管理器（WIN+E）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|进入)?\\s*(?:文件)?资源管理器$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "open explorer.exe",
+        "waitfor 资源管理器|File Explorer 6"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "文件资源管理器|File Explorer",
+          "timeout_s": 6
+        }
+      ],
+      "conclusion": "已通过 shell 路径打开文件资源管理器（open explorer.exe）",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://support.microsoft.com/zh-cn/accessibility/windows/keyboard-shortcuts-in-windows",
+      "tags": [
+        "os:windows",
+        "kind:window",
+        "ack:global-hotkey"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开资源管理器",
+          "打开文件资源管理器",
+          "资源管理器"
+        ],
+        "miss": [
+          "在资源管理器里找下载文件夹",
+          "打开设置"
+        ]
+      }
+    },
+    {
+      "id": "core.screenshot.full",
+      "title": "全屏截图并保存（WIN+PRTSCN）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:全屏|整个屏幕|截取整个屏幕)(?:截图|截屏)?(?:并保存)?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "key WIN+PRTSCN",
+        "wait 1"
+      ],
+      "checks": [
+        {
+          "kind": "file",
+          "path": "%USERPROFILE%\\Pictures\\Screenshots",
+          "must": "exists"
+        }
+      ],
+      "conclusion": "全屏截图已保存到 图片\\屏幕截图 文件夹（WIN+PRTSCN）",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://support.microsoft.com/zh-cn/accessibility/windows/keyboard-shortcuts-in-windows",
+      "tags": [
+        "os:windows",
+        "kind:screenshot",
+        "ack:global-hotkey"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "全屏截图",
+          "截取整个屏幕并保存"
+        ],
+        "miss": [
+          "区域截图",
+          "截图后发给微信好友"
+        ]
+      }
+    },
+    {
+      "id": "core.screenshot.region",
+      "title": "区域截图（WIN+SHIFT+S 打开截图工具）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:区域|矩形|选区)截图$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "key WIN+SHIFT+S",
+        "wait 1"
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "截图|Snip|Snipping|Sketch|Screen Snipping",
+          "timeout_s": 4
+        }
+      ],
+      "conclusion": "已打开截图工具，可拖拽选择截图区域（WIN+SHIFT+S）",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "https://support.microsoft.com/zh-cn/accessibility/windows/keyboard-shortcuts-in-windows",
+      "tags": [
+        "os:windows",
+        "kind:screenshot",
+        "ack:global-hotkey"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "区域截图",
+          "矩形截图",
+          "选区截图"
+        ],
+        "miss": [
+          "全屏截图",
+          "截一张图然后保存到桌面"
+        ]
+      }
+    }
+  ]
+}

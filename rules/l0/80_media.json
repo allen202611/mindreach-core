@@ -1,0 +1,385 @@
+{
+  "schema": 1,
+  "kb_version": "0.11.0",
+  "updated_at": "2026-12-20",
+  "entries": [
+    {
+      "id": "media.playpause",
+      "title": "播放 / 暂停（媒体键 PlayPause）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:播放|暂停(?:一下|一下儿|会儿)?|先停(?:一哈|一下)|停一下|继续放|继续播放|别唱了)$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "key MEDIAPLAYPAUSE",
+        "wait 1"
+      ],
+      "checks": [
+        {
+          "kind": "process",
+          "name": "explorer.exe",
+          "min": 1,
+          "via": "system_of_record"
+        }
+      ],
+      "conclusion": "已按播放/暂停媒体键（一期按按键回执；无媒体状态可读，仅做外壳进程存活兜底检查）",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "为语音层新增，日期 2026-12-20；媒体键码 VK_MEDIA_PLAY_PAUSE=0xB3 见 Microsoft Learn Virtual-Key Codes（https://learn.microsoft.com/windows/win32/inputdev/virtual-key-codes）；口语说法对齐 docs/语音指令清单v1.md V02 与 dp/voice/registry.py V02 别名",
+      "tags": [
+        "os:windows",
+        "kind:media",
+        "voice:v02",
+        "ack:global-hotkey"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "播放",
+          "暂停一下",
+          "先停一哈",
+          "继续放",
+          "别唱了",
+          "暂停",
+          "先停一下",
+          "继续播放",
+          "停一下"
+        ],
+        "miss": [
+          "下一个",
+          "声音大一点",
+          "回到桌面",
+          "静音"
+        ]
+      }
+    },
+    {
+      "id": "media.volume.up",
+      "title": "音量加（VOLUMEUP，一次按 2 下）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:声音大一点|声音大点|开大声音|大点声|大一点声|大声点|调大声音|听不清[，,]?响一点|响一点|音量加(?:大一点|一点)?)$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "key VOLUMEUP",
+        "key VOLUMEUP",
+        "wait 1"
+      ],
+      "checks": [
+        {
+          "kind": "process",
+          "name": "explorer.exe",
+          "min": 1,
+          "via": "system_of_record"
+        }
+      ],
+      "conclusion": "已按音量加媒体键两下（一期按按键回执；二期回读系统音量）",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "为语音层新增，日期 2026-12-20；媒体键码 VK_VOLUME_UP=0xAF 见 Microsoft Learn Virtual-Key Codes（https://learn.microsoft.com/windows/win32/inputdev/virtual-key-codes）；口语说法对齐 docs/语音指令清单v1.md V03 与 dp/voice/registry.py V03 别名",
+      "tags": [
+        "os:windows",
+        "kind:media",
+        "voice:v03",
+        "ack:global-hotkey"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "声音大一点",
+          "开大声音",
+          "听不清，响一点",
+          "音量加",
+          "大点声",
+          "响一点",
+          "大声点"
+        ],
+        "miss": [
+          "声音小一点",
+          "静音",
+          "音量减",
+          "小点声"
+        ]
+      }
+    },
+    {
+      "id": "media.volume.down",
+      "title": "音量减（VOLUMEDOWN，一次按 2 下）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:声音小一点|声音小点|小点声|小一点声|小声点|太吵了|关小点声|调小声音|音量减(?:小一点|一点)?)$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "key VOLUMEDOWN",
+        "key VOLUMEDOWN",
+        "wait 1"
+      ],
+      "checks": [
+        {
+          "kind": "process",
+          "name": "explorer.exe",
+          "min": 1,
+          "via": "system_of_record"
+        }
+      ],
+      "conclusion": "已按音量减媒体键两下（一期按按键回执；二期回读系统音量）",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "为语音层新增，日期 2026-12-20；媒体键码 VK_VOLUME_DOWN=0xAE 见 Microsoft Learn Virtual-Key Codes（https://learn.microsoft.com/windows/win32/inputdev/virtual-key-codes）；口语说法对齐 docs/语音指令清单v1.md V04 与 dp/voice/registry.py V04 别名",
+      "tags": [
+        "os:windows",
+        "kind:media",
+        "voice:v04",
+        "ack:global-hotkey"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "声音小一点",
+          "太吵了",
+          "关小点声",
+          "音量减",
+          "小点声",
+          "小声点"
+        ],
+        "miss": [
+          "声音大一点",
+          "静音",
+          "音量加",
+          "大点声"
+        ]
+      }
+    },
+    {
+      "id": "media.volume.mute",
+      "title": "静音 / 取消静音切换（VOLUMEMUTE）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:静音|别出声|关掉声音|关声音|不要声音|取消静音|恢复声音)$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "key VOLUMEMUTE",
+        "wait 1"
+      ],
+      "checks": [
+        {
+          "kind": "process",
+          "name": "explorer.exe",
+          "min": 1,
+          "via": "system_of_record"
+        }
+      ],
+      "conclusion": "已切换静音 / 取消静音（一期按按键回执；二期回读静音状态）",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "为语音层新增，日期 2026-12-20；媒体键码 VK_VOLUME_MUTE=0xAD 见 Microsoft Learn Virtual-Key Codes（https://learn.microsoft.com/windows/win32/inputdev/virtual-key-codes）；口语说法对齐 docs/语音指令清单v1.md V05 与 dp/voice/registry.py V05 别名",
+      "tags": [
+        "os:windows",
+        "kind:media",
+        "voice:v05",
+        "ack:global-hotkey"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "静音",
+          "别出声",
+          "关掉声音",
+          "取消静音",
+          "恢复声音",
+          "关声音",
+          "不要声音"
+        ],
+        "miss": [
+          "声音小一点",
+          "音量加",
+          "下一首",
+          "别唱了"
+        ]
+      }
+    },
+    {
+      "id": "media.next",
+      "title": "下一个 / 下一首（MEDIANEXT）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:下一个|换下一首|换一首|下一首|下一集|这集看完了|再来一集|往下翻)$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "key MEDIANEXT",
+        "wait 1"
+      ],
+      "checks": [
+        {
+          "kind": "process",
+          "name": "explorer.exe",
+          "min": 1,
+          "via": "system_of_record"
+        }
+      ],
+      "conclusion": "已按下一个媒体键（切换下一首 / 下一集；一期按按键回执）",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "为语音层新增，日期 2026-12-20；媒体键码 VK_MEDIA_NEXT_TRACK=0xB0 见 Microsoft Learn Virtual-Key Codes（https://learn.microsoft.com/windows/win32/inputdev/virtual-key-codes）；口语说法对齐 docs/语音指令清单v1.md V06 与 dp/voice/registry.py V06 别名",
+      "tags": [
+        "os:windows",
+        "kind:media",
+        "voice:v06",
+        "ack:global-hotkey"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "下一个",
+          "换下一首",
+          "这集看完了",
+          "再来一集",
+          "往下翻",
+          "下一首",
+          "下一集"
+        ],
+        "miss": [
+          "播放",
+          "回到桌面",
+          "关掉这个"
+        ]
+      }
+    },
+    {
+      "id": "window.close_foreground",
+      "title": "关闭当前前台窗口（ALT+F4，中风险，语音层复述确认后再调）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:关掉这个|关了这个|把窗口关了|关窗口|关掉当前窗口|关掉它|退出去|别开这个了)$",
+        "title_regex": "[^\\s]",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "key ALT+F4",
+        "wait 1"
+      ],
+      "checks": [
+        {
+          "kind": "process",
+          "name": "explorer.exe",
+          "min": 1,
+          "via": "system_of_record"
+        }
+      ],
+      "conclusion": "已对前台窗口发送 ALT+F4（中风险：语音层须先复述确认；本规则仅干跑，不实跑）",
+      "risk": "medium",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "为语音层新增，日期 2026-12-20；快捷键 ALT+F4 见 Microsoft 键盘快捷键文档（https://support.microsoft.com/zh-cn/windows/keyboard-shortcuts-in-windows）；口语说法对齐 docs/语音指令清单v1.md V07 与 dp/voice/registry.py V07 别名",
+      "tags": [
+        "os:windows",
+        "kind:window",
+        "voice:v07",
+        "scope:foreground"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "关掉这个",
+          "把窗口关了",
+          "退出去",
+          "别开这个了",
+          "关了这个",
+          "关窗口",
+          "关掉它"
+        ],
+        "miss": [
+          "回到桌面",
+          "下一个",
+          "关闭提示",
+          "关掉声音"
+        ]
+      }
+    },
+    {
+      "id": "desktop.show",
+      "title": "回到桌面（WIN+D，仅干跑，不实跑）",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:回到桌面|退到桌面|回桌面|看桌面|回主屏幕|先别看了)$",
+        "title_regex": "[^\\s]",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [],
+      "steps": [
+        "key WIN+D",
+        "wait 1"
+      ],
+      "checks": [
+        {
+          "kind": "process",
+          "name": "explorer.exe",
+          "min": 1,
+          "via": "system_of_record"
+        }
+      ],
+      "conclusion": "已发送 WIN+D 显示桌面（本规则仅干跑，不实跑，避免收起用户正在用的窗口）",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "为语音层新增，日期 2026-12-20；快捷键 WIN+D 见 Microsoft 键盘快捷键文档（https://support.microsoft.com/zh-cn/windows/keyboard-shortcuts-in-windows）；口语说法对齐 docs/语音指令清单v1.md V08 与 dp/voice/registry.py V08 别名",
+      "tags": [
+        "os:windows",
+        "kind:window",
+        "voice:v08",
+        "scope:foreground"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "回到桌面",
+          "退到桌面",
+          "回主屏幕",
+          "先别看了",
+          "回桌面",
+          "看桌面"
+        ],
+        "miss": [
+          "关掉这个",
+          "下一个",
+          "打开资源管理器"
+        ]
+      }
+    }
+  ]
+}

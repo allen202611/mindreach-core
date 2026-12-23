@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "kb_version": "2026.12.18-1",
+  "updated_at": "2026-12-18T12:00:00+0800",
+  "_comment": "豆包客户端内审批卡 / 待确认角标自动确认白名单。只对 targets 命中的进程+窗口动作；deny_words/cancel_words 一律只记录不点。",
+  "targets": [
+    {
+      "exes": ["doubao.exe", "doubao-client.exe"],
+      "path_globs": ["*\\Doubao\\*.exe", "*\\DoubaoClient\\*.exe"],
+      "subject_contains": ["春田知韵", "doubao", "bytedance", "字节跳动", "Beijing Doubao"],
+      "title_regex": "豆包"
+    }
+  ],
+  "allow_buttons": ["允许", "继续", "确定", "同意", "好的", "知道了", "确认"],
+  "deny_words": ["删除", "卸载", "清空", "付费", "支付", "格式化", "重置", "delete", "uninstall", "remove", "format", "wipe"],
+  "cancel_words": ["拒绝", "取消", "稍后", "稍后再说", "不允许", "放弃", "no thanks"],
+  "badge_words": ["待确认", "待审批", "审批", "待授权"],
+  "cooldown_s": 30,
+  "max_per_hour": 12,
+  "scan": {
+    "uia_depth": 12,
+    "uia_max_nodes": 1200,
+    "ocr_region": "window_lower_half"
+  }
+}

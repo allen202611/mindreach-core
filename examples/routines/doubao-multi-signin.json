@@ -1,0 +1,140 @@
+{
+  "desc": "2026-12-23 重写：不再依赖「更多账号」锚点；每次点账号后处理新增的「本地电脑任务进行中，是否要切换账号？」确认框；切换完成后必点「立即签到」，并截图留证。",
+  "title": "豆包多账号领额度（齐齐是宝贝 → 时瘦指宽绾青丝 → 雷子哥 → 回齐齐是宝贝）v3",
+  "allow_account_switch": true,
+  "window": {
+    "title_contains": "豆包",
+    "exe_contains": "Doubao"
+  },
+  "steps": [
+    {
+      "op": "window",
+      "exe_contains": "Doubao",
+      "title_contains": "豆包"
+    },
+    {
+      "op": "focus"
+    },
+    {
+      "op": "key",
+      "settle": 1.0,
+      "keys": "esc"
+    },
+    {
+      "optional": true,
+      "op": "click",
+      "name": "齐齐是宝贝",
+      "settle": 1.5,
+      "contains": true
+    },
+    {
+      "optional": true,
+      "op": "click",
+      "name": "时瘦指宽绾青丝",
+      "settle": 2.0,
+      "contains": true
+    },
+    {
+      "optional": true,
+      "op": "click",
+      "name": "切换账号",
+      "settle": 14,
+      "contains": true
+    },
+    {
+      "optional": true,
+      "op": "click",
+      "name": "立即签到",
+      "settle": 3.0,
+      "contains": true
+    },
+    {
+      "op": "shot"
+    },
+    {
+      "op": "key",
+      "settle": 1.0,
+      "keys": "esc"
+    },
+    {
+      "optional": true,
+      "op": "click",
+      "name": "时瘦指宽绾青丝",
+      "settle": 1.5,
+      "contains": true
+    },
+    {
+      "optional": true,
+      "op": "click",
+      "name": "雷子哥",
+      "settle": 2.0,
+      "contains": true
+    },
+    {
+      "optional": true,
+      "op": "click",
+      "name": "切换账号",
+      "settle": 14,
+      "contains": true
+    },
+    {
+      "optional": true,
+      "op": "click",
+      "name": "立即签到",
+      "settle": 3.0,
+      "contains": true
+    },
+    {
+      "op": "shot"
+    },
+    {
+      "op": "key",
+      "settle": 1.0,
+      "keys": "esc"
+    },
+    {
+      "optional": true,
+      "op": "click",
+      "name": "雷子哥",
+      "settle": 1.5,
+      "contains": true
+    },
+    {
+      "optional": true,
+      "op": "click",
+      "name": "齐齐是宝贝",
+      "settle": 2.0,
+      "contains": true
+    },
+    {
+      "optional": true,
+      "op": "click",
+      "name": "切换账号",
+      "settle": 14,
+      "contains": true
+    },
+    {
+      "optional": true,
+      "op": "click",
+      "name": "立即签到",
+      "settle": 3.0,
+      "contains": true
+    },
+    {
+      "op": "shot"
+    },
+    {
+      "op": "key",
+      "settle": 1.0,
+      "keys": "esc"
+    },
+    {
+      "op": "expect",
+      "name": "齐齐是宝贝",
+      "timeout": 15,
+      "contains": true
+    }
+  ],
+  "id": "doubao-multi-signin",
+  "switch_settle": 14
+}

@@ -1,0 +1,742 @@
+{
+  "schema": "l1",
+  "kb_version": "0.12.0",
+  "updated_at": "2026-12-19",
+  "entries": [
+    {
+      "id": "l1.apps.vscode.open_file",
+      "title": "在 VSCode 打开指定文件",
+      "match": {
+        "intent_regex": "^(?:在|用)?\\s*(?:VS\\s?Code|VSCode|Visual Studio Code)\\s*(?:里|中)?\\s*(?:打开|查看|编辑)\\s*(?P<path>[A-Za-z]:\\\\[^\\r\\n*?\"<>|]+\\.[A-Za-z0-9]+)$",
+        "negatives": [
+          "打开 VSCode",
+          "用记事本打开 D:\\note.txt"
+        ]
+      },
+      "slots": {
+        "path": {
+          "regex": "^[A-Za-z]:\\\\[^\\r\\n*?\"<>|]{1,200}$",
+          "max": 220,
+          "required": true
+        }
+      },
+      "requires": {
+        "pre": [
+          {
+            "kind": "exe_present",
+            "name": "C:\\Users\\13069\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe"
+          }
+        ],
+        "window": ""
+      },
+      "entry_steps": [
+        "open C:\\Users\\13069\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe",
+        "wait 2",
+        "waitfor Visual Studio Code|VS Code"
+      ],
+      "allowed_verbs": [
+        "key",
+        "type",
+        "wait",
+        "waitfor",
+        "focus",
+        "clipboard",
+        "shot",
+        "done"
+      ],
+      "need_see": false,
+      "milestones": [
+        {
+          "id": "m1",
+          "want": "VSCode 窗口在前台",
+          "hint": "标题栏含 Visual Studio Code / VS Code"
+        },
+        {
+          "id": "m2",
+          "want": "打开文件对话框中填入 {path}",
+          "hint": "CTRL+O 调起文件对话框，文件名框输入完整路径；输入后 CTRL+A → CTRL+C 回读与 {path} 比对，不一致重输，再 ENTER；不要点坐标"
+        },
+        {
+          "id": "m3",
+          "want": "编辑器标签页出现该文件",
+          "hint": "标题栏/标签页出现文件名主体；回读标题确认，不许自称成功"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "Visual Studio Code|Code -",
+          "timeout_s": 8
+        },
+        {
+          "kind": "process",
+          "name": "Code.exe",
+          "min": 1
+        }
+      ],
+      "stop_if": [
+        "出现 UAC 提权窗口",
+        "窗口标题含 错误|Error|无响应",
+        "弹出 文件不存在|找不到 一类提示"
+      ],
+      "fallback": {
+        "max_stalls": 2,
+        "on_fail": "escalate_l2",
+        "max_retries": 1
+      },
+      "budget": {
+        "max_steps": 12,
+        "max_seconds": 120,
+        "max_model_calls": 10
+      },
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "requires_uia": false,
+      "source": "本机只读核实 2026-12-19：Code.exe 存在于 C:\\Users\\13069\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe；VSCode 打开文件快捷键 CTRL+O 见 https://code.visualstudio.com/docs/getstarted/keybindings",
+      "version": 1,
+      "tests": {
+        "hit": [
+          "在 VSCode 打开 D:\\tmp\\demo.py",
+          "用 Visual Studio Code 查看 E:\\note.txt"
+        ],
+        "miss": [
+          "打开 VSCode",
+          "用记事本打开 D:\\note.txt"
+        ]
+      }
+    },
+    {
+      "id": "l1.apps.vscode.open_folder",
+      "title": "在 VSCode 打开指定文件夹",
+      "match": {
+        "intent_regex": "^(?:在|用)?\\s*(?:VS\\s?Code|VSCode|Visual Studio Code)\\s*(?:里|中)?\\s*(?:打开|进入)\\s*文件夹\\s*(?P<path>[A-Za-z]:\\\\[^\\r\\n*?\"<>|]+)$",
+        "negatives": [
+          "打开 VSCode",
+          "在 VSCode 打开 D:\\note.txt"
+        ]
+      },
+      "slots": {
+        "path": {
+          "regex": "^[A-Za-z]:\\\\[^\\r\\n*?\"<>|]{1,200}$",
+          "max": 220,
+          "required": true
+        }
+      },
+      "requires": {
+        "pre": [
+          {
+            "kind": "exe_present",
+            "name": "C:\\Users\\13069\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe"
+          }
+        ],
+        "window": ""
+      },
+      "entry_steps": [
+        "open C:\\Users\\13069\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe",
+        "wait 2",
+        "waitfor Visual Studio Code|VS Code"
+      ],
+      "allowed_verbs": [
+        "key",
+        "type",
+        "wait",
+        "waitfor",
+        "focus",
+        "clipboard",
+        "shot",
+        "done"
+      ],
+      "need_see": false,
+      "milestones": [
+        {
+          "id": "m1",
+          "want": "VSCode 窗口在前台",
+          "hint": "标题栏含 Visual Studio Code / VS Code"
+        },
+        {
+          "id": "m2",
+          "want": "打开文件夹对话框中填入 {path}",
+          "hint": "CTRL+K 后再按 CTRL+O 调起打开文件夹对话框，路径框输入完整路径；输入后 CTRL+A → CTRL+C 回读与 {path} 比对，不一致重输，再 ENTER"
+        },
+        {
+          "id": "m3",
+          "want": "资源管理器侧栏出现该文件夹",
+          "hint": "标题栏或侧栏出现文件夹名；回读标题确认"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "Visual Studio Code|Code -",
+          "timeout_s": 8
+        },
+        {
+          "kind": "process",
+          "name": "Code.exe",
+          "min": 1
+        }
+      ],
+      "stop_if": [
+        "出现 UAC 提权窗口",
+        "窗口标题含 错误|Error|无响应",
+        "弹出 文件夹不存在|找不到 一类提示"
+      ],
+      "fallback": {
+        "max_stalls": 2,
+        "on_fail": "escalate_l2",
+        "max_retries": 1
+      },
+      "budget": {
+        "max_steps": 12,
+        "max_seconds": 120,
+        "max_model_calls": 10
+      },
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "requires_uia": false,
+      "source": "本机只读核实 2026-12-19：Code.exe 路径存在；VSCode 打开文件夹快捷键 Ctrl+K Ctrl+O 见 https://code.visualstudio.com/docs/getstarted/keybindings",
+      "version": 1,
+      "tests": {
+        "hit": [
+          "在 VSCode 打开文件夹 D:\\Projects\\demo",
+          "用 VSCode 进入文件夹 E:\\code"
+        ],
+        "miss": [
+          "打开 VSCode",
+          "在 VSCode 打开 D:\\note.txt"
+        ]
+      }
+    },
+    {
+      "id": "l1.apps.sumatra.open_pdf",
+      "title": "用 SumatraPDF 打开指定 PDF",
+      "match": {
+        "intent_regex": "^(?:用|在)?\\s*(?:SumatraPDF|苏门答腊PDF)\\s*(?:里|中)?\\s*(?:打开|查看)\\s*(?P<path>[A-Za-z]:\\\\[^\\r\\n*?\"<>|]+\\.pdf)$",
+        "negatives": [
+          "打开 SumatraPDF",
+          "用浏览器打开 D:\\a.pdf"
+        ]
+      },
+      "slots": {
+        "path": {
+          "regex": "^[A-Za-z]:\\\\[^\\r\\n*?\"<>|]{1,200}\\.pdf$",
+          "max": 220,
+          "required": true
+        }
+      },
+      "requires": {
+        "pre": [
+          {
+            "kind": "exe_present",
+            "name": "C:\\Users\\13069\\AppData\\Local\\SumatraPDF\\SumatraPDF.exe"
+          }
+        ],
+        "window": ""
+      },
+      "entry_steps": [
+        "open C:\\Users\\13069\\AppData\\Local\\SumatraPDF\\SumatraPDF.exe",
+        "wait 2",
+        "waitfor SumatraPDF"
+      ],
+      "allowed_verbs": [
+        "key",
+        "type",
+        "wait",
+        "waitfor",
+        "focus",
+        "clipboard",
+        "shot",
+        "done"
+      ],
+      "need_see": false,
+      "milestones": [
+        {
+          "id": "m1",
+          "want": "SumatraPDF 窗口在前台",
+          "hint": "标题栏含 SumatraPDF"
+        },
+        {
+          "id": "m2",
+          "want": "打开对话框中填入 {path}",
+          "hint": "CTRL+O 调起文件对话框，文件名框输入完整路径；输入后 CTRL+A → CTRL+C 回读与 {path} 比对，不一致重输，再 ENTER"
+        },
+        {
+          "id": "m3",
+          "want": "PDF 页面已载入",
+          "hint": "标题栏出现 PDF 文件名主体；回读标题确认"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "SumatraPDF",
+          "timeout_s": 8
+        },
+        {
+          "kind": "process",
+          "name": "SumatraPDF.exe",
+          "min": 1
+        }
+      ],
+      "stop_if": [
+        "出现 UAC 提权窗口",
+        "窗口标题含 错误|Error|无响应",
+        "弹出 文件不存在|找不到 一类提示"
+      ],
+      "fallback": {
+        "max_stalls": 2,
+        "on_fail": "escalate_l2",
+        "max_retries": 1
+      },
+      "budget": {
+        "max_steps": 12,
+        "max_seconds": 120,
+        "max_model_calls": 10
+      },
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "requires_uia": false,
+      "source": "本机只读核实 2026-12-19：SumatraPDF.exe 存在于 C:\\Users\\13069\\AppData\\Local\\SumatraPDF\\SumatraPDF.exe；打开文件快捷键 CTRL+O 见 https://www.sumatrapdfreader.org/docs/Keyboard-shortcuts",
+      "version": 1,
+      "tests": {
+        "hit": [
+          "用 SumatraPDF 打开 D:\\docs\\a.pdf",
+          "在 SumatraPDF 查看 E:\\book.pdf"
+        ],
+        "miss": [
+          "打开 SumatraPDF",
+          "用浏览器打开 D:\\a.pdf"
+        ]
+      }
+    },
+    {
+      "id": "l1.apps.vlc.open_media",
+      "title": "用 VLC 打开指定媒体文件",
+      "match": {
+        "intent_regex": "^(?:用|在)?\\s*VLC\\s*(?:播放器|媒体播放器)?\\s*(?:里|中)?\\s*(?:打开|播放)\\s*(?P<path>[A-Za-z]:\\\\[^\\r\\n*?\"<>|]+\\.(?:mp4|mkv|avi|mov|webm|mp3|flac|wav))$",
+        "negatives": [
+          "打开 VLC",
+          "用 PotPlayer 播放 D:\\a.mp4"
+        ]
+      },
+      "slots": {
+        "path": {
+          "regex": "^[A-Za-z]:\\\\[^\\r\\n*?\"<>|]{1,200}\\.(?:mp4|mkv|avi|mov|webm|mp3|flac|wav)$",
+          "max": 220,
+          "required": true
+        }
+      },
+      "requires": {
+        "pre": [
+          {
+            "kind": "exe_present",
+            "name": "C:\\Program Files\\VideoLAN\\VLC\\vlc.exe"
+          }
+        ],
+        "window": ""
+      },
+      "entry_steps": [
+        "open C:\\Program Files\\VideoLAN\\VLC\\vlc.exe",
+        "wait 2",
+        "waitfor VLC"
+      ],
+      "allowed_verbs": [
+        "key",
+        "type",
+        "wait",
+        "waitfor",
+        "focus",
+        "clipboard",
+        "shot",
+        "done"
+      ],
+      "need_see": false,
+      "milestones": [
+        {
+          "id": "m1",
+          "want": "VLC 窗口在前台",
+          "hint": "标题栏含 VLC"
+        },
+        {
+          "id": "m2",
+          "want": "打开文件对话框中填入 {path}",
+          "hint": "CTRL+O 调起打开媒体文件对话框，文件名框输入完整路径；输入后 CTRL+A → CTRL+C 回读与 {path} 比对，不一致重输，再 ENTER"
+        },
+        {
+          "id": "m3",
+          "want": "媒体开始载入",
+          "hint": "标题栏出现媒体文件名主体；回读标题确认"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "VLC",
+          "timeout_s": 8
+        },
+        {
+          "kind": "process",
+          "name": "vlc.exe",
+          "min": 1
+        }
+      ],
+      "stop_if": [
+        "出现 UAC 提权窗口",
+        "窗口标题含 错误|Error|无响应",
+        "弹出 文件不存在|无法播放 一类提示"
+      ],
+      "fallback": {
+        "max_stalls": 2,
+        "on_fail": "escalate_l2",
+        "max_retries": 1
+      },
+      "budget": {
+        "max_steps": 12,
+        "max_seconds": 120,
+        "max_model_calls": 10
+      },
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "requires_uia": false,
+      "source": "本机只读核实 2026-12-19：vlc.exe 存在于 C:\\Program Files\\VideoLAN\\VLC\\vlc.exe；VLC 打开文件快捷键 CTRL+O 见 https://videolan.vlc.ru/docs/features/hotkeys",
+      "version": 1,
+      "tests": {
+        "hit": [
+          "用 VLC 打开 D:\\video\\clip.mp4",
+          "在 VLC 播放器播放 E:\\music\\song.mp3"
+        ],
+        "miss": [
+          "打开 VLC",
+          "用 PotPlayer 播放 D:\\a.mp4"
+        ]
+      }
+    },
+    {
+      "id": "l1.apps.potplayer.open_media",
+      "title": "用 PotPlayer 打开指定媒体文件",
+      "match": {
+        "intent_regex": "^(?:用|在)?\\s*PotPlayer\\s*(?:里|中)?\\s*(?:打开|播放)\\s*(?P<path>[A-Za-z]:\\\\[^\\r\\n*?\"<>|]+\\.(?:mp4|mkv|avi|mov|webm|mp3|flac|wav))$",
+        "negatives": [
+          "打开 PotPlayer",
+          "用 VLC 播放 D:\\a.mp3"
+        ]
+      },
+      "slots": {
+        "path": {
+          "regex": "^[A-Za-z]:\\\\[^\\r\\n*?\"<>|]{1,200}\\.(?:mp4|mkv|avi|mov|webm|mp3|flac|wav)$",
+          "max": 220,
+          "required": true
+        }
+      },
+      "requires": {
+        "pre": [
+          {
+            "kind": "exe_present",
+            "name": "C:\\Program Files\\DAUM\\PotPlayer\\PotPlayerMini64.exe"
+          }
+        ],
+        "window": ""
+      },
+      "entry_steps": [
+        "open C:\\Program Files\\DAUM\\PotPlayer\\PotPlayerMini64.exe",
+        "wait 2",
+        "waitfor PotPlayer"
+      ],
+      "allowed_verbs": [
+        "key",
+        "type",
+        "wait",
+        "waitfor",
+        "focus",
+        "clipboard",
+        "shot",
+        "done"
+      ],
+      "need_see": false,
+      "milestones": [
+        {
+          "id": "m1",
+          "want": "PotPlayer 窗口在前台",
+          "hint": "标题栏含 PotPlayer"
+        },
+        {
+          "id": "m2",
+          "want": "打开文件对话框中填入 {path}",
+          "hint": "CTRL+O 调起打开文件对话框，文件名框输入完整路径再 ENTER"
+        },
+        {
+          "id": "m3",
+          "want": "媒体开始载入",
+          "hint": "标题栏出现媒体文件名主体；回读标题确认"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "PotPlayer",
+          "timeout_s": 8
+        },
+        {
+          "kind": "process",
+          "name": "PotPlayerMini64.exe",
+          "min": 1
+        }
+      ],
+      "stop_if": [
+        "出现 UAC 提权窗口",
+        "窗口标题含 错误|Error|无响应",
+        "弹出 文件不存在|无法播放 一类提示"
+      ],
+      "fallback": {
+        "max_stalls": 2,
+        "on_fail": "escalate_l2",
+        "max_retries": 1
+      },
+      "budget": {
+        "max_steps": 12,
+        "max_seconds": 120,
+        "max_model_calls": 10
+      },
+      "risk": "low",
+      "priority": 60,
+      "enabled": true,
+      "requires_uia": false,
+      "source": "本机只读核实 2026-12-19：PotPlayerMini64.exe 存在于 C:\\Program Files\\DAUM\\PotPlayer\\PotPlayerMini64.exe；打开文件快捷键 CTRL+O 见 https://potplayer.daum.net/help/shortcuts.html",
+      "version": 1,
+      "tests": {
+        "hit": [
+          "用 PotPlayer 打开 D:\\video\\clip.mkv",
+          "在 PotPlayer 播放 E:\\a.mp4"
+        ],
+        "miss": [
+          "打开 PotPlayer",
+          "用 VLC 播放 D:\\a.mp3"
+        ]
+      }
+    },
+    {
+      "id": "l1.apps.weixin.search_contact",
+      "title": "在微信里搜索指定联系人（待 UIA 桥恢复）",
+      "match": {
+        "intent_regex": "^(?:在)?\\s*微信\\s*(?:里|中)?\\s*(?:搜一下|搜索|查找)(?:联系人|好友|人)?\\s*(?P<name>[^\\s]{1,20})$",
+        "negatives": [
+          "打开微信",
+          "给张三发消息"
+        ]
+      },
+      "slots": {
+        "name": {
+          "regex": "^[^\\s]{1,20}$",
+          "max": 20,
+          "required": true
+        }
+      },
+      "requires": {
+        "pre": [
+          {
+            "kind": "exe_present",
+            "name": "C:\\Program Files\\Tencent\\Weixin\\Weixin.exe"
+          }
+        ],
+        "window": ""
+      },
+      "entry_steps": [
+        "open C:\\Program Files\\Tencent\\Weixin\\Weixin.exe",
+        "wait 2",
+        "waitfor 微信|WeChat"
+      ],
+      "allowed_verbs": [
+        "key",
+        "type",
+        "wait",
+        "waitfor",
+        "focus",
+        "clipboard",
+        "shot",
+        "done",
+        "clickref",
+        "actref"
+      ],
+      "need_see": true,
+      "milestones": [
+        {
+          "id": "m1",
+          "want": "微信主窗口在前台",
+          "hint": "标题栏含 微信"
+        },
+        {
+          "id": "m2",
+          "want": "搜索框被聚焦并输入 {name}",
+          "hint": "通过 UIA 引用号点搜索框（clickref），type 输入联系人名；输入后 CTRL+A → CTRL+C 回读比对；禁止坐标点击"
+        },
+        {
+          "id": "m3",
+          "want": "结果列表首项可回读",
+          "hint": "回读 UIA 列表项名称与 {name} 比对；只搜索，不发起聊天、不发消息"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "微信|WeChat",
+          "timeout_s": 8
+        },
+        {
+          "kind": "process",
+          "name": "Weixin.exe",
+          "min": 1
+        }
+      ],
+      "stop_if": [
+        "出现 UAC 提权窗口",
+        "窗口标题含 错误|Error|无响应",
+        "弹出登录二维码或登录窗口"
+      ],
+      "fallback": {
+        "max_stalls": 2,
+        "on_fail": "escalate_l2",
+        "max_retries": 1
+      },
+      "budget": {
+        "max_steps": 14,
+        "max_seconds": 150,
+        "max_model_calls": 12
+      },
+      "risk": "medium",
+      "priority": 55,
+      "enabled": false,
+      "requires_uia": true,
+      "source": "本机只读核实 2026-12-19：Weixin.exe 存在于 C:\\Program Files\\Tencent\\Weixin\\Weixin.exe；搜索面板控件路径待 UIA 桥（tools/aiuia）恢复后真机实测，当前无桥故 enabled=false；离线复核 2026-12-22：微信未启动；搜索框与结果列表控件路径未真机实测，待启动微信主窗口后 UIA 树回读定位。",
+      "version": 1,
+      "tests": {
+        "hit": [
+          "在微信里搜一下联系人 张三",
+          "微信搜索 李四"
+        ],
+        "miss": [
+          "打开微信",
+          "给张三发消息"
+        ]
+      },
+      "verified_by": "uia",
+      "verified_at": "2026-12-22",
+      "verification": "offline_tree_read",
+      "verdict": "blocked",
+      "review_gap": "微信未启动；搜索框与结果列表控件路径未真机实测，待启动微信主窗口后 UIA 树回读定位。"
+    },
+    {
+      "id": "l1.apps.qq.search_contact",
+      "title": "在 QQ 里搜索指定联系人（待 UIA 桥恢复）",
+      "match": {
+        "intent_regex": "^(?:在)?\\s*QQ\\s*(?:里|中)?\\s*(?:搜一下|搜索|查找)(?:联系人|好友|人)?\\s*(?P<name>[^\\s]{1,20})$",
+        "negatives": [
+          "打开 QQ",
+          "给王五发消息"
+        ]
+      },
+      "slots": {
+        "name": {
+          "regex": "^[^\\s]{1,20}$",
+          "max": 20,
+          "required": true
+        }
+      },
+      "requires": {
+        "pre": [
+          {
+            "kind": "exe_present",
+            "name": "C:\\Program Files\\Tencent\\QQNT\\QQ.exe"
+          }
+        ],
+        "window": ""
+      },
+      "entry_steps": [
+        "open C:\\Program Files\\Tencent\\QQNT\\QQ.exe",
+        "wait 2",
+        "waitfor QQ"
+      ],
+      "allowed_verbs": [
+        "key",
+        "type",
+        "wait",
+        "waitfor",
+        "focus",
+        "clipboard",
+        "shot",
+        "done",
+        "clickref",
+        "actref"
+      ],
+      "need_see": true,
+      "milestones": [
+        {
+          "id": "m1",
+          "want": "QQ 主窗口在前台",
+          "hint": "标题栏含 QQ"
+        },
+        {
+          "id": "m2",
+          "want": "搜索框被聚焦并输入 {name}",
+          "hint": "通过 UIA 引用号点搜索框（clickref），type 输入联系人名；输入后 CTRL+A → CTRL+C 回读比对；禁止坐标点击"
+        },
+        {
+          "id": "m3",
+          "want": "结果列表首项可回读",
+          "hint": "回读 UIA 列表项名称与 {name} 比对；只搜索，不发起聊天、不发消息"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "QQ",
+          "timeout_s": 8
+        },
+        {
+          "kind": "process",
+          "name": "QQ.exe",
+          "min": 1
+        }
+      ],
+      "stop_if": [
+        "出现 UAC 提权窗口",
+        "窗口标题含 错误|Error|无响应",
+        "弹出登录窗口或扫码窗口"
+      ],
+      "fallback": {
+        "max_stalls": 2,
+        "on_fail": "escalate_l2",
+        "max_retries": 1
+      },
+      "budget": {
+        "max_steps": 14,
+        "max_seconds": 150,
+        "max_model_calls": 12
+      },
+      "risk": "medium",
+      "priority": 55,
+      "enabled": false,
+      "requires_uia": true,
+      "source": "本机只读核实 2026-12-19：QQ.exe 存在于 C:\\Program Files\\Tencent\\QQNT\\QQ.exe；搜索面板控件路径待 UIA 桥（tools/aiuia）恢复后真机实测，当前无桥故 enabled=false；离线复核 2026-12-22：QQ 在托盘隐藏，主窗口/搜索面板树不可达；控件路径未实测，待调出 QQ 主窗口后 UIA 树回读。",
+      "version": 1,
+      "tests": {
+        "hit": [
+          "在 QQ 里搜一下联系人 王五",
+          "QQ 搜索 赵六"
+        ],
+        "miss": [
+          "打开 QQ",
+          "给王五发消息"
+        ]
+      },
+      "verified_by": "uia",
+      "verified_at": "2026-12-22",
+      "verification": "offline_tree_read",
+      "verdict": "blocked",
+      "review_gap": "QQ 在托盘隐藏，主窗口/搜索面板树不可达；控件路径未实测，待调出 QQ 主窗口后 UIA 树回读。"
+    }
+  ]
+}

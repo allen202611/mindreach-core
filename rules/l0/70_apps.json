@@ -1,0 +1,546 @@
+{
+  "schema": 1,
+  "kb_version": "0.11.0",
+  "updated_at": "2026-12-19",
+  "entries": [
+    {
+      "id": "apps.vscode.launch",
+      "title": "启动 Visual Studio Code",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|启动|运行)\\s*(?:Visual Studio Code|VS Code|VSCode)$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [
+        {
+          "kind": "exe_present",
+          "name": "C:\\Users\\13069\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe"
+        }
+      ],
+      "steps": [
+        "open C:\\Users\\13069\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe",
+        "wait 3"
+      ],
+      "checks": [
+        {
+          "kind": "process",
+          "name": "Code.exe",
+          "min": 1
+        }
+      ],
+      "conclusion": "已启动 Visual Studio Code",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "本机只读核实 2026-12-19：开始菜单快捷方式目标指向 C:\\Users\\13069\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe，文件存在",
+      "tags": [
+        "app:thirdparty",
+        "kind:launch"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开 VS Code",
+          "启动 Visual Studio Code"
+        ],
+        "miss": [
+          "打开记事本",
+          "打开资源管理器"
+        ]
+      }
+    },
+    {
+      "id": "apps.cherrystudio.launch",
+      "title": "启动 Cherry Studio",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|启动|运行)\\s*Cherry Studio$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [
+        {
+          "kind": "exe_present",
+          "name": "C:\\Program Files\\Cherry Studio\\Cherry Studio.exe"
+        }
+      ],
+      "steps": [
+        "open C:\\Program Files\\Cherry Studio\\Cherry Studio.exe",
+        "wait 3"
+      ],
+      "checks": [
+        {
+          "kind": "process",
+          "name": "Cherry Studio.exe",
+          "min": 1
+        }
+      ],
+      "conclusion": "已启动 Cherry Studio",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "本机只读核实 2026-12-19：实际安装在 C:\\Program Files\\Cherry Studio\\Cherry Studio.exe（0.12.0 由旧记录的用户目录路径校正，旧路径 Test-Path=False）",
+      "tags": [
+        "app:thirdparty",
+        "kind:launch"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开 Cherry Studio",
+          "启动 Cherry Studio"
+        ],
+        "miss": [
+          "打开浏览器",
+          "打开微信"
+        ]
+      }
+    },
+    {
+      "id": "apps.sevenzip.launch",
+      "title": "启动 7-Zip 文件管理器",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|启动|运行)\\s*7[- ]?Zip\\s*(?:文件管理器)?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [
+        {
+          "kind": "exe_present",
+          "name": "C:\\Program Files\\7-Zip\\7zFM.exe"
+        }
+      ],
+      "steps": [
+        "open C:\\Program Files\\7-Zip\\7zFM.exe",
+        "wait 3"
+      ],
+      "checks": [
+        {
+          "kind": "process",
+          "name": "7zFM.exe",
+          "min": 1
+        }
+      ],
+      "conclusion": "已启动 7-Zip 文件管理器",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "本机只读核实 2026-12-19：开始菜单快捷方式目标指向 C:\\Program Files\\7-Zip\\7zFM.exe，文件存在",
+      "tags": [
+        "app:thirdparty",
+        "kind:launch"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开 7-Zip",
+          "启动 7-Zip 文件管理器"
+        ],
+        "miss": [
+          "解压当前压缩包",
+          "打开资源管理器"
+        ]
+      }
+    },
+    {
+      "id": "apps.vlc.launch",
+      "title": "启动 VLC 媒体播放器",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|启动|运行)\\s*VLC\\s*(?:播放器|媒体播放器)?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [
+        {
+          "kind": "exe_present",
+          "name": "C:\\Program Files\\VideoLAN\\VLC\\vlc.exe"
+        }
+      ],
+      "steps": [
+        "open C:\\Program Files\\VideoLAN\\VLC\\vlc.exe",
+        "wait 3"
+      ],
+      "checks": [
+        {
+          "kind": "process",
+          "name": "vlc.exe",
+          "min": 1
+        }
+      ],
+      "conclusion": "已启动 VLC 媒体播放器",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "本机只读核实 2026-12-19：开始菜单快捷方式目标指向 C:\\Program Files\\VideoLAN\\VLC\\vlc.exe，文件存在",
+      "tags": [
+        "app:thirdparty",
+        "kind:launch"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开 VLC",
+          "启动 VLC 播放器"
+        ],
+        "miss": [
+          "播放当前视频文件",
+          "打开 PotPlayer"
+        ]
+      }
+    },
+    {
+      "id": "apps.potplayer.launch",
+      "title": "启动 PotPlayer",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|启动|运行)\\s*PotPlayer$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [
+        {
+          "kind": "exe_present",
+          "name": "C:\\Program Files\\DAUM\\PotPlayer\\PotPlayerMini64.exe"
+        }
+      ],
+      "steps": [
+        "open C:\\Program Files\\DAUM\\PotPlayer\\PotPlayerMini64.exe",
+        "wait 3"
+      ],
+      "checks": [
+        {
+          "kind": "process",
+          "name": "PotPlayerMini64.exe",
+          "min": 1
+        }
+      ],
+      "conclusion": "已启动 PotPlayer",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "本机只读核实 2026-12-19：开始菜单快捷方式目标指向 C:\\Program Files\\DAUM\\PotPlayer\\PotPlayerMini64.exe，文件存在",
+      "tags": [
+        "app:thirdparty",
+        "kind:launch"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开 PotPlayer",
+          "启动 PotPlayer"
+        ],
+        "miss": [
+          "播放这集视频",
+          "打开 VLC"
+        ]
+      }
+    },
+    {
+      "id": "apps.crystaldiskinfo.launch",
+      "title": "启动 CrystalDiskInfo",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|启动|运行)\\s*CrystalDiskInfo$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [
+        {
+          "kind": "exe_present",
+          "name": "C:\\Program Files\\CrystalDiskInfo\\DiskInfo64.exe"
+        }
+      ],
+      "steps": [
+        "open C:\\Program Files\\CrystalDiskInfo\\DiskInfo64.exe",
+        "wait 3"
+      ],
+      "checks": [
+        {
+          "kind": "process",
+          "name": "DiskInfo64.exe",
+          "min": 1
+        }
+      ],
+      "conclusion": "已启动 CrystalDiskInfo",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "本机只读核实 2026-12-19：开始菜单快捷方式目标指向 C:\\Program Files\\CrystalDiskInfo\\DiskInfo64.exe，文件存在",
+      "tags": [
+        "app:thirdparty",
+        "kind:launch"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开 CrystalDiskInfo",
+          "启动 CrystalDiskInfo"
+        ],
+        "miss": [
+          "查看磁盘健康状况并报告",
+          "打开设备管理器"
+        ]
+      }
+    },
+    {
+      "id": "apps.qq.launch",
+      "title": "启动 QQ",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|启动|运行)\\s*QQ$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [
+        {
+          "kind": "exe_present",
+          "name": "C:\\Program Files\\Tencent\\QQNT\\QQ.exe"
+        }
+      ],
+      "steps": [
+        "open C:\\Program Files\\Tencent\\QQNT\\QQ.exe",
+        "wait 3"
+      ],
+      "checks": [
+        {
+          "kind": "process",
+          "name": "QQ.exe",
+          "min": 1
+        }
+      ],
+      "conclusion": "已启动 QQ",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "本机只读核实 2026-12-19：开始菜单快捷方式目标指向 C:\\Program Files\\Tencent\\QQNT\\QQ.exe，文件存在",
+      "tags": [
+        "app:thirdparty",
+        "kind:launch"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开 QQ",
+          "启动 QQ"
+        ],
+        "miss": [
+          "给好友发消息",
+          "打开微信"
+        ]
+      }
+    },
+    {
+      "id": "apps.doubao.launch",
+      "title": "启动豆包",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|启动|运行)\\s*豆包$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [
+        {
+          "kind": "exe_present",
+          "name": "C:\\Users\\13069\\AppData\\Local\\Doubao\\Application\\Doubao.exe"
+        }
+      ],
+      "steps": [
+        "open C:\\Users\\13069\\AppData\\Local\\Doubao\\Application\\Doubao.exe",
+        "wait 3"
+      ],
+      "checks": [
+        {
+          "kind": "process",
+          "name": "Doubao.exe",
+          "min": 1
+        }
+      ],
+      "conclusion": "已启动豆包",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "本机只读核实 2026-12-19：开始菜单快捷方式目标指向 C:\\Users\\13069\\AppData\\Local\\Doubao\\Application\\Doubao.exe，文件存在",
+      "tags": [
+        "app:thirdparty",
+        "kind:launch"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开豆包",
+          "启动豆包"
+        ],
+        "miss": [
+          "打开浏览器",
+          "打开微信"
+        ]
+      }
+    },
+    {
+      "id": "apps.weixin.launch",
+      "title": "启动微信",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|启动|运行)\\s*微信$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [
+        {
+          "kind": "exe_present",
+          "name": "C:\\Program Files\\Tencent\\Weixin\\Weixin.exe"
+        }
+      ],
+      "steps": [
+        "open C:\\Program Files\\Tencent\\Weixin\\Weixin.exe",
+        "wait 3"
+      ],
+      "checks": [
+        {
+          "kind": "process",
+          "name": "Weixin.exe",
+          "min": 1
+        }
+      ],
+      "conclusion": "已启动微信",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "本机只读核实 2026-12-19：开始菜单快捷方式目标指向 C:\\Program Files\\Tencent\\Weixin\\Weixin.exe，文件存在",
+      "tags": [
+        "app:thirdparty",
+        "kind:launch"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开微信",
+          "启动微信"
+        ],
+        "miss": [
+          "给好友发消息",
+          "打开 QQ"
+        ]
+      }
+    },
+    {
+      "id": "apps.douyin.launch",
+      "title": "启动抖音",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|启动|运行)\\s*抖音$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [
+        {
+          "kind": "exe_present",
+          "name": "C:\\Program Files (x86)\\ByteDance\\douyin\\douyin.exe"
+        }
+      ],
+      "steps": [
+        "open C:\\Program Files (x86)\\ByteDance\\douyin\\douyin.exe",
+        "wait 3"
+      ],
+      "checks": [
+        {
+          "kind": "process",
+          "name": "douyin.exe",
+          "min": 1
+        }
+      ],
+      "conclusion": "已启动抖音",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "本机只读核实 2026-12-19：开始菜单快捷方式目标指向 C:\\Program Files (x86)\\ByteDance\\douyin\\douyin.exe，文件存在",
+      "tags": [
+        "app:thirdparty",
+        "kind:launch"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开抖音",
+          "启动抖音"
+        ],
+        "miss": [
+          "上传一个视频",
+          "打开 PotPlayer"
+        ]
+      }
+    },
+    {
+      "id": "apps.huorong.launch",
+      "title": "启动火绒安全软件",
+      "match": {
+        "goal_regex": "^(?:请|帮我)?(?:打开|启动|运行)\\s*火绒(?:安全软件)?$",
+        "title_regex": "",
+        "exe_regex": "",
+        "not_title_regex": ""
+      },
+      "slots": {},
+      "preconditions": [
+        {
+          "kind": "exe_present",
+          "name": "C:\\Program Files\\Huorong\\Sysdiag\\bin\\HipsMain.exe"
+        }
+      ],
+      "steps": [
+        "open C:\\Program Files\\Huorong\\Sysdiag\\bin\\HipsMain.exe",
+        "wait 3"
+      ],
+      "checks": [
+        {
+          "kind": "process",
+          "name": "HipsMain.exe",
+          "min": 1
+        }
+      ],
+      "conclusion": "已启动火绒安全软件",
+      "risk": "low",
+      "priority": 50,
+      "enabled": true,
+      "max_seconds": 30,
+      "source": "本机只读核实 2026-12-19：开始菜单快捷方式目标指向 C:\\Program Files\\Huorong\\Sysdiag\\bin\\HipsMain.exe，文件存在",
+      "tags": [
+        "app:thirdparty",
+        "kind:launch"
+      ],
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开火绒安全软件",
+          "启动火绒"
+        ],
+        "miss": [
+          "查杀病毒并报告结果",
+          "打开设备管理器"
+        ]
+      }
+    }
+  ]
+}

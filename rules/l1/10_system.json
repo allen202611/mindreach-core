@@ -1,0 +1,499 @@
+{
+  "schema": "l1",
+  "kb_version": "0.12.0",
+  "updated_at": "2026-12-19",
+  "entries": [
+    {
+      "id": "l1.settings.scale.set",
+      "title": "把显示缩放改成指定比例",
+      "match": {
+        "intent_regex": "^(?:把|将)?(?:显示|屏幕|桌面)?缩放(?:改成|改为|设为|调整为|切换为)\\s*(?P<scale>100%|125%|150%|175%)$",
+        "negatives": [
+          "把显示亮度调高",
+          "打开显示设置"
+        ]
+      },
+      "slots": {
+        "scale": {
+          "regex": "^(?:100%|125%|150%|175%)$",
+          "enum": [
+            "100%",
+            "125%",
+            "150%",
+            "175%"
+          ],
+          "max": 8,
+          "required": true
+        }
+      },
+      "requires": {
+        "pre": [],
+        "window": ""
+      },
+      "entry_steps": [
+        "key WIN+I",
+        "waitfor 设置|Settings 6"
+      ],
+      "allowed_verbs": [
+        "key",
+        "type",
+        "wait",
+        "waitfor",
+        "focus",
+        "clipboard",
+        "shot",
+        "clickref",
+        "actref",
+        "done"
+      ],
+      "need_see": false,
+      "milestones": [
+        {
+          "id": "m1",
+          "want": "设置已打开并进入 系统→显示 页",
+          "hint": "左侧导航停在 系统，右侧出现 缩放 下拉"
+        },
+        {
+          "id": "m2",
+          "want": "缩放下拉已选 {scale}",
+          "hint": "用 actref 选中 {scale}；下拉里没有该比例就如实报告"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "设置|Settings",
+          "timeout_s": 8
+        }
+      ],
+      "stop_if": [
+        "出现 UAC 提权窗口",
+        "窗口标题含 错误|Error|无响应"
+      ],
+      "fallback": {
+        "max_stalls": 2,
+        "on_fail": "escalate_l2",
+        "max_retries": 1
+      },
+      "budget": {
+        "max_steps": 14,
+        "max_seconds": 150,
+        "max_model_calls": 12
+      },
+      "risk": "medium",
+      "priority": 58,
+      "enabled": false,
+      "requires_uia": true,
+      "source": "显示缩放位于 设置→系统→显示，见 https://support.microsoft.com/zh-cn/windows/change-your-display-resolution-in-windows ；当前本机无 UIA 桥，先入库禁用，桥恢复后启用；离线复核 2026-12-22：设置→系统→显示 面板 UIA 树本会话不可达（XAML 延迟树仅 2 节点）；缩放下拉控件名与选项未在树内证实，待真机导航到显示页后树回读实测。",
+      "version": 1,
+      "tests": {
+        "hit": [
+          "把显示缩放改成 125%",
+          "将屏幕缩放设为 150%"
+        ],
+        "miss": [
+          "把显示亮度调高",
+          "打开显示设置"
+        ]
+      },
+      "verified_by": "uia",
+      "verified_at": "2026-12-22",
+      "verification": "offline_tree_read",
+      "verdict": "blocked",
+      "review_gap": "设置→系统→显示 面板 UIA 树本会话不可达（XAML 延迟树仅 2 节点）；缩放下拉控件名与选项未在树内证实，待真机导航到显示页后树回读实测。"
+    },
+    {
+      "id": "l1.settings.notifications.banner",
+      "title": "打开或关闭通知横幅",
+      "match": {
+        "intent_regex": "^(?:把|将)?\\s*(?:通知横幅)?(?P<state>关掉|关闭|打开|开启)(?:通知横幅)?$",
+        "negatives": [
+          "打开通知设置",
+          "关掉麦克风权限"
+        ]
+      },
+      "slots": {
+        "state": {
+          "regex": "^(?:关掉|关闭|打开|开启)$",
+          "enum": [
+            "关掉",
+            "关闭",
+            "打开",
+            "开启"
+          ],
+          "max": 4,
+          "required": true
+        }
+      },
+      "requires": {
+        "pre": [],
+        "window": ""
+      },
+      "entry_steps": [
+        "key WIN+I",
+        "waitfor 设置|Settings 6"
+      ],
+      "allowed_verbs": [
+        "key",
+        "type",
+        "wait",
+        "waitfor",
+        "focus",
+        "clipboard",
+        "shot",
+        "clickref",
+        "actref",
+        "done"
+      ],
+      "need_see": false,
+      "milestones": [
+        {
+          "id": "m1",
+          "want": "设置→系统→通知 页在前台",
+          "hint": "右侧出现 通知 横幅开关项"
+        },
+        {
+          "id": "m2",
+          "want": "通知横幅开关已按 {state} 切换",
+          "hint": "{state} 为关掉/关闭时切到关，打开/开启时切到开；状态读不出来就如实报告"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "设置|Settings",
+          "timeout_s": 8
+        }
+      ],
+      "stop_if": [
+        "出现 UAC 提权窗口",
+        "窗口标题含 错误|Error|无响应"
+      ],
+      "fallback": {
+        "max_stalls": 2,
+        "on_fail": "escalate_l2",
+        "max_retries": 1
+      },
+      "budget": {
+        "max_steps": 12,
+        "max_seconds": 120,
+        "max_model_calls": 10
+      },
+      "risk": "low",
+      "priority": 58,
+      "enabled": false,
+      "requires_uia": true,
+      "source": "通知横幅开关位于 设置→系统→通知，见 https://support.microsoft.com/zh-cn/windows/change-notification-settings-in-windows ；当前本机无 UIA 桥，先入库禁用；离线复核 2026-12-22：通知横幅开关面板树不可达；ToggleState 回读未实测，待真机进入 设置→系统→通知 后回读开关态。",
+      "version": 1,
+      "tests": {
+        "hit": [
+          "关掉通知横幅",
+          "把通知横幅打开"
+        ],
+        "miss": [
+          "打开通知设置",
+          "关掉麦克风权限"
+        ]
+      },
+      "verified_by": "uia",
+      "verified_at": "2026-12-22",
+      "verification": "offline_tree_read",
+      "verdict": "blocked",
+      "review_gap": "通知横幅开关面板树不可达；ToggleState 回读未实测，待真机进入 设置→系统→通知 后回读开关态。"
+    },
+    {
+      "id": "l1.settings.power.plan.set",
+      "title": "把电源计划切换到指定方案",
+      "match": {
+        "intent_regex": "^(?:把|将)?电源计划(?:改成|改为|设为|切换为|调整为)\\s*(?P<plan>高性能|平衡|节能)$",
+        "negatives": [
+          "打开电源和睡眠设置",
+          "把电脑调成静音"
+        ]
+      },
+      "slots": {
+        "plan": {
+          "regex": "^(?:高性能|平衡|节能)$",
+          "enum": [
+            "高性能",
+            "平衡",
+            "节能"
+          ],
+          "max": 4,
+          "required": true
+        }
+      },
+      "requires": {
+        "pre": [],
+        "window": ""
+      },
+      "entry_steps": [
+        "key WIN+I",
+        "waitfor 设置|Settings 6"
+      ],
+      "allowed_verbs": [
+        "key",
+        "type",
+        "wait",
+        "waitfor",
+        "focus",
+        "clipboard",
+        "shot",
+        "clickref",
+        "actref",
+        "done"
+      ],
+      "need_see": false,
+      "milestones": [
+        {
+          "id": "m1",
+          "want": "电源相关设置页在前台",
+          "hint": "进入 设置→系统→电源 和电池（或控制面板电源选项）"
+        },
+        {
+          "id": "m2",
+          "want": "当前电源方案已为 {plan}",
+          "hint": "用 actref 选中 {plan}；该方案在本机不可选就如实报告"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "电源|Power|设置|Settings",
+          "timeout_s": 8
+        }
+      ],
+      "stop_if": [
+        "出现 UAC 提权窗口",
+        "窗口标题含 错误|Error|无响应"
+      ],
+      "fallback": {
+        "max_stalls": 2,
+        "on_fail": "escalate_l2",
+        "max_retries": 1
+      },
+      "budget": {
+        "max_steps": 14,
+        "max_seconds": 150,
+        "max_model_calls": 12
+      },
+      "risk": "medium",
+      "priority": 58,
+      "enabled": false,
+      "requires_uia": true,
+      "source": "电源计划位于 设置→系统→电源 和电池，见 https://support.microsoft.com/zh-cn/windows/power-plans-in-windows ；当前本机无 UIA 桥，先入库禁用；离线复核 2026-12-22：电源方案列表控件树不可达；方案名（高性能/平衡/节能）未在树内证实，待真机进入 设置→系统→电源 和电池 后回读。",
+      "version": 1,
+      "tests": {
+        "hit": [
+          "把电源计划改成 高性能",
+          "将电源计划切换为 平衡"
+        ],
+        "miss": [
+          "打开电源和睡眠设置",
+          "把电脑调成静音"
+        ]
+      },
+      "verified_by": "uia",
+      "verified_at": "2026-12-22",
+      "verification": "offline_tree_read",
+      "verdict": "blocked",
+      "review_gap": "电源方案列表控件树不可达；方案名（高性能/平衡/节能）未在树内证实，待真机进入 设置→系统→电源 和电池 后回读。"
+    },
+    {
+      "id": "l1.settings.devmgr.find_node",
+      "title": "在设备管理器中定位指定设备节点",
+      "match": {
+        "intent_regex": "^(?:打开|调出)?设备管理器(?:并|然后|里)?(?:找到|展开|定位到|点开)\\s*(?P<node>网络适配器|显示适配器|声音、视频和游戏控制器|磁盘驱动器|键盘|鼠标和其他指针设备|监视器|通用串行总线控制器)$",
+        "negatives": [
+          "打开设备管理器",
+          "更新显卡驱动"
+        ]
+      },
+      "slots": {
+        "node": {
+          "regex": "^(?:网络适配器|显示适配器|声音、视频和游戏控制器|磁盘驱动器|键盘|鼠标和其他指针设备|监视器|通用串行总线控制器)$",
+          "enum": [
+            "网络适配器",
+            "显示适配器",
+            "声音、视频和游戏控制器",
+            "磁盘驱动器",
+            "键盘",
+            "鼠标和其他指针设备",
+            "监视器",
+            "通用串行总线控制器"
+          ],
+          "max": 30,
+          "required": true
+        }
+      },
+      "requires": {
+        "pre": [],
+        "window": ""
+      },
+      "entry_steps": [
+        "open devmgmt.msc",
+        "waitfor 设备管理器|Device Manager 8"
+      ],
+      "allowed_verbs": [
+        "key",
+        "type",
+        "wait",
+        "waitfor",
+        "focus",
+        "clipboard",
+        "shot",
+        "clickref",
+        "actref",
+        "done"
+      ],
+      "need_see": false,
+      "milestones": [
+        {
+          "id": "m1",
+          "want": "设备管理器在前台",
+          "hint": "标题含 设备管理器/Device Manager"
+        },
+        {
+          "id": "m2",
+          "want": "{node} 节点已展开或定位，其下设备可见",
+          "hint": "用 clickref 展开节点；节点不存在或已隐藏就如实报告"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "设备管理器|Device Manager",
+          "timeout_s": 8
+        }
+      ],
+      "stop_if": [
+        "出现 UAC 提权窗口",
+        "窗口标题含 错误|Error|无响应"
+      ],
+      "fallback": {
+        "max_stalls": 2,
+        "on_fail": "escalate_l2",
+        "max_retries": 1
+      },
+      "budget": {
+        "max_steps": 12,
+        "max_seconds": 120,
+        "max_model_calls": 10
+      },
+      "risk": "low",
+      "priority": 58,
+      "enabled": false,
+      "requires_uia": true,
+      "source": "设备管理器节点树为 UIA 树视图，本机 L0 已有 system.devmgmt.open 负责打开；当前无 UIA 桥，定位动作先入库禁用；离线复核 2026-12-22：设备管理器未启动；树节点名称未枚举，且启动 devmgmt.msc 可能触发 UAC；待真机打开后遍历树视图定位节点。",
+      "version": 1,
+      "tests": {
+        "hit": [
+          "打开设备管理器并找到 网络适配器",
+          "设备管理器里展开 磁盘驱动器"
+        ],
+        "miss": [
+          "打开设备管理器",
+          "更新显卡驱动"
+        ]
+      },
+      "verified_by": "uia",
+      "verified_at": "2026-12-22",
+      "verification": "offline_tree_read",
+      "verdict": "blocked",
+      "review_gap": "设备管理器未启动；树节点名称未枚举，且启动 devmgmt.msc 可能触发 UAC；待真机打开后遍历树视图定位节点。"
+    },
+    {
+      "id": "l1.settings.sound.output.set",
+      "title": "把声音输出切换到指定设备",
+      "match": {
+        "intent_regex": "^(?:把|将)?\\s*声音输出(?:切换|切)到\\s*(?P<device>[^\\s*?\"<>|，。、]{1,60})$",
+        "negatives": [
+          "打开声音设置",
+          "把音量调到最大"
+        ]
+      },
+      "slots": {
+        "device": {
+          "regex": "^[^\\s*?\"<>|，。、]{1,60}$",
+          "max": 60,
+          "required": true
+        }
+      },
+      "requires": {
+        "pre": [],
+        "window": ""
+      },
+      "entry_steps": [
+        "key WIN+I",
+        "waitfor 设置|Settings 6"
+      ],
+      "allowed_verbs": [
+        "key",
+        "type",
+        "wait",
+        "waitfor",
+        "focus",
+        "clipboard",
+        "shot",
+        "clickref",
+        "actref",
+        "done"
+      ],
+      "need_see": false,
+      "milestones": [
+        {
+          "id": "m1",
+          "want": "设置→系统→声音 页在前台",
+          "hint": "右侧出现 输出设备 列表"
+        },
+        {
+          "id": "m2",
+          "want": "输出设备已选为 {device}",
+          "hint": "用 actref 选中 {device}；列表里没有该设备就如实报告"
+        }
+      ],
+      "checks": [
+        {
+          "kind": "window",
+          "regex": "声音|Sound|设置|Settings",
+          "timeout_s": 8
+        }
+      ],
+      "stop_if": [
+        "出现 UAC 提权窗口",
+        "窗口标题含 错误|Error|无响应"
+      ],
+      "fallback": {
+        "max_stalls": 2,
+        "on_fail": "escalate_l2",
+        "max_retries": 1
+      },
+      "budget": {
+        "max_steps": 14,
+        "max_seconds": 150,
+        "max_model_calls": 12
+      },
+      "risk": "medium",
+      "priority": 58,
+      "enabled": false,
+      "requires_uia": true,
+      "source": "输出设备选择位于 设置→系统→声音，见 https://support.microsoft.com/zh-cn/windows/change-your-default-audio-device-in-windows ；当前本机无 UIA 桥，先入库禁用；离线复核 2026-12-22：声音输出列表控件树不可达；输出设备名未在树内证实，待真机进入 设置→系统→声音 后回读列表。",
+      "version": 1,
+      "tests": {
+        "hit": [
+          "把声音输出切换到 扬声器",
+          "将声音输出切到 耳机"
+        ],
+        "miss": [
+          "打开声音设置",
+          "把音量调到最大"
+        ]
+      },
+      "verified_by": "uia",
+      "verified_at": "2026-12-22",
+      "verification": "offline_tree_read",
+      "verdict": "blocked",
+      "review_gap": "声音输出列表控件树不可达；输出设备名未在树内证实，待真机进入 设置→系统→声音 后回读列表。"
+    }
+  ]
+}
