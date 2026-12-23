@@ -1,0 +1,34 @@
+name: Feature request / 想要的能力
+description: 想要巧手多做什么、少做什么。先说场景，再说能力。
+title: "[feat] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: scene
+    attributes:
+      label: 场景
+      description: 什么人在什么情况下要做这件事。例如「单手用户要在钉钉里把一段话发出去」。
+    validations:
+      required: true
+
+  - type: textarea
+    id: want
+    attributes:
+      label: 你希望它怎么做
+      description: 给 Agent 用（MCP/CLI），还是给人用（成品界面）？动作粒度多细？
+    validations:
+      required: true
+
+  - type: textarea
+    id: why-not-now
+    attributes:
+      label: 现在的做法差在哪
+      description: 你现在是怎么绕过去的，哪里最费劲。
+
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: 先自查
+      options:
+        - label: 这个能力能不能用语义路径（UIA）做到，而不是靠坐标？（能用语义就别算像素）
+        - label: 它不涉及绕过验证码、登录别人账号、键鼠远控或画面串流

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 安全问题 / Security advisory
+    url: https://github.com/allen202611/mindreach-core/security/advisories/new
+    about: 请不要在公开 issue 里写漏洞细节，走这里私密提交。
+  - name: 想先聊聊 / Say hello
+    url: https://github.com/allen202611/mindreach-core/discussions
+    about: 不确定从哪儿下手、想接某个老系统、想帮忙翻译 —— 开个 Discussion。

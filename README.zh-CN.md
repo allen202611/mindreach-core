@@ -1,138 +1,145 @@
 # 巧手 Mindreach · 内核（开源版）
 
-**念之所至，手之所及。**
+<img src="assets/icon_256.png" width="96" align="left" alt="Mindreach" />
 
-> 巧手，就是给 Agent 装一双巧手。
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![Platform: Windows 10+](https://img.shields.io/badge/platform-Windows%2010%2B-0078D6)](#)
+[![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB)](#)
+[![MCP: 6 tools](https://img.shields.io/badge/MCP-6%20tools-8A2BE2)](docs/MCP-接入说明.md)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-> **把 token 花在思考上，不花在截图和点击上。**
-> 云端 Computer Use 每点一次，都要把截图送回模型；一个流程几十次点击，就是几十次多模态输入。巧手能用本地规则和视觉定位完成的动作不问模型，只在需要判断时才调用。
+[English](README.md) | **中文**
 
-这是「巧手」的开源内核：**在本机读懂屏幕、按语义操作界面、每一步都留下可回放的证据**。商业版里的语音层、无人值守常驻、商店安装包不在这个仓库；用来理解它、审计它、在它上面做二次开发的东西，都在。
+> **给 Agent 装一双巧手，也给按不了 Ctrl+C 的人把电脑还回去。**
+> 巧手在本机读懂屏幕、按语义点控件、打字按键、滚动、截图取证；每一步都能回放、能撤销，截图不回传云端。它把 token 花在思考上，不花在"看截图猜坐标"上。
 
-> 状态：能用，但还在早期。Windows 10 2004 以上 / Python 3.12 / 64 位。
+> **状态：能用，但还在早期。** Windows 10 2004+ / Python 3.12 / 64 位。能力矩阵见 `docs/无障碍能力矩阵.md`，路线见 `ROADMAP.md`。
 
-## 为什么做这个
+这是「巧手」的开源内核：**在本机读懂屏幕、按语义操作界面、每一步都留下可回放的证据**，也就是把人说的一句话落到电脑上真正执行的那一层。商业版里的语音层、无人值守常驻、商店安装包不在这个仓库；用来理解它、审计它、在它上面做二次开发的东西，都在。
 
-起因是一件具体的事：家人脑梗后遗症后左半边几乎没有控制能力，右手功能正常，能握鼠标、单击，但按不了 Ctrl+C、Ctrl+V、Alt+Tab、Ctrl+S，因为左手抬不起来。困难不在鼠标落点，在「双手配合」这一步——一只手按住修饰键，另一只手补字母键，单手拆不开。
+## 这个仓库给谁用
 
-这件事落下两个技术决定：
-
-- **必须跑在本机。** 屏幕内容可能有密码框，画面和按键都不该出这台机器；断网可用，不依赖云账号。
-- **必须能替他按组合键。** 对外 MCP 只开六个工具，其中 `press_key` 就是为这一步留的，六个里不能省它。
-
-我非科班，无软件公司从业经历，靠 AI 辅助边学边做。
-
-## 为什么还要再造一个自动化工具
-
-多数 Windows 自动化是「截屏 → 让模型猜坐标」。换 DPI 会错位、换主题会错位、按钮挪两个像素就点空，而且事后没人能说清它当时为什么点那里。
-
-这个内核反过来做：
-
-| 原则 | 代码里的对应 |
+| 你是谁 | 你能拿走什么 |
 |---|---|
-| **语义优先于像素** | 先走 UI Automation（`dp/a11y*.py`），五档回退：自动化 ID → 精确名 → 包含名 → 类型路径 → 锚点。坐标是兜底，不是首选 |
-| **动作后必须回读** | 每个 `invoke/toggle/set/range/scroll` 之后重读状态；没变就报 `PATTERN_NO_EFFECT` 并降级键盘，绝不盲点 |
-| **感知要便宜** | 96×60 灰度 + 12×8 色块 + 缩略图，一帧 74–116 ms，不把整屏大图送出本机 |
-| **全程可回放** | 每步写 JSONL；剧本每步落盘证据：命中的控件、用的策略、成败 |
-| **不认识就停手** | 不认识弹窗、权限框、切账号框 → 停手留证，绝不瞎点 |
-| **给用户让路** | 每步前查键鼠空闲；人在用就等，返回 `USER_BUSY`，一个事件都不发 |
+| **用手不方便的人，和他们的家人** | 一个能替另一只手按 `Ctrl+C / Ctrl+V / Alt+Tab / Ctrl+S` 的执行层——不是录屏回放，是按语义点控件，不认识就停手 |
+| **Agent / MCP 开发者** | 一个现成的 Windows「手和眼」：六个 MCP 工具 + 一套 CLI + 一份 `SKILL.md` 契约，接 Claude Code、Codex CLI、本地 Ollama 或任何支持 MCP 的客户端 |
+| **要对付老系统的人** | 只有图形界面、没有 API 的老 OA / ERP / 政务 / 财务客户端：把 Excel 一行行录进去，把报表导出来 |
+| **想审计自动化行为的人** | 每步一条 JSONL，命中控件、用的策略、成败都落盘；`replay` 可回放，剧本可 diff |
 
-## 能用来做什么
+**不是给谁用的**：不做画面串流、不做键鼠远控、不绕验证码、不驱动锁屏或非活动会话、不做云端多机并发。宁可失败，也不假装成功。
 
-官方 Codex Computer Use 列了 7 类适用场景，这个内核逐条能顶：测试正在做的桌面应用、需要真实浏览器的任务、只在图形界面复现的 bug、必须点 UI 才能改的应用设置、插件拿不到的数据源、跨多个应用的工作流、把一次操作沉淀成可复用的技能（巧手不录屏转脚本，而是把流程写成本地剧本，可 diff、可复盘）。
+## 为什么不直接「截屏 + 让模型猜坐标」
 
-它另有几类侧重场景：
+多数 Windows 自动化是「截屏 → 模型猜像素坐标 → 点」。换 DPI 会错位、换主题会错位、按钮挪两个像素就点空，而且事后没人能说清它当时为什么点那里。云端 Computer Use 还有第二笔账：每点一次都要把截图送回模型，一个三十步的流程就是三十次多模态往返。
 
-1. **无人值守**：计划任务到点自己起来干活，断点续跑，看门狗心跳记录停在哪一步。
-2. **远程下发**：微信一行话，让家里那台电脑动手。本地通道与本地桥已自测，真机微信端到端仍在验证。
-3. **提权动作**：需要管理员权限的桌面操作交给 LocalSystem 服务代跑；装服务本身要管理员一次，之后不用每次人工点 UAC。
-4. **老系统**：只有图形界面、没有 API 的老 OA、老 ERP、政务、财务软件——把 Excel 数据一条条录进去，把报表导出来。
-5. **批量**：几十个文件逐个打开截图归档；几十个账号逐个切换处理。
-6. **单手/无障碍**：替用户按另一只手够不到的键——Ctrl+C、Ctrl+V、Alt+Tab、Ctrl+S。
-
-和云端 Computer Use 的差别：
-
-| 维度 | 巧手（本机） | 云端 Computer Use |
+| 维度 | 巧手（本机执行层） | 截屏猜坐标的 Cloud CU |
 |---|---|---|
-| 运行位置 | 本机 Windows | 云 VM |
-| 计费 | 执行零 token 开销 | 按 token 计费 |
-| 截图去向 | 不出机器 | 送云端 |
-| 无人值守 | 计划任务自己起来，失败续跑 | 需要活动的桌面会话 |
-| 远程下发 | 微信一行话（端到端在验证中） | 手机端云任务 |
-| 提权 | 服务代跑 | 人工点 UAC |
+| 定位方式 | UI Automation 控件树优先，五档回退（自动化 ID → 精确名 → 包含名 → 类型路径 → 锚点），坐标是兜底 | 视觉坐标 |
+| 一次动作的 token 成本 | 执行零 token；只在真需要判断时才调模型 | 每次点击一次多模态往返 |
+| 截图去向 | 不出本机 | 送云端 |
+| 事后能不能解释 | 每步落盘：命中哪个控件、用哪档策略、成没成 | 只能看到一张图 |
+| UI 变了怎么办 | 回读状态 → `PATTERN_NO_EFFECT` → 降级键盘路径 | 点空，然后重试 |
+| 人在用电脑时 | 查键鼠空闲，让路并返回 `USER_BUSY`，一个事件都不发 | 继续抢 |
+| 无人值守 | 计划任务到点起、断点续跑、看门狗记心跳（锁屏时两边都跑不了） | 需要活动会话 |
 
-两条边界先说清：锁屏或非活动会话下，桌面 UI 自动化两边都跑不了，巧手一样——「无人值守」指的是没人盯着时能按计划自己起来、失败能续跑、提权动作能代跑。巧手是手和眼，是执行层；大脑外部接进来，Claude Code、Codex CLI、任何支持 MCP 的客户端、本地 Ollama 这类都能接，它不内建业务决策。老系统、批量两类是适用场景描述，不代表已有客户案例。
+代价也说清楚：语义路径依赖目标程序「讲规矩」——自绘界面、纯 Canvas、老国产软件覆盖不到，这些在 `docs/无障碍能力矩阵.md` 里一条条列着，不美化。
 
-## 目录
+## 五分钟跑起来
 
-```
-dp/                  执行内核（感知、UIA 桥、动作、等待、剧本、录制、安全）
-rules/l0/            确定性规则库——零模型、零出网
-rules/l1/            单模型多步剧本
-templates/           视觉兜底用的界面模板
-selftest_*.py        离线自测（不联网、不依赖真机状态）
-docs/                架构、边界、无障碍能力矩阵
-examples/routines/   示例剧本
-tools/secret_scan.py 提交前密钥扫描
-```
+**A. 先装成品试手感**（含语音层与常驻服务；个人与非商业永久免费）
 
-## 三分钟跑起来
+到 [Releases](https://github.com/allen202611/mindreach/releases/latest) 下载 `Mindreach-Qiaoshou-Setup-*.exe`，旁边有 `.sha256`，装之前先核一遍。
+
+**B. 只用开源内核**（从源码）
 
 ```powershell
-git clone https://github.com/<you>/mindreach-core
+git clone https://github.com/allen202611/mindreach-core
 cd mindreach-core
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
-.venv\Scripts\python.exe -X utf8 dp\cli.py --text doctor
-.venv\Scripts\python.exe -X utf8 dp\cli.py --text peek
-.venv\Scripts\python.exe -X utf8 selftest_l0.py
+.venv\Scripts\python.exe -X utf8 dp\cli.py --text doctor   # 环境体检
+.venv\Scripts\python.exe -X utf8 dp\cli.py --text peek      # 把屏幕当作文本看
+.venv\Scripts\python.exe -X utf8 selftest_l0.py             # 离线自测，不联网
 ```
 
 每条命令返回一行 JSON（`{"ok":true,"cmd":"...","data":{...}}`），加 `--text` 给人看。
+
+**C. 接给 Agent**：把 `mcp.cmd` 指给你的客户端即可。
+
+```json
+{
+  "mcpServers": {
+    "mindreach": { "command": "C:\\path\\to\\mindreach-core\\mcp.cmd" }
+  }
+}
+```
+
+## 里面有什么
+
+```
+dp/                 执行内核（感知、UIA 桥、动作、等待、剧本、录制、安全）
+rules/l0/           确定性规则库 —— 零模型、零出网（13 个规则表 + INDEX）
+rules/l1/           单模型多步剧本
+templates/          视觉兜底用的界面模板
+selftest_*.py       离线自测（不联网、不依赖真机窗口）
+docs/               架构、边界、无障碍能力矩阵、MCP 接入
+examples/routines/  示例剧本 JSON
+tools/secret_scan.py 提交前密钥扫描
+SKILL.md            给 Agent 看的操作契约
+```
+
+**核心能力**
+
+- **感知**：96×60 灰度 + 12×8 色块 + 缩略图，一帧 74–116 ms；变化检测带心跳兜底
+- **注入**：`SendInput` 键鼠、Unicode 文本（用剪贴板回读校验）
+- **UI Automation**：解析、动作、等待、矩阵自检（10 类动作，9 类不靠坐标）
+- **剧本**：JSON 动词（`click / click_until / wait_elem / expect / key / window / shot / sleep`），状态机 + 步后回读 + 断点续跑 + 每步证据 + 看门狗心跳
+- **安全**：四档模式（`dry-run / guide / background / drive`），删除/付款/密码/发送类动作任何档位都要二次确认，200 ms 内连按两次 `Esc` 急停
+- **记忆**：本地 SQLite，敏感键值写入即拒（`REFUSED_SENSITIVE`）
 
 ## 安全模型
 
 这东西操作的是**你自己的**电脑，所以在设计上尽量无趣：
 
-- 删除/付款/密码/发送类动作，任何档位都要二次确认；
+- 删除 / 付款 / 密码 / 发送类动作，任何档位都要二次确认；
 - 不认识的窗口一律不碰；
 - 每步写审计（含命中控件与策略），可回放；
 - 急停：200 ms 内连按两次 `Esc`。
 
-**不要**用它绕过登录、验证码或别人的账号。细则见 `SECURITY.md`。
+**不要**用它绕过登录、验证码或别人的账号。细则见 `SECURITY.md`，漏洞请走私密 Security Advisory。
 
 ## MCP：六个工具，能力全走 CLI
 
-对外 MCP 只开六个工具：`peek`（看屏幕）、`shot`（截图）、`click`（点）、`type`（输入文字）、`press_key`（按组合键）、`scroll`（滚动），本地 stdio，每个动作都过安全门。完整能力仍然只有一套 CLI——MCP 是薄壳，不另开权限、不另放能力。
+`peek`（看屏幕结构）、`shot`（截图）、`click`（按名字/坐标点）、`type`（打字）、`press_key`（按组合键）、`scroll`（滚动），本地 stdio，每个动作都过同一道安全门。MCP 是薄壳：不另开权限、不另放能力，完整能力只有一套 CLI。
 
-`press_key` 是这六个里不能省的一个：它对应的正是「左手抬不起来、按不住修饰键」这件事。
+`press_key` 是六个里不能省的一个——它对应的正是「左手抬不起来、按不住修饰键」这件事。
 
-```json
-{
-  "mcpServers": {
-    "qiaoshou": { "command": "C:\\path\\to\\mindreach-core\\mcp.cmd" }
-  }
-}
-```
-
-工具表、环境变量与验收命令见 `docs/MCP-接入说明.md`。
+工具表、环境变量、验收命令见 `docs/MCP-接入说明.md`；给模型看的操作契约见 `SKILL.md`。
 
 ## 无障碍
 
-商业版面向用手不方便的人——脑梗后遗症、单侧肢体失能。他们往往只剩一只手：能握鼠标、能单击，却按不了需要两手配合的组合键。内核决定了这份承诺能不能兑现：不猜坐标、不出意外、随时能停，并且有一层 `press_key` 能把「左手按住 Ctrl、右手按 C」整件事替他做完。哪些控件能覆盖、哪些老实说覆盖不了（自绘控件、纯 Canvas 界面），都写在 `docs/无障碍能力矩阵.md` 里，不美化。
+商业版面向用手不方便的人——脑梗后遗症、单侧肢体失能、手部损伤。他们往往只剩一只手：能握鼠标、能单击，却按不了需要两手配合的组合键。内核决定这份承诺能不能兑现：不猜坐标、不出意外、随时能停，并且有一层 `press_key` 能把「左手按住 Ctrl、右手按 C」整件事替他做完。
+
+哪些控件覆盖、哪些老实说覆盖不了（自绘控件、纯 Canvas 界面），见 `docs/无障碍能力矩阵.md`。
+
+## 参与进来
+
+这个项目一个人做不完，也不需要你是科班出身：
+
+- **报问题**：用 [Bug 模板](.github/ISSUE_TEMPLATE/bug_report.yml) 开 issue，写清用的读屏软件、哪个程序、期望与实际；
+- **用真手试**：单手持机、手抖、放大镜、NVDA / 讲述人各试一遍，把真话写回来；
+- **翻译**：界面文案、文档、商店描述，每多一种语言就少一道墙；
+- **写文档和演示剧本**：很多人是看别人跑通了才敢装；
+- **提 PR**：planner、UIA 动词映射、OCR 兜底、安全护栏，小而可读的 PR 最受欢迎。
+
+不会写代码也能帮上忙。看 `good first issue` 与 `help wanted` 标签，或者直接开 Discussion 打个招呼。规则先读 `CONTRIBUTING.md`。
+
+## 生态
+
+巧手**不保存任何密码**。配套的 [PwmVault](https://github.com/allen202611/pwmvault) 是一个单文件本地加密密码保险柜（Argon2id + AES-256-GCM，无云端无账号，导出仍是密文）。需要填密码时，巧手拿到的是**一次性票据**——哪个身份、填到哪个窗口、60 秒内、只能用一次，票据里没有一个字符的密码。两个项目同一条底线：什么都不离开你的电脑。
 
 ## 许可与品牌
 
 代码 **Apache-2.0**（见 `LICENSE`、`NOTICE`）。「巧手 / Mindreach」名称、图标、商店素材**不随代码授权**，见 `TRADEMARK.md`。
 
-想参与：`CONTRIBUTING.md`。
-
-## Ecosystem
-
-Mindreach stores **no credentials**. Paired with **PwmVault** — a single-file, locally encrypted (Argon2id + AES-256-GCM) password book with no cloud and no account — it can fetch a secret once, type it, and forget it. Both projects share one rule: nothing leaves your machine.
-
----
-
-## 生态
-
-巧手**不保存任何密码**。配套的**密码保险柜 PwmVault** 是一个单文件网页密码保险柜：本机加密（Argon2id + AES-256-GCM）、无云端无账号、导出仍是密文。需要填密码时，巧手从密码保险柜取一次、用完即弃。两个项目同一条底线：什么都不离开你的电脑。
+个人与非商业用途永久免费。

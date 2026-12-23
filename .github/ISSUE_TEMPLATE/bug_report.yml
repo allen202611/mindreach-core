@@ -1,0 +1,72 @@
+name: Bug report / 报个问题
+description: 巧手做错了、做不动、或做了不该做的事。带上 JSON 回执，问题会好查很多。
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        谢谢来报问题。三样东西最值钱：**命令**、**返回的 JSON**（去掉私人信息）、**`logs/` 里对应那几行**。
+        没有回执的 bug 很难复现 —— 不是不想修，是猜不到。
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 发生了什么
+      description: 期望它做什么，实际做了什么。用一句话说清即可。
+      placeholder: 我让它点「保存」，它点到了「另存为」。
+    validations:
+      required: true
+
+  - type: textarea
+    id: command
+    attributes:
+      label: 你跑的命令
+      description: MCP 调用、CLI 子命令或剧本片段，原样贴。
+      render: powershell
+    validations:
+      required: true
+
+  - type: textarea
+    id: envelope
+    attributes:
+      label: 返回的信封（JSON）
+      description: 一条 `{"ok":...}`，或 `{"ok":false,"code":...}`。密码、账号、路径里的私人部分请先删掉。
+      render: json
+
+  - type: dropdown
+    id: safety-mode
+    attributes:
+      label: 当时的档位
+      options:
+        - dry-run
+        - guide
+        - background
+        - drive
+        - 不确定
+
+  - type: input
+    id: env
+    attributes:
+      label: 环境
+      description: Windows 版本 / Python 版本 / 巧手版本（`qiaoshou.cmd info`）
+      placeholder: Windows 10 22H2 · Python 3.12.6 · 巧手 0.17.0
+    validations:
+      required: true
+
+  - type: textarea
+    id: target-app
+    attributes:
+      label: 目标程序
+      description: 出问题的那个软件叫什么、什么版本、是不是自绘界面；用读屏的话写清是 NVDA / 讲述人 / 其他。
+      placeholder: 用友 U8 客户端 16.5；NVDA 2024.4
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已经把截图、日志、JSON 里的密码与账号信息去掉了
+          required: true
+        - label: 这不是「绕过验证码 / 登录别人账号」一类的用法
+          required: true
