@@ -7,7 +7,7 @@
 | [00-产品总览.md](00-产品总览.md) | 产品全貌：定位、能力、形态、和商业版的边界 | 第一次来的人 |
 | [01-功能概述.md](01-功能概述.md) | 每一项能力的状态与「怎么验」（新能力要在这里登记） | 贡献者 |
 | [02-架构与分层.md](02-架构与分层.md) | `dp/` 各模块职责、调用链、数据流 | 想改代码的人 |
-| [定位与边界.md](定位与边界.md) | 「手和眼，不是大脑」；感知 P1–P4 分级与授权口径；红线 | 想知道边界的人 |
+| [定位与边界.md](定位与边界.md) | 「手和眼，不是大脑」；感知 P1–P4 分级与授权口径；红线（英文版 [.en](定位与边界.en.md)） | 想知道边界的人 |
 | [无障碍能力矩阵.md](无障碍能力矩阵.md) | 哪些控件类覆盖、哪些老实说覆盖不了（自绘、纯 Canvas） | 单手用户、读屏用户、评审者 |
 | [无障碍键盘走查.md](无障碍键盘走查.md) | 纯键盘路径的逐项走查记录 | 无障碍测试者 |
 | [MCP-接入说明.md](MCP-接入说明.md) | 六个工具的工具表、环境变量、验收命令 | 接 Agent 的人 |
@@ -23,4 +23,4 @@
 
 ## Docs in English
 
-The core is documented in Chinese first. English entry points that exist today: [`README.md`](../README.md) (English section), [`SKILL.md`](../SKILL.md) (the agent-facing contract), [`docs/MCP-接入说明.md`](MCP-接入说明.md) (tool table, bilingual). Translating `定位与边界.md` and `无障碍能力矩阵.md` is an open `good first issue` — a native-sounding English pass is worth more than a machine-translated one.
+The core is documented in Chinese first. English entry points that exist today: [`README.md`](../README.md) (English section), [`SKILL.md`](../SKILL.md) (the agent-facing contract), [`docs/MCP-接入说明.md`](MCP-接入说明.md) (tool table, bilingual), and [`docs/定位与边界.en.md`](定位与边界.en.md) (Positioning and Boundaries, full translation). Translating `无障碍能力矩阵.md` is an open `good first issue` — a native-sounding English pass is worth more than a machine-translated one.
