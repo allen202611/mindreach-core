@@ -394,7 +394,9 @@ def dpi_aware() -> str:
     return mode
 
 
-def safe_name(s: str, limit: int = 40) -> str:
+def safe_name(s: str | None, limit: int = 40) -> str:
+    if not s:
+        return "x"
     keep = "".join(c for c in s if c.isalnum() or c in "-_.")
     return (keep[:limit] or "x")
 

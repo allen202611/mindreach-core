@@ -27,6 +27,12 @@ from dp import routine, runstate, selfheal, evidence, estop  # noqa: E402
 from dp.util import now_iso, load_config  # noqa: E402
 import dp.control  # noqa: E402
 
+# 产品安装包里剧本在 routines/，开源内核把示例放在 examples/routines/。
+# 这里做一次回退，让自检在克隆出来的仓库里也能读到剧本。
+_EXAMPLE_RDIR = ROOT / "examples" / "routines"
+if not routine.RDIR.exists() and _EXAMPLE_RDIR.exists():
+    routine.RDIR = _EXAMPLE_RDIR
+
 
 CASES = []
 ORIG_LOAD = routine._load        # 真实剧本加载器，dry-run 用例要还原
