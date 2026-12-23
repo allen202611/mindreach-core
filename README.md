@@ -1,6 +1,6 @@
 # Mindreach Core
 
-**Where thought becomes touch.** A local-first Windows automation core: read the screen semantically, act through UI Automation and keyboard, and leave an auditable trail for every step.
+**Where thought becomes touch.** Mindreach gives an agent a pair of hands and eyes — a local-first Windows automation core: read the screen semantically, act through UI Automation and keyboard, and leave an auditable trail for every step.
 
 This repository is the **open core** of [巧手 / Mindreach](https://mindreach.app) — the execution layer that lets a person say one sentence and have the computer do the work itself. The commercial app (voice layer, unattended daemon, store package) is not in this repo; everything needed to *understand, audit, or build on* the core is.
 
