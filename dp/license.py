@@ -35,21 +35,16 @@ LICENSE_PATHS = [
     ROOT / "license.json",
 ]
 
-# Free 版挡掉的特征；Pro 全开；机构版再加 multi_device/bulk_station
+# Free 版只挡“机构形态”和“高成本调用”；单机个人自用（含无人值守、断点续跑、
+# 微信远程、提权代点、录制抬升、完整语音）全部放开，不靠阉割功能影响扩散。
 FREE_BLOCKED = {
     "cloud_model": "云端模型（L1/L2 多步剧本）",
-    "unattended": "无人值守常驻",
-    "resume": "断点续跑/空闲续跑",
-    "voice_full": "完整语音指令集",
-    "wechat_remote": "微信远程",
-    "batch": "批量调度/多账号",
+    "batch": "批量编排/多账号切换",
     "audit_export": "审计与回放导出",
-    "elevate": "提权/UIAccess",
-    "record": "录制与抬升",
 }
 
-FREE_DAILY_TASKS = 20
-FREE_LIFETIME_TASKS = 300
+FREE_DAILY_TASKS = 200
+FREE_LIFETIME_TASKS = 10000
 
 
 # ---------------------------------------------------------------- 基础
@@ -102,6 +97,24 @@ def load_license() -> dict | None:
     return data
 
 
+def device_whitelist(lic: dict | None = None) -> list[str]:
+    """授权里写死的设备名单（机构多机用）。没写 = 老授权，按本机 bindings 计数。"""
+    lic = load_license() if lic is None else lic
+    if not lic:
+        return []
+    d = lic.get("devices")
+    return [str(x) for x in d] if isinstance(d, list) else []
+
+
+def device_permitted(lic: dict | None = None) -> bool:
+    """带白名单的授权：本机指纹必须在名单内；不带的授权一律放行（向后兼容）。"""
+    lic = load_license() if lic is None else lic
+    if not lic or lic.get("_invalid"):
+        return False
+    wl = device_whitelist(lic)
+    return (not wl) or machine.device_id() in wl
+
+
 def _legacy_dev() -> bool:
     """开发自用豁免；商店 / MSIX 打包版一律关闭，不允许配置里的后门条款放行。"""
     if is_packaged():
@@ -122,7 +135,10 @@ def packaged_config(cfg: dict | None = None) -> dict:
 def edition() -> str:
     lic = load_license()
     if lic and not lic.get("_invalid"):
-        return str(lic.get("edition") or "pro").lower()
+        if device_permitted(lic):
+            return str(lic.get("edition") or "pro").lower()
+        # 授权是真的，但白名单里没有本机：按免费版跑，不静默给 Pro
+        return "free"
     if _legacy_dev():
         return "pro"
     return "free"
@@ -144,7 +160,8 @@ def features() -> set[str]:
 def has(feature: str) -> bool:
     if is_pro():
         return True
-    return feature in features()
+    # 免费版默认放行，只有明确列在 FREE_BLOCKED 里的“机构形态/高成本项”才挡
+    return feature not in FREE_BLOCKED
 
 
 def gate(feature: str) -> dict:
@@ -153,7 +170,7 @@ def gate(feature: str) -> dict:
         return {"ok": True, "feature": feature, "edition": edition()}
     why = FREE_BLOCKED.get(feature, feature)
     return {"ok": False, "code": "LICENSE_REQUIRED", "feature": feature, "edition": edition(),
-            "msg": f"免费版不含「{why}」；Pro 解锁 ¥18 起，残障用户可免费申请。",
+            "msg": f"免费版不含「{why}」；个人自用与无障碍永久免费，机构按台授权。",
             "buy": "https://afdian.net/a/mindreach"}
 
 
@@ -180,6 +197,10 @@ def bind_device() -> dict:
         return {"ok": False, "code": "NO_LICENSE", "msg": "没有有效授权，按免费版运行"}
     lid = str(lic.get("license_id") or "0")
     dev = machine.device_id()
+    if not device_permitted(lic):
+        return {"ok": False, "code": "DEVICE_NOT_ALLOWED", "device": dev,
+                "msg": "这份授权的设备名单里没有本机；机构多机请把本机指纹（dev-…）报给签发方重发授权",
+                "devices": device_whitelist(lic)}
     b = bindings()
     if b.get("license_id") != lid:
         b = {"license_id": lid, "devices": []}
