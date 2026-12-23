@@ -143,3 +143,12 @@ Mindreach stores **no credentials**. Paired with **PwmVault** — a single-file,
 ## 生态
 
 巧手**不保存任何密码**。配套的**密码保险柜 PwmVault** 是一个单文件网页密码保险柜：本机加密（Argon2id + AES-256-GCM）、无云端无账号、导出仍是密文。需要填密码时，巧手从密码保险柜取一次、用完即弃。两个项目同一条底线：什么都不离开你的电脑。
+## 给 Agent 用（MCP / CLI / Skill）
+
+这个仓库就是一个可以直接插给模型当「手和眼」的执行层：
+
+- **MCP**：`python -m dp.mcp_server`，公布 `peek / shot / click / type / press_key / scroll` 六个工具，动作类默认 `dry-run` 闸门挡住；
+- **CLI**：`qiaoshou.cmd` 全部子命令，统一 JSON 信封，先 `--dry-run` 再看真跑；
+- **Skill**：仓库根 `SKILL.md` 是给 Claude Code / Codex / 任何支持 Skill 或 MCP 的客户端看的操作契约（能力边界、安全模式、常见错误码）。
+
+接入配置示例、错误码、边界都在 `SKILL.md` 与 `docs/MCP-接入说明.md` 里。
