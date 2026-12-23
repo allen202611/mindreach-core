@@ -17,6 +17,12 @@
 
 这个仓库是 [巧手 / Mindreach](https://allen202611.github.io/mindreach/) 的**开源内核**：把人说的一句话落到电脑上真正执行的那一层。商业版里的语音层、无人值守常驻、商店安装包不在这个仓库；用来理解它、审计它、在它上面做二次开发的东西，都在。
 
+<p align="center"><img src="assets/demo.gif" width="460" alt="巧手实跑：dry-run 只报矩形，act 才真动手，每步一条 JSONL" /></p>
+
+<p align="center"><sub>竖屏上的一次实跑，没有剪辑：dry-run 只算出「除以」的矩形，act 才真点下去，每一步都落一条 JSONL。</sub></p>
+
+14 秒实跑，没剪掉任何一步：`control click --name 除以 --dry-run` 只算出「除以」这个按钮的矩形，一个字都不点；换成 `control act --ref` 才真动手，回执里带 `changed: true` 和新旧界面指纹；每一步都写进 `logs/trace-YYYYMMDD.jsonl`，`replay --summary` 能把这串事件重走一遍。认的是控件名和控件树，不是像素坐标——换 DPI、换主题、按钮挪位置都还认得出来。
+
 ## 这个仓库给谁用
 
 | 你是谁 | 你能拿走什么 |
@@ -180,6 +186,10 @@ I am an individual developer without a computer-science degree or a software-com
 | **Everything is replayable** | Every step writes a JSONL record; routines write per-step evidence with the control that matched, the strategy used, and the outcome. |
 | **Stop instead of guessing** | Unrecognized dialogs, permission prompts, account switches → halt and leave evidence. Never click into an unknown box. |
 | **Yields to the human** | Before every step it checks keyboard/mouse idle; if you are using the machine it waits and returns `USER_BUSY` without sending a single event. |
+
+<p align="center"><img src="assets/demo.gif" width="460" alt="Real capture: --dry-run reports only the target rectangle, act --ref performs the click, every step lands in a JSONL trail" /></p>
+
+A 14-second capture from a real machine with nothing cut out: `control click --name 除以 --dry-run` only reports the rectangle of that button; `control act --ref` performs the click and verifies the UI actually changed (`changed: true`); every step is appended to `logs/trace-YYYYMMDD.jsonl` and `replay --summary` walks the same event chain again. It finds controls by name and by the UIA tree, not by guessed pixels, so a DPI or theme change does not break it.
 
 ## Who it is for
 
