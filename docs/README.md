@@ -13,6 +13,7 @@
 | [MCP-接入说明.md](MCP-接入说明.md) | 六个工具的工具表、环境变量、验收命令 | 接 Agent 的人 |
 | [RESOURCE-BUDGET.md](RESOURCE-BUDGET.md) | 时间 / 内存 / token 预算的实测口径 | 关心成本的人 |
 | [DECISIONS.md](DECISIONS.md) | 关键技术决策与当时的取舍理由 | 事后想复盘的人 |
+| [selftest-清点.md](selftest-清点.md) | 30 个自测用例的现状、跳过项的原因、统一入口怎么用 | 想跑测试的人 |
 
 ## 约定
 

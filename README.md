@@ -65,8 +65,10 @@ python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 .venv\Scripts\python.exe -X utf8 dp\cli.py --text doctor   # 环境体检
 .venv\Scripts\python.exe -X utf8 dp\cli.py --text peek      # 把屏幕当作文本看
-.venv\Scripts\python.exe -X utf8 selftest_l0.py             # 离线自测，不联网
+.venv\Scripts\python.exe -X utf8 selftest_all.py            # 全部离线自测，一条命令
 ```
+
+`selftest_all.py` 会一次跑完所有 `selftest_*.py` 并汇总成一张表；`--list` 看每项状态，`-k` 只跑含关键词的，`--json` 出机读结果。默认只跑在开源核心里能自洽的那一层，其余会明确标出原因（见 [docs/selftest-清点.md](docs/selftest-清点.md)）。
 
 每条命令返回一行 JSON（`{"ok":true,"cmd":"...","data":{...}}`），加 `--text` 给人看。示例（真实返回形状）：
 
@@ -92,6 +94,7 @@ rules/l0/           确定性规则库 —— 零模型、零出网（13 个规�
 rules/l1/           单模型多步剧本
 templates/          视觉兜底用的界面模板
 selftest_*.py       离线自测（不联网、不依赖真机窗口）
+selftest_all.py     全部自测的统一入口（分层、汇总、机读结果）
 docs/               架构、边界、无障碍能力矩阵、MCP 接入
 examples/routines/  示例剧本 JSON
 tools/secret_scan.py 提交前密钥扫描
