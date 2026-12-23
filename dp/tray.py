@@ -144,6 +144,16 @@ def stop_channel() -> dict:
 # ---------------------------------------------------------------- 托盘
 
 def _icon_image():
+    # 优先用设计好的图标资源；缺文件时退回程序绘制的兜底图标
+    try:
+        from .util import ROOT  # noqa: PLC0415
+        for name in ("icon_64.png", "icon_256.png", "icon_1024.png"):
+            p = ROOT / "assets" / name
+            if p.exists():
+                from PIL import Image  # noqa: PLC0415
+                return Image.open(p).convert("RGBA").resize((64, 64))
+    except Exception:
+        pass
     from PIL import Image, ImageDraw
     size = 64
     img = Image.new("RGBA", (size, size), (0, 0, 0, 0))

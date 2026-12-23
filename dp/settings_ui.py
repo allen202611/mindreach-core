@@ -78,6 +78,17 @@ class SettingsApp:
         # 先建 root（字体实测要用到它），再按三层兜底定 FONT_UI，然后才算字号
         self.root = tk.Tk()
         try:
+            from .util import ROOT as _ROOT
+            _ico = _ROOT / "assets" / "qiaoshou.ico"
+            if _ico.exists():
+                self.root.iconbitmap(default=str(_ico))
+            _png = _ROOT / "assets" / "icon_256.png"
+            if _png.exists():
+                self._app_icon = tk.PhotoImage(file=str(_png))
+                self.root.iconphoto(True, self._app_icon)
+        except Exception:
+            self._app_icon = None
+        try:
             from . import ui_fonts
             self.font_info = ui_fonts.apply_to_theme(theme, self.root)
         except Exception:
