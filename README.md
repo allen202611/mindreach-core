@@ -76,6 +76,8 @@ python -m venv .venv
 .venv\Scripts\python.exe -X utf8 tools\pack_check.py --text
 ```
 
+**机构自检不在公开包内**：有 6 个用例依赖机构版模块（元素树、自我保护、即时通讯、语音层），默认跳过、公开包和公开 CI 都不跑它们；在开发仓库里要回归就显式加 `--include-commercial`。
+
 每条命令返回一行 JSON（`{"ok":true,"cmd":"...","data":{...}}`），加 `--text` 给人看。示例（真实返回形状）：
 
 ```json

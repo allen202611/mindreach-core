@@ -70,6 +70,14 @@ python -m venv .venv
 
 `selftest_all.py` 一次跑完所有 `selftest_*.py` 并汇总成表；`--list` 看每项状态，`-k` 只跑含关键词的，`--json` 出机读结果。默认只跑在开源核心里能自洽的那一层，其余明确标出原因（见 [docs/selftest-清点.md](docs/selftest-清点.md)）。
 
+**机构自检不在公开包内**：有 6 个用例依赖机构版模块（元素树、自我保护、即时通讯、语音层），默认跳过、公开包和公开 CI 都不跑它们；在开发仓库里要回归就显式加 `--include-commercial`。
+
+出包前还要跑一次资源断言，缺语言包、规则库不够数这类问题 `compileall` 看不见：
+
+```powershell
+.venv\Scripts\python.exe -X utf8 tools\pack_check.py --text
+```
+
 每条命令返回一行 JSON（`{"ok":true,"cmd":"...","data":{...}}`），加 `--text` 给人看。
 
 **C. 接给 Agent**：把 `mcp.cmd` 指给你的客户端即可。
