@@ -54,10 +54,9 @@ NEEDS_COMMERCIAL = {
 
 # 依赖运行期生成的数据，或仓库里没有的小工具。先跑一次对应功能再回来自测即可。
 NEEDS_SETUP = {
-    "selftest_i18n": "缺 dp/locales/*.json（语言包未随仓库提供）",
     "selftest_ui": "缺 config.json（先跑一次初始化或 dp 设置页）",
     "selftest_service_secure": "缺 config.json（先跑一次初始化）",
-    "selftest_indicator": "缺 tools/glow.ps1（提示光脚本未随仓库提供）",
+    "selftest_indicator": "缺 tools/glow.ps1（提示光脚本是开发脚本，不随仓库发布，见 NOTICE）",
     "selftest_demo": "缺 logs/demo/* 产物（先跑一次 demo 打包）",
 }
 

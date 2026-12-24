@@ -13,6 +13,7 @@
 """
 from __future__ import annotations
 
+import ast
 import json
 import os
 import re
@@ -62,7 +63,12 @@ def _wrapped_source_strings() -> list[str]:
             line = lines[tok.start[0] - 1] if tok.start[0] - 1 < len(lines) else ""
             before = line[: line.find(val[:8])] if val[:8] in line else line
             if WRAP_RE.search(before):
-                out.append(val.strip())
+                # 运行时 t() 拿到的是转义后的真值（"\n" 是真的换行），
+                # 直接比源码字面量会把带转义的串误判成缺译，所以先还原。
+                try:
+                    out.append(str(ast.literal_eval(tok.string)).strip())
+                except Exception:
+                    out.append(val.strip())
     return sorted(set(out))
 
 

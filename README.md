@@ -70,6 +70,12 @@ python -m venv .venv
 
 `selftest_all.py` 会一次跑完所有 `selftest_*.py` 并汇总成一张表；`--list` 看每项状态，`-k` 只跑含关键词的，`--json` 出机读结果。默认只跑在开源核心里能自洽的那一层，其余会明确标出原因（见 [docs/selftest-清点.md](docs/selftest-清点.md)）。
 
+出包之前再跑一次资源断言——缺语言包、规则库不够数这类问题 `compileall` 是看不见的：
+
+```powershell
+.venv\Scripts\python.exe -X utf8 tools\pack_check.py --text
+```
+
 每条命令返回一行 JSON（`{"ok":true,"cmd":"...","data":{...}}`），加 `--text` 给人看。示例（真实返回形状）：
 
 ```json
@@ -98,6 +104,7 @@ selftest_all.py     全部自测的统一入口（分层、汇总、机读结果
 docs/               架构、边界、无障碍能力矩阵、MCP 接入
 examples/routines/  示例剧本 JSON
 tools/secret_scan.py 提交前密钥扫描
+tools/pack_check.py  出包前资源断言（缺语言包/规则库就失败）
 SKILL.md            给 Agent 看的操作契约
 ```
 
